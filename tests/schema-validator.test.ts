@@ -1,0 +1,71 @@
+import { describe, it, expect } from 'vitest'
+import { validateAndRepairSiteConfig } from '../src/lib/schema-validator'
+
+describe('validateAndRepairSiteConfig', () => {
+  it('validates a well-formed SiteConfig object', () => {
+    const raw = {
+      name: 'Test Prototype',
+      pages: [
+        {
+          id: 'page-home',
+          name: 'Home',
+          path: '/',
+          blocks: [
+            {
+              id: 'block-hero-1',
+              type: 'hero',
+              variant: 'centered',
+              props: { headline: 'Welcome to ProtoForge' },
+            },
+          ],
+        },
+      ],
+      blocks: [],
+    }
+
+    const report = validateAndRepairSiteConfig(raw)
+    expect(report.isValid).toBe(true)
+    expect(report.repairedCount).toBe(0)
+    expect(report.config.name).toBe('Test Prototype')
+    expect(report.config.pages?.[0].blocks.length).toBe(1)
+    expect(report.config.pages?.[0].blocks[0].type).toBe('hero')
+  })
+
+  it('safely handles non-object input by generating starter layout', () => {
+    const report = validateAndRepairSiteConfig(null, 'Fallback Project')
+    expect(report.isValid).toBe(false)
+    expect(report.repairedCount).toBeGreaterThan(0)
+    expect(report.config.name).toBe('Fallback Project')
+    expect(report.config.blocks.length).toBeGreaterThan(0)
+  })
+
+  it('repairs unknown block types and invalid variants', () => {
+    const raw = {
+      name: 'Malformed Project',
+      blocks: [
+        {
+          id: 'bad-1',
+          type: 'nonexistent_block_type_xyz',
+          variant: 'unknown_variant',
+          props: {},
+        },
+      ],
+    }
+
+    const report = validateAndRepairSiteConfig(raw)
+    expect(report.repairedCount).toBeGreaterThan(0)
+    expect(report.config.pages?.[0].blocks[0].type).toBe('content')
+  })
+
+  it('guarantees layout has at least one valid page', () => {
+    const raw = {
+      name: 'Empty Project',
+      blocks: [],
+      pages: [],
+    }
+
+    const report = validateAndRepairSiteConfig(raw)
+    expect(report.config.pages?.length).toBeGreaterThanOrEqual(1)
+    expect(report.config.pages?.[0].blocks.length).toBeGreaterThanOrEqual(1)
+  })
+})
