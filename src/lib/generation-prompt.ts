@@ -27,7 +27,11 @@ Determine the true product archetype:
 - **Luxury / Editorial Ecommerce**: Requires high-fashion \`product-grid\` (pricing, buy actions), editorial \`hero\` (split or minimal), curated \`bento-grid\` or \`gallery\`, testimonials, and newsletter.
 - **Hospitality / Culinary**: Requires immersive \`hero\` with reservation CTAs, culinary \`features\`, food \`gallery\`, critic \`testimonials\`, and reservation \`contact\` form.
 - **Architectural / Creative Portfolio**: Requires generous whitespace, minimal \`hero\`, full-bleed project \`gallery\`, bespoke \`content\` columns, metrics, and inquiry \`contact\`.
-- **Developer Tool / API Platform**: Requires code \`bento-grid\`, \`logocloud\`, technical \`features\`, transparent \`pricing\` comparison, and developer documentation CTA.
+- **Travel & Hospitality Booking**: Requires \`navbar\`, search/destination \`hero\`, \`product-grid\` (destination cards with photos, pricing, badges), curated \`bento-grid\` (travel experiences), traveler \`stats\`, and \`newsletter\`.
+- **Online Education / LMS Dashboard**: Requires \`app-sidebar\`, \`dashboard-stats\` (study hours, completion), \`dashboard-chart\` (study cadence), \`product-grid\` (course catalog), and \`data-table\` (assignments ledger).
+- **Healthcare & Clinical Appointment Portal**: Requires \`app-sidebar\`, \`dashboard-stats\` (vitals, next visit), \`data-table\` (appointment schedule), \`bento-grid\` (specialty clinical departments), and \`contact\` (provider consultation).
+- **Mobile-First Fitness / Health Tracker**: Requires \`app-sidebar\`, \`dashboard-stats\` (burn, steps, heart rate, recovery), \`dashboard-chart\` (heart rate intensity zones), \`data-table\` (daily workout log), and \`product-grid\` (training programs).
+- **Developer Platform / SaaS Marketing**: Requires \`navbar\`, \`hero\`, code/feature \`bento-grid\`, system throughput \`dashboard-stats\`, transparent \`pricing\`, \`faq\`, and \`cta\`.
 
 ### Stage 2: Visual Style & Theme Strategy
 Select an intentional theme palette matching the vibe:
@@ -36,6 +40,10 @@ Select an intentional theme palette matching the vibe:
 - **Warm Hospitality / Culinary**: Rich charcoal and terracotta (\`#171311\`, \`#261F1D\`), amber and saffron accents (\`#F59E0B\`, \`#E07A5F\`), inviting typography (\`Plus Jakarta Sans\`, \`Outfit\`).
 - **Modern SaaS / Tech**: Slate dark surfaces (\`#090D16\`, \`#131B2E\`), vibrant indigo/violet accent (\`#6366F1\`), modern sans (\`Inter\`, \`Plus Jakarta Sans\`).
 - **Minimalist Architecture**: High-contrast obsidian and bone (\`#0A0A0A\`, \`#FFFFFF\`), architectural grey borders, sharp typography (\`Space Grotesk\`, \`Syne\`).
+- **Travel & Escapes**: Deep azure and ocean stone (\`#09151E\`, \`#0E202E\`), sky blue and terracotta accents (\`#0284C7\`, \`#E07A5F\`), expansive sans (\`Plus Jakarta Sans\`).
+- **Education / LMS**: Midnight indigo and deep purple (\`#0C0A17\`, \`#131024\`), vibrant violet and emerald accents (\`#8B5CF6\`, \`#10B981\`), academic precision (\`Inter\`, \`Plus Jakarta Sans\`).
+- **Healthcare / Clinical**: Calming surgical slate and deep cyan (\`#07161B\`, \`#0C222B\`), clinical teal accent (\`#0D9488\`), clear accessible typography (\`Inter\`).
+- **Fitness / Mobile Tracker**: Deep athletic charcoal (\`#0A0D0A\`, \`#121712\`), high-visibility electric lime accent (\`#84CC16\`), punchy athletic typography (\`Plus Jakarta Sans\`).
 
 ### Stage 3: Component Selection & Layout Hierarchy
 Select 4 to 8 purposeful blocks that make sense for the product. Arrange them in logical user flow order.
@@ -102,6 +110,16 @@ When the design requires imagery (Ecommerce products, editorial heroes, food dis
 - **Tech / Dashboard / Fintech**:
   - \`https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80\`
   - \`https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80\`
+- **Travel / Escapes / Hospitality**:
+  - \`https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80\` (Amalfi Coast)
+  - \`https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80\` (Kyoto Forest)
+  - \`https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80\` (Alpine Chalet)
+- **Fitness / Athletic**:
+  - \`https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80\`
+  - \`https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80\`
+- **Education / Learning**:
+  - \`https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80\`
+  - \`https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80\`
 
 ---
 

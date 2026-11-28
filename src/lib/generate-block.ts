@@ -14,8 +14,20 @@ export async function regenerateBlockWithAI(
 ): Promise<{ updatedProps: Record<string, unknown>; explanation: string }> {
   let apiKey: string | null = null
   for (const k of STORAGE_KEYS) {
-    apiKey = localStorage.getItem(k)
-    if (apiKey) break
+    try {
+      apiKey = localStorage.getItem(k)
+      if (apiKey) break
+    } catch {
+      // In SSR or non-browser environments
+    }
+  }
+
+  if (!apiKey) {
+    apiKey =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
+      (typeof globalThis !== 'undefined' &&
+        (globalThis as unknown as { process?: { env?: Record<string, string> } }).process?.env?.GEMINI_API_KEY) ||
+      null
   }
 
   if (apiKey) {
