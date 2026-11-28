@@ -12,50 +12,70 @@ A cohesive design system for the ProtoForge AI prototype editor, designed follow
 
 ---
 
-## 2. Color Palette & Tokens
+## 2. Google Stitch Integration & Generated Artifacts
+
+ProtoForge's visual architecture was redesigned and synthesized directly using Google Stitch MCP:
+* **Stitch Project ID:** `projects/10429615264214033972` ("ProtoForge UI Prototype")
+* **Stitch Screen ID:** `5d2af5753156443ba89f34247ed11458` ("ProtoForge Workspace")
+* **Stitch Generated Design System:** `assets/dcec16df87f4471e87e3be6e567357d0`
+* **Local Reference Artifact:** [`docs/design/stitch-prototype.html`](file:///D:/HCI/docs/design/stitch-prototype.html) (52 KB standalone high-fidelity interactive prototype)
+
+### Stitch Token Mapping to ProtoForge Codebase:
+| Stitch Token | Value | ProtoForge Tailwind Mapping | Purpose |
+| :--- | :--- | :--- | :--- |
+| `primary` | `#6366f1` | `text-indigo-500`, `bg-indigo-600` | Primary action buttons, selection boundary |
+| `primary-container` | `#8083ff` | `bg-indigo-500/20`, `border-indigo-500/40` | Focused element chips, active tool pills |
+| `surface` | `#0f131c` | `bg-bg-0`, `bg-bg-1` | Root editor backdrop and panel surfaces |
+| `surface-container-high`| `#262a33` | `bg-bg-2`, `bg-bg-3` | Card backgrounds, hover states |
+| `outline` | `#908fa0` | `border-border-default` | Panel dividers and component framing |
+| `labelFont` | `JetBrains Mono` | `font-mono` | Code tags, dimensions, token labels |
+
+---
+
+## 3. Color Palette & Tokens
 
 ### Canvas & Surfaces
 | Token Name | Hex Code | Purpose |
 | :--- | :--- | :--- |
-| `--color-canvas-bg` | `#f8fafc` (Slate-50) | Neutral editor backdrop outside the canvas |
-| `--color-canvas-sheet` | `#ffffff` (White) | The active prototype rendering sheet |
-| `--color-surface-panel` | `#ffffff` (White) | Left and right sidebar panel surfaces |
-| `--color-surface-hover` | `#f1f5f9` (Slate-100) | Hovered list items, buttons, and inputs |
-| `--color-surface-active` | `#e2e8f0` (Slate-200) | Active/pressed tool states |
+| `--color-canvas-bg` | `#0b0f17` | Neutral editor backdrop outside the canvas |
+| `--color-canvas-sheet` | `#ffffff` | The active prototype rendering sheet |
+| `--color-surface-panel` | `#111827` | Left and right sidebar panel surfaces |
+| `--color-surface-hover` | `#1e293b` | Hovered list items, buttons, and inputs |
+| `--color-surface-active` | `#243248` | Active/pressed tool states |
 
 ### Brand & Accents
 | Token Name | Hex Code | Purpose |
 | :--- | :--- | :--- |
-| `--color-accent` | `#4f46e5` (Indigo-600) | Primary CTA buttons, active tab indicators |
-| `--color-accent-hover` | `#4338ca` (Indigo-700) | Primary button hover state |
-| `--color-accent-subtle` | `#eef2ff` (Indigo-50) | Active block selection tint, badge backgrounds |
-| `--color-accent-ring` | `rgba(79, 70, 229, 0.25)` | Focus outline ring |
+| `--color-accent` | `#6366f1` (Indigo-500) | Primary CTA buttons, active tab indicators |
+| `--color-accent-hover` | `#4f46e5` (Indigo-600) | Primary button hover state |
+| `--color-accent-subtle` | `rgba(99, 102, 241, 0.15)` | Active block selection tint, badge backgrounds |
+| `--color-accent-ring` | `rgba(99, 102, 241, 0.35)` | Focus outline ring |
 
 ### Typography & Neutrals
 | Token Name | Hex Code | Purpose |
 | :--- | :--- | :--- |
-| `--color-text-primary` | `#0f172a` (Slate-900) | Headings, titles, high-contrast labels |
-| `--color-text-secondary` | `#475569` (Slate-600) | Body descriptions, form field labels |
-| `--color-text-muted` | `#94a3b8` (Slate-400) | Placeholders, inactive icons, timestamps |
-| `--color-border-default` | `#e2e8f0` (Slate-200) | Dividers, panel borders, card outlines |
-| `--color-border-hover` | `#cbd5e1` (Slate-300) | Border highlight on hover |
+| `--color-text-primary` | `#f8fafc` | Headings, titles, high-contrast labels |
+| `--color-text-secondary` | `#94a3b8` | Body descriptions, form field labels |
+| `--color-text-muted` | `#64748b` | Placeholders, inactive icons, timestamps |
+| `--color-border-default` | `#1e293b` | Dividers, panel borders, card outlines |
+| `--color-border-hover` | `#334155` | Border highlight on hover |
 
 ---
 
-## 3. Typography Hierarchy
+## 4. Typography Hierarchy
 
 | Style | Font Family | Size | Weight | Line Height |
 | :--- | :--- | :--- | :--- | :--- |
-| **Display H1** | Space Grotesk / System | 24px (1.7rem) | Bold (700) | 1.2 |
-| **Section H2** | Space Grotesk / System | 18px (1.3rem) | SemiBold (600) | 1.3 |
-| **Panel Header** | DM Sans / System | 13px (0.92rem) | SemiBold (600) | 1.4 |
-| **Body Default** | DM Sans / System | 13px (0.92rem) | Regular (400) | 1.5 |
-| **Label / Caption** | DM Sans / System | 11px (0.78rem) | Medium (500) | 1.4 |
-| **Code / Monospace** | JetBrains Mono / Monospace | 12px (0.85rem) | Regular (400) | 1.5 |
+| **Display H1** | Inter / System | 24px (1.7rem) | Bold (700) | 1.2 |
+| **Section H2** | Inter / System | 18px (1.3rem) | SemiBold (600) | 1.3 |
+| **Panel Header** | Inter / System | 13px (0.92rem) | SemiBold (600) | 1.4 |
+| **Body Default** | Inter / System | 13px (0.92rem) | Regular (400) | 1.5 |
+| **Label / Caption** | Inter / System | 11px (0.78rem) | Medium (500) | 1.4 |
+| **Code / Monospace** | JetBrains Mono / Monospace | 11px (0.80rem) | Medium (500) | 1.5 |
 
 ---
 
-## 4. Spacing Grid & Radius
+## 5. Spacing Grid & Radius
 * **Base Unit**: 4px grid (4, 8, 12, 16, 20, 24, 32, 48px).
 * **Radius Default**: `6px` for small controls, tags, and input fields.
 * **Radius Medium**: `8px` for buttons, cards, and modal dialogs.
@@ -63,15 +83,15 @@ A cohesive design system for the ProtoForge AI prototype editor, designed follow
 
 ---
 
-## 5. Component Specifications
+## 6. Component Specifications
 
 ### A. Selection Boundary
 * When a component is selected on canvas:
-  - Outline: `2px solid #4f46e5`
-  - Floating action pill (top right): Background `#4f46e5`, text `#ffffff`, containing: Duplicate, Delete, Up, Down, AI Refine.
+  - Outline: `2px solid #6366f1`
+  - Floating action pill (top right): Background `#1e293b`, border `1px solid #334155`, text `#f8fafc`, containing: Move Up, Move Down, Duplicate, Delete, Sparkles (AI Refine).
 
 ### B. Device Viewport Wrapper
-* Centered on neutral canvas with subtle drop-shadow: `box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01)`.
+* Centered on neutral canvas with subtle drop-shadow: `box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5)`.
 * Dimensions:
   - Desktop: 100% width (max-w-[1280px])
   - Tablet: 768px width
