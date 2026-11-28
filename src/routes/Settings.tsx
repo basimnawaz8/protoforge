@@ -98,9 +98,9 @@ function GeneralPanel({ settings }: { settings: ReturnType<typeof useSettingsSta
 }
 
 function SeoPanel({ settings }: { settings: ReturnType<typeof useSettingsState> }) {
-  const title = settings.data.seoTitle || 'My Website - Build with OpenPage'
-  const description = settings.data.seoDescription || 'A beautiful website built with structured JSON config.'
-  const domain = settings.data.customDomain || 'mywebsite.com'
+  const title = settings.data.seoTitle || 'My Prototype - Built with ProtoForge'
+  const description = settings.data.seoDescription || 'A beautiful prototype generated with ProtoForge structured JSON layout schema.'
+  const domain = settings.data.customDomain || 'myprototype.app'
 
   return (
     <div>
@@ -123,15 +123,19 @@ function SeoPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
 }
 
 function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> }) {
-  const [geminiKey, setGeminiKey] = useState(localStorage.getItem('openpage-gemini-key') || '')
+  const [geminiKey, setGeminiKey] = useState(
+    localStorage.getItem('protoforge-gemini-key') || localStorage.getItem('openpage-gemini-key') || ''
+  )
   const [showKey, setShowKey] = useState(false)
   const [testing, setTesting] = useState(false)
 
   function handleKeyChange(value: string) {
     setGeminiKey(value)
     if (value) {
+      localStorage.setItem('protoforge-gemini-key', value)
       localStorage.setItem('openpage-gemini-key', value)
     } else {
+      localStorage.removeItem('protoforge-gemini-key')
       localStorage.removeItem('openpage-gemini-key')
     }
   }
@@ -162,7 +166,7 @@ function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
       <FieldGroup label="Deploy Access Key">
         <ControlledInput
           settingsKey="deployAccessKey"
-          placeholder="Must match OPENPAGE_DEPLOY_KEY on server"
+          placeholder="Must match PROTOFORGE_DEPLOY_KEY on server"
           settings={settings}
         />
         <p className="text-[11px] text-text-3 mt-1.5">

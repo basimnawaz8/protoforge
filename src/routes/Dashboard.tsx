@@ -83,7 +83,7 @@ function PromptSection() {
     navigate('/editor')
   }
 
-  const hasGeminiKey = !!localStorage.getItem('openpage-gemini-key')
+  const hasGeminiKey = !!(localStorage.getItem('protoforge-gemini-key') || localStorage.getItem('openpage-gemini-key'))
   const isFocused = prompt.length > 0
 
   return (
@@ -369,8 +369,7 @@ function ProjectCard({ project }: { project: Project }) {
                 project.status === 'published' ? 'bg-green' : 'bg-status-yellow'
               }`}
             />
-            {project.status === 'published' ? 'Published' : 'Draft'}
-          </span>
+            {project.status === 'published' ? 'Published' : 'Draft'}\n          </span>
           <span className="text-text-3">{project.updatedAt}</span>
         </div>
       </div>
@@ -378,8 +377,7 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
-export function Dashboard() {
-  const projects = useProjectsStore((s) => s.projects)
+export function Dashboard() {\n  const projects = useProjectsStore((s) => s.projects)
   const [filter, setFilter] = useState<Filter>('All')
   const [search, setSearch] = useState('')
 
