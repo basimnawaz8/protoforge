@@ -118,7 +118,7 @@ function EditorEmptyState() {
 
         <button
           onClick={() => navigate('/')}
-          className="px-5 py-2 rounded-xl bg-green text-black text-[13px] font-semibold hover:bg-green-dim active:scale-[0.97] transition-all mb-6"
+          className="px-5 py-2 rounded-xl bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 active:scale-[0.97] transition-all mb-6"
         >
           Go to Dashboard
         </button>
