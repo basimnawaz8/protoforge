@@ -5,6 +5,7 @@ import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { blockMetadata } from '@/lib/block-metadata'
 import { themePresets } from '@/lib/theme-presets'
+import { regenerateBlockWithAI } from '@/lib/generate-block'
 import type { BlockConfig } from '@/blocks/types'
 
 interface ChatMessage {
@@ -169,7 +170,7 @@ export function AgentPanel() {
     }
   }
 
-  function handleSend() {
+  async function handleSend() {
     const text = input.trim()
     if (!text) return
 
@@ -178,123 +179,136 @@ export function AgentPanel() {
     setInput('')
     setShowTyping(true)
 
-    setTimeout(() => {
-      setShowTyping(false)
-      const lower = text.toLowerCase()
+    const lower = text.toLowerCase()
 
-      // 1. If a block is currently selected, prioritize targeted element modification
-      if (selectedBlock) {
-        if (lower.includes('delete') || lower.includes('remove')) {
-          const removedType = selectedBlock.type
-          removeBlock(selectedBlock.id)
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `msg-${Date.now()}`,
-              role: 'agent',
-              text: `Removed the ${removedType} block from the canvas.`,
-            },
-          ])
-          toast.success(`Removed ${removedType} block`)
-          return
-        }
-
-        if (lower.includes('headline') || lower.includes('title') || lower.includes('heading')) {
-          const match = text.match(/["'](.+?)["']/) || text.match(/to\s+(.+)/i)
-          const newTitle = match?.[1]?.trim() || 'Accelerate Your Workflow with AI'
-          const propKey = selectedBlock.props.headline !== undefined ? 'headline' : 'title'
-          const oldVal = String(selectedBlock.props[propKey] || '')
-
-          updateBlockProps(selectedBlock.id, { [propKey]: newTitle })
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `msg-${Date.now()}`,
-              role: 'agent',
-              text: `Targeted update applied: Modified ${selectedBlock.type} ${propKey}.`,
-              applied: true,
-              patch: {
-                path: `blocks[${selectedBlock.id}].props.${propKey}`,
-                blockId: selectedBlock.id,
-                propKey,
-                value: newTitle,
-                removed: [`"${oldVal}"`],
-                added: [`"${newTitle}"`],
-              },
-            },
-          ])
-          toast.success(`Updated ${selectedBlock.type}`)
-          return
-        }
-
-        if (lower.includes('variant') || lower.includes('layout') || lower.includes('style')) {
-          const variants = selectedBlockMeta?.variants || ['default']
-          const found = variants.find((v) => lower.includes(v))
-          const targetVariant = found || variants[(variants.indexOf(selectedBlock.variant) + 1) % variants.length]
-          updateBlock(selectedBlock.id, { variant: targetVariant })
-          setMessages((prev) => [
-            ...prev,
-            {
-              id: `msg-${Date.now()}`,
-              role: 'agent',
-              text: `Switched targeted ${selectedBlock.type} to "${targetVariant}" variant.`,
-            },
-          ])
-          toast.success(`Variant changed to ${targetVariant}`)
-          return
-        }
+    // 1. If a block is currently selected, prioritize targeted element modification
+    if (selectedBlock) {
+      if (lower.includes('delete') || lower.includes('remove')) {
+        setShowTyping(false)
+        const removedType = selectedBlock.type
+        removeBlock(selectedBlock.id)
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-${Date.now()}`,
+            role: 'agent',
+            text: `Removed the ${removedType} block from the canvas.`,
+          },
+        ])
+        toast.success(`Removed ${removedType} block`)
+        return
       }
 
-      // 2. Global Add Block
-      const addMatch = lower.match(/add\s+(?:a\s+)?(\w+)/)
-      if (addMatch) {
-        const blockType = addMatch[1].replace(/s$/, '')
-        const meta = blockMetadata.find((b) => b.type === blockType || b.label.toLowerCase().includes(blockType))
-        if (meta) {
-          const newBlock: BlockConfig = {
-            id: `block-${Date.now()}`,
-            type: meta.type,
-            variant: meta.variants[0],
-            props: { ...meta.defaultProps },
-          }
-          addBlock(newBlock)
-          setMessages((prev) => [
-            ...prev,
-            { id: `msg-${Date.now()}`, role: 'agent', text: `Added a new ${meta.label} block to your canvas.` },
-          ])
-          toast.success(`${meta.label} added`)
-          return
-        }
+      if (lower.includes('variant') || lower.includes('layout') || lower.includes('style')) {
+        setShowTyping(false)
+        const variants = selectedBlockMeta?.variants || ['default']
+        const found = variants.find((v) => lower.includes(v))
+        const targetVariant = found || variants[(variants.indexOf(selectedBlock.variant) + 1) % variants.length]
+        updateBlock(selectedBlock.id, { variant: targetVariant })
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-${Date.now()}`,
+            role: 'agent',
+            text: `Switched targeted ${selectedBlock.type} to "${targetVariant}" variant.`,
+          },
+        ])
+        toast.success(`Variant changed to ${targetVariant}`)
+        return
       }
 
-      // 3. Global Theme change
-      const themeMatch = lower.match(/(?:make it|switch to|use|apply)\s+(?:the\s+)?(\w+)\s*(?:theme)?/)
-      if (themeMatch) {
-        const themeName = themeMatch[1]
-        const preset = themePresets.find((p) => p.id.includes(themeName) || p.name.toLowerCase().includes(themeName))
-        if (preset) {
-          setTheme(preset.theme)
-          setMessages((prev) => [
-            ...prev,
-            { id: `msg-${Date.now()}`, role: 'agent', text: `Applied the ${preset.name} theme.` },
-          ])
-          toast.success(`Theme updated to ${preset.name}`)
-          return
-        }
+      // True AI / Generative property modification on selected block
+      try {
+        const { updatedProps, explanation } = await regenerateBlockWithAI(selectedBlock, text)
+        setShowTyping(false)
+        updateBlockProps(selectedBlock.id, updatedProps)
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `msg-${Date.now()}`,
+            role: 'agent',
+            text: `Targeted update applied: ${explanation}`,
+            applied: true,
+            patch: {
+              path: `blocks[${selectedBlock.id}].props`,
+              blockId: selectedBlock.id,
+              propKey: 'props',
+              value: updatedProps,
+            },
+          },
+        ])
+        toast.success(`Refined ${selectedBlock.type}`)
+        return
+      } catch (err) {
+        console.error(err)
       }
+    }
 
-      // Fallback
+    setShowTyping(false)
+
+    // 2. Global Add Block
+    const addMatch = lower.match(/add\s+(?:a\s+)?([a-z-]+)/)
+    if (addMatch) {
+      const queryType = addMatch[1].replace(/s$/, '').toLowerCase()
+      const meta = blockMetadata.find(
+        (b) =>
+          b.type === queryType ||
+          b.type.includes(queryType) ||
+          b.label.toLowerCase().includes(queryType) ||
+          (queryType === 'table' && b.type === 'data-table') ||
+          (queryType === 'kanban' && b.type === 'kanban-board') ||
+          (queryType === 'chart' && b.type === 'dashboard-chart') ||
+          (queryType === 'metric' && b.type === 'dashboard-stats') ||
+          (queryType === 'bento' && b.type === 'bento-grid') ||
+          (queryType === 'product' && b.type === 'product-grid')
+      )
+      if (meta) {
+        const newBlock: BlockConfig = {
+          id: `block-${meta.type}-${Date.now()}`,
+          type: meta.type,
+          variant: meta.variants[0],
+          props: { ...meta.defaultProps },
+        }
+        addBlock(newBlock)
+        setMessages((prev) => [
+          ...prev,
+          { id: `msg-${Date.now()}`, role: 'agent', text: `Added a new ${meta.label} section to your canvas.` },
+        ])
+        toast.success(`${meta.label} added`)
+        return
+      }
+    }
+
+    // 3. Global Theme change
+    if (lower.includes('theme') || lower.includes('dark') || lower.includes('light') || lower.includes('minimal')) {
+      let targetPreset = themePresets[0]
+      if (lower.includes('dark') || lower.includes('cyber')) {
+        targetPreset = themePresets.find((p) => p.id === 'cyber' || p.id === 'slate') || themePresets[0]
+      } else if (lower.includes('minimal') || lower.includes('clean') || lower.includes('light')) {
+        targetPreset = themePresets.find((p) => p.id === 'clean' || p.id === 'ivory') || themePresets[1]
+      } else if (lower.includes('warm') || lower.includes('amber')) {
+        targetPreset = themePresets.find((p) => p.id === 'amber') || themePresets[2]
+      }
+      setTheme(targetPreset.theme)
       setMessages((prev) => [
         ...prev,
-        {
-          id: `msg-${Date.now()}`,
-          role: 'agent',
-          text: selectedBlock
-            ? `I can modify this ${selectedBlock.type} block for you. Try clicking the quick actions above or ask to "rewrite headline", "make it split layout", or "add demo button".`
-            : 'Select any element on canvas to target it, or ask to "add a pricing section", "switch to minimal theme", or "add FAQ".',
-        },
+        { id: `msg-${Date.now()}`, role: 'agent', text: `Applied the ${targetPreset.name} theme palette.` },
       ])
-    }, 600)
+      toast.success(`Theme updated to ${targetPreset.name}`)
+      return
+    }
+
+    // Fallback
+    setMessages((prev) => [
+      ...prev,
+      {
+        id: `msg-${Date.now()}`,
+        role: 'agent',
+        text: selectedBlock
+          ? `I can modify this ${selectedBlock.type} block for you. Try clicking the quick actions above or ask to "rewrite headline", "make it split layout", or "add demo button".`
+          : 'Select any element on canvas to target it, or ask to "add a pricing section", "switch to minimal theme", or "add FAQ".',
+      },
+    ])
   }
 
   return (
