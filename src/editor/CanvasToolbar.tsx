@@ -55,7 +55,7 @@ function AddPagePopover({ onAdd, onClose }: { onAdd: (name: string, path: string
             }}
             onKeyDown={(e) => { if (e.key === 'Enter') submit(); if (e.key === 'Escape') onClose() }}
             placeholder="About"
-            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-green"
+            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-indigo-500"
           />
         </div>
         <div>
@@ -65,13 +65,13 @@ function AddPagePopover({ onAdd, onClose }: { onAdd: (name: string, path: string
             onChange={(e) => setPath(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') submit(); if (e.key === 'Escape') onClose() }}
             placeholder="/about"
-            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-green font-mono"
+            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-indigo-500 font-mono"
           />
         </div>
         <button
           onClick={submit}
           disabled={!name.trim()}
-          className="w-full py-1.5 rounded bg-green text-black text-[11px] font-semibold hover:bg-green-dim transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+          className="w-full py-1.5 rounded bg-indigo-600 text-white text-[11px] font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
         >
           Add Page
         </button>
@@ -113,7 +113,7 @@ function PageTab({ page, isActive, onClick, onRename, onDelete, canDelete }: {
           if (e.key === 'Enter') commitRename()
           if (e.key === 'Escape') { setName(page.name); setEditing(false) }
         }}
-        className="px-2 py-1 rounded text-xs bg-bg-3 border border-green outline-none w-20"
+        className="px-2 py-1 rounded text-xs bg-bg-3 border border-indigo-500 outline-none w-20"
         onClick={(e) => e.stopPropagation()}
       />
     )
@@ -209,7 +209,7 @@ export function CanvasToolbar() {
         <div className="relative">
           <button
             onClick={() => setShowAddPage(!showAddPage)}
-            className="w-6 h-6 rounded flex items-center justify-center text-text-3 hover:text-green hover:bg-bg-2 transition-all"
+            className="w-6 h-6 rounded flex items-center justify-center text-text-3 hover:text-indigo-400 hover:bg-bg-2 transition-all"
             title="Add page"
             aria-label="Add page"
           >
@@ -280,7 +280,7 @@ export function CanvasToolbar() {
         <button
           onClick={togglePreview}
           className={`h-7 px-2 rounded flex items-center gap-1 text-[11px] transition-all ${
-            previewMode ? 'bg-green-glow text-green' : 'text-text-3 hover:text-text-1 hover:bg-bg-3'
+            previewMode ? 'bg-indigo-500/15 text-indigo-400 font-medium' : 'text-text-3 hover:text-text-1 hover:bg-bg-3'
           }`}
           title="Preview (P)"
           aria-label="Toggle preview mode"
@@ -294,7 +294,7 @@ export function CanvasToolbar() {
         <button
           onClick={toggleJsonDrawer}
           className={`h-7 px-2 rounded flex items-center gap-1 text-[11px] transition-all ${
-            jsonDrawerOpen ? 'bg-green-glow text-green' : 'text-text-3 hover:text-text-1 hover:bg-bg-3'
+            jsonDrawerOpen ? 'bg-indigo-500/15 text-indigo-400 font-medium' : 'text-text-3 hover:text-text-1 hover:bg-bg-3'
           }`}
           title="JSON (J)"
           aria-label="Toggle JSON drawer"

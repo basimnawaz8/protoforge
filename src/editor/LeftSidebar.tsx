@@ -55,7 +55,7 @@ function ComponentsPanel() {
             placeholder="Search components..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pr-2 py-1.5 rounded-md border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-green placeholder:text-text-3"
+            className="w-full pr-2 py-1.5 rounded-md border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-indigo-500 placeholder:text-text-3"
             style={{ paddingLeft: '1.625rem' }}
           />
         </div>

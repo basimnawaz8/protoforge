@@ -65,7 +65,7 @@ function SortableLayer({ block, isSelected, onSelect, onDuplicate, onRemove }: {
       style={style}
       onClick={onSelect}
       className={`group px-2.5 py-2 rounded-md text-[12.5px] flex items-center gap-2 transition-all cursor-pointer select-none relative ${
-        isSelected ? 'bg-green-glow text-green' : 'text-text-1 hover:bg-bg-3 hover:text-text-0'
+        isSelected ? 'bg-indigo-500/15 text-indigo-400 font-medium' : 'text-text-1 hover:bg-bg-3 hover:text-text-0'
       }`}
     >
       <div
@@ -78,7 +78,7 @@ function SortableLayer({ block, isSelected, onSelect, onDuplicate, onRemove }: {
       </div>
 
       <div className={`w-[26px] h-[26px] rounded flex items-center justify-center text-[11px] shrink-0 border ${
-        isSelected ? 'border-green/30 bg-green-glow' : 'border-border-default bg-bg-3'
+        isSelected ? 'border-indigo-500/40 bg-indigo-500/20 text-indigo-400' : 'border-border-default bg-bg-3'
       }`}>
         <Icon size={13} />
       </div>
@@ -116,8 +116,7 @@ function AddComponentPopover({ onAdd, onClose }: { onAdd: (type: BlockType) => v
     if (!acc[b.category]) acc[b.category] = []
     acc[b.category].push(b)
     return acc
-  }, {})
-
+  }, {})\n
   return (
     <div className="absolute bottom-[52px] left-2 right-2 bg-bg-2 border border-border-default rounded-lg p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.4)] z-10 max-h-[280px] overflow-y-auto">
       <input
@@ -127,7 +126,7 @@ function AddComponentPopover({ onAdd, onClose }: { onAdd: (type: BlockType) => v
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         onKeyDown={(e) => e.key === 'Escape' && onClose()}
-        className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-green mb-1"
+        className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-3 text-text-0 text-[11.5px] outline-none focus:border-indigo-500 mb-1"
       />
       {Object.entries(grouped).map(([category, items]) => (
         <div key={category}>
@@ -245,7 +244,7 @@ export function LayersPanel() {
       <div className="p-2 border-t border-border-subtle relative">
         <button
           onClick={() => setShowPopover(!showPopover)}
-          className="w-full py-2 rounded-md border border-dashed border-border-default text-text-2 text-xs flex items-center justify-center gap-1.5 transition-all hover:border-green hover:text-green hover:bg-green-glow2"
+          className="w-full py-2 rounded-md border border-dashed border-border-default text-text-2 text-xs flex items-center justify-center gap-1.5 transition-all hover:border-indigo-500 hover:text-indigo-400 hover:bg-indigo-500/10"
         >
           <Plus size={13} />
           Add Component
