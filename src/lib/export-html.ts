@@ -787,7 +787,7 @@ const defaultTestimonials: TestimonialItem[] = [
   {
     name: 'Sarah Chen',
     role: 'CEO at TechCorp',
-    quote: 'OpenPage completely changed how we build landing pages. The JSON config approach is genius.',
+    quote: 'ProtoForge completely transformed how our product teams prototype. The JSON layout schema approach is genius.',
     rating: 5,
   },
   {
@@ -924,24 +924,24 @@ interface FaqItem {
 
 const defaultFaqs: FaqItem[] = [
   {
-    question: 'What is OpenPage?',
+    question: 'What is ProtoForge?',
     answer:
-      'OpenPage is a visual website builder that uses structured JSON config as the source of truth. Both humans and AI agents can edit the same config to build beautiful websites.',
+      'ProtoForge is an AI-assisted prompt-to-UI prototype generator that uses structured JSON layout schema as the source of truth. Both humans and AI agents can edit the same schema to generate and refine prototypes.',
   },
   {
-    question: 'How does the JSON config work?',
+    question: 'How does the JSON layout schema work?',
     answer:
-      'Every website is represented as a JSON document with blocks, styles, and content. The visual editor reads and writes this JSON, and agents can make surgical edits via the API.',
+      'Every prototype is represented as a structured JSON document with pages, blocks, theme tokens, and component props. The visual editor renders and updates this schema in real-time.',
   },
   {
     question: 'Can I use my own components?',
     answer:
-      'Yes! OpenPage supports custom components. You can build your own blocks following our component schema and register them in the block registry.',
+      'Yes! ProtoForge supports custom components. You can build your own blocks following our component schema and register them in the block registry.',
   },
   {
-    question: 'Is it free to use?',
+    question: 'How can I export my prototype?',
     answer:
-      'OpenPage offers a free tier for personal projects with up to 5 blocks. Pro and Team plans unlock unlimited blocks, custom domains, and priority support.',
+      'ProtoForge supports one-click export to production-ready React (Tailwind TSX), standalone self-contained HTML/CSS, and structured JSON layout schema.',
   },
 ]
 
