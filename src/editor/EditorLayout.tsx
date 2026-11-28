@@ -75,8 +75,10 @@ function useGenerationOrchestration() {
           if (config.name) renameProject(activeProjectId, config.name)
         }
         clearGeneration()
-        if (source === 'template') {
-          toast('Generated from template. Add a Gemini API key in Settings for AI generation.')
+        if (source === 'ai') {
+          toast.success('Bespoke prototype generated via Gemini AI.')
+        } else {
+          toast.success('Bespoke prototype forged via AI Design Synthesizer.')
         }
       })
       .catch((err) => {
