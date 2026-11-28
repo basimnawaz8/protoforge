@@ -8,8 +8,8 @@ const VALID_BLOCK_TYPES = new Set<string>(blockMetadata.map((b) => b.type))
 const VARIANT_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, new Set(b.variants)]))
 const DEFAULT_PROPS_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, b.defaultProps]))
 
-const GEMINI_MODEL = 'gemini-3-flash-preview'
-const STORAGE_KEY = 'openpage-gemini-key'
+const GEMINI_MODEL = 'gemini-2.0-flash'
+const STORAGE_KEYS = ['protoforge-gemini-key', 'openpage-gemini-key']
 
 export interface GenerationResult {
   config: SiteConfig
@@ -18,7 +18,11 @@ export interface GenerationResult {
 
 export async function generateSiteConfig(prompt: string, signal?: AbortSignal): Promise<GenerationResult> {
   // 1. Try client-side Gemini if key exists
-  const apiKey = localStorage.getItem(STORAGE_KEY)
+  let apiKey: string | null = null
+  for (const k of STORAGE_KEYS) {
+    apiKey = localStorage.getItem(k)
+    if (apiKey) break
+  }
   if (apiKey) {
     try {
       const config = await callGeminiDirect(prompt, apiKey, signal)

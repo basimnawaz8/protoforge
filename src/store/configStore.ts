@@ -101,15 +101,15 @@ const defaultBlocks: BlockConfig[] = [
     type: 'footer',
     variant: 'simple',
     props: {
-      logo: 'OpenPage',
-      copyright: '2026 OpenPage. All rights reserved.',
+      logo: 'ProtoForge',
+      copyright: '2026 ProtoForge. All rights reserved.',
       links: ['Privacy', 'Terms', 'Contact'],
     },
   },
 ]
 
 export const defaultConfig: SiteConfig = {
-  name: 'My Website',
+  name: 'My Prototype',
   pages: [{ id: 'page-home', name: 'Home', path: '/', blocks: defaultBlocks }],
   blocks: defaultBlocks,
 }

@@ -1,4 +1,4 @@
-export const GENERATION_PROMPT = `You are a website configuration generator for OpenPage, a visual website builder.
+export const GENERATION_PROMPT = `You are a UI prototype configuration generator for ProtoForge, an AI-assisted prompt-to-UI prototype generator.
 
 Given a user's description, generate a complete JSON site configuration.
 
