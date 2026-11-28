@@ -6,7 +6,19 @@ const GEMINI_MODEL = 'gemini-2.0-flash'
 const STORAGE_KEYS = ['protoforge-gemini-key', 'openpage-gemini-key']
 
 export interface DesignInference {
-  modality: 'fintech-dashboard' | 'kanban-app' | 'ecommerce-luxury' | 'restaurant-culinary' | 'architecture-portfolio' | 'developer-platform' | 'custom'
+  modality:
+    | 'fintech-dashboard'
+    | 'kanban-app'
+    | 'ecommerce-luxury'
+    | 'restaurant-culinary'
+    | 'architecture-portfolio'
+    | 'travel-booking'
+    | 'education-platform'
+    | 'healthcare-clinic'
+    | 'fitness-mobile'
+    | 'saas-marketing'
+    | 'developer-platform'
+    | 'custom'
   brandName: string
   themePreset: Partial<ThemeConfig>
   summary: string
@@ -24,54 +36,54 @@ export interface GenerationOutcome {
 export function analyzePromptDomain(prompt: string): DesignInference {
   const brandName = extractBrandName(prompt)
 
-  // 1. Fintech / Trading / Executive Dashboard
-  if (/\b(dashboard|fintech|balance|balances|analytics|trading|treasury|metrics?)\b/i.test(prompt)) {
+  // 1. Mobile Fitness / Athletic Tracker
+  if (/\b(fitness|workout|exercise|gym|athletic|runner|cardio|running|heart\s*rate|steps|calories|reps)\b/i.test(prompt)) {
     return {
-      modality: 'fintech-dashboard',
-      brandName: brandName || 'Apex Capital',
+      modality: 'fitness-mobile',
+      brandName: brandName || 'PulseFit Mobile',
       themePreset: {
-        bg0: '#070a11', bg1: '#0e1320', bg2: '#141c2e', bg3: '#1b253c', bg4: '#23304c', bg5: '#2c3c5e',
-        text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
-        accent: '#6366f1', accentDim: '#4f46e5',
-        borderDefault: '#1e293b', borderSubtle: '#141e2e', borderHover: '#334155',
+        bg0: '#090d09', bg1: '#111711', bg2: '#1a231a', bg3: '#243124', bg4: '#304130', bg5: '#3e533e',
+        text0: '#f7fee7', text1: '#ecfccb', text2: '#bef264', text3: '#84cc16',
+        accent: '#84cc16', accentDim: '#65a30d',
+        borderDefault: '#263826', borderSubtle: '#162216', borderHover: '#385238',
+        fontSans: 'Plus Jakarta Sans', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
+        radius: 12, radiusLg: 18,
+      },
+      summary: 'Mobile-first athletic conditioning dashboard with biometric metrics, heart rate zones, routine logs, and structured coaching protocols.',
+    }
+  }
+
+  // 2. Healthcare / Clinical Portal & Appointments
+  if (/\b(health(?:care)?|medical|clinic|doctor|patient|appointment|hospital|wellness|telehealth|clinical|provider)\b/i.test(prompt)) {
+    return {
+      modality: 'healthcare-clinic',
+      brandName: brandName || 'NovaHealth Care',
+      themePreset: {
+        bg0: '#07151a', bg1: '#0b2027', bg2: '#112d37', bg3: '#183c49', bg4: '#214e5e', bg5: '#2b6275',
+        text0: '#f0fdfa', text1: '#ccfbf1', text2: '#99f6e4', text3: '#5eead4',
+        accent: '#0d9488', accentDim: '#0f766e',
+        borderDefault: '#16434f', borderSubtle: '#0e2b33', borderHover: '#1f5a6a',
         fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
-      summary: 'Data-dense financial operations interface with real-time liquidity charts, ledger, and multi-currency metrics.',
+      summary: 'Accessible patient healthcare portal with vital signs telemetry, appointment ledger, multidisciplinary clinical specialties, and provider inquiry.',
     }
   }
 
-  // 2. Project Management / Kanban Workflow
-  if (/\b(kanban|project\s+management|tasks?|sprints?|scrum|trello|jira|flowboard)\b/i.test(prompt)) {
+  // 3. Online Education / LMS & Academy
+  if (/\b(education|courses?|learning|lms|students?|lessons?|curriculum|study|academy|syllabus|elearning|university)\b/i.test(prompt)) {
     return {
-      modality: 'kanban-app',
-      brandName: brandName || 'FlowForge',
+      modality: 'education-platform',
+      brandName: brandName || 'Nexus Academy',
       themePreset: {
-        bg0: '#090d16', bg1: '#0f172a', bg2: '#1e293b', bg3: '#334155', bg4: '#475569', bg5: '#64748b',
-        text0: '#f8fafc', text1: '#e2e8f0', text2: '#94a3b8', text3: '#64748b',
-        accent: '#10b981', accentDim: '#059669',
-        borderDefault: '#334155', borderSubtle: '#1e293b', borderHover: '#475569',
-        fontSans: 'Plus Jakarta Sans', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
+        bg0: '#0c0a17', bg1: '#120f24', bg2: '#1b1736', bg3: '#26204a', bg4: '#332b61', bg5: '#42387a',
+        text0: '#f8fafc', text1: '#e2e8f0', text2: '#a5b4fc', text3: '#6366f1',
+        accent: '#8b5cf6', accentDim: '#7c3aed',
+        borderDefault: '#27204e', borderSubtle: '#171333', borderHover: '#3b3272',
+        fontSans: 'Inter', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
-      summary: 'Collaborative task execution workspace with sprint columns, priority queues, and team throughput metrics.',
-    }
-  }
-
-  // 3. Luxury / High-Fashion Ecommerce
-  if (/\b(fashion|luxury|ecommerce|e-commerce|shop|apparel|clothing|boutique|jewelry|couture)\b/i.test(prompt)) {
-    return {
-      modality: 'ecommerce-luxury',
-      brandName: brandName || 'Maison Vane',
-      themePreset: {
-        bg0: '#141211', bg1: '#1c1917', bg2: '#292524', bg3: '#3d3835', bg4: '#524b47', bg5: '#6b635e',
-        text0: '#fdfbf7', text1: '#f5f0e8', text2: '#d4ccbf', text3: '#a3998b',
-        accent: '#c5a880', accentDim: '#a88c65',
-        borderDefault: '#36312e', borderSubtle: '#262220', borderHover: '#4d4642',
-        fontSans: 'Inter', fontDisplay: 'Playfair Display', fontMono: 'JetBrains Mono',
-        radius: 4, radiusLg: 8,
-      },
-      summary: 'Editorial luxury commerce storefront with bespoke typography, curated product catalog, and craft storytelling.',
+      summary: 'Comprehensive student learning dashboard with study cadence tracking, enrolled course cards, syllabus ledger, and academic metrics.',
     }
   }
 
@@ -92,8 +104,42 @@ export function analyzePromptDomain(prompt: string): DesignInference {
     }
   }
 
-  // 5. Architectural / Creative Portfolio
-  if (/\b(portfolio|architect(ural|ure)?|creative|studio|designer|personal|photography|monograph)\b/i.test(prompt)) {
+  // 5. Travel & Hospitality Booking
+  if (/\b(travel|tours?|hotels?|destinations?|flights?|trips?|vacations?|resorts?|hospitality|expeditions?|airbnb|villas?)\b/i.test(prompt)) {
+    return {
+      modality: 'travel-booking',
+      brandName: brandName || 'AeroVenture Stays',
+      themePreset: {
+        bg0: '#08121a', bg1: '#0e1c27', bg2: '#162938', bg3: '#1f384c', bg4: '#2a4962', bg5: '#375c7a',
+        text0: '#f8fafc', text1: '#e2e8f0', text2: '#94a3b8', text3: '#64748b',
+        accent: '#0284c7', accentDim: '#0369a1',
+        borderDefault: '#1e3a52', borderSubtle: '#122535', borderHover: '#2b5273',
+        fontSans: 'Plus Jakarta Sans', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
+        radius: 10, radiusLg: 16,
+      },
+      summary: 'Immersive travel discovery and booking portal featuring curated destination cards, experiential bento highlights, and worldwide travel stats.',
+    }
+  }
+
+  // 6. Luxury / High-Fashion Ecommerce
+  if (/\b(fashion|luxury|ecommerce|e-commerce|shop|apparel|clothing|boutique|jewelry|couture)\b/i.test(prompt)) {
+    return {
+      modality: 'ecommerce-luxury',
+      brandName: brandName || 'Maison Vane',
+      themePreset: {
+        bg0: '#141211', bg1: '#1c1917', bg2: '#292524', bg3: '#3d3835', bg4: '#524b47', bg5: '#6b635e',
+        text0: '#fdfbf7', text1: '#f5f0e8', text2: '#d4ccbf', text3: '#a3998b',
+        accent: '#c5a880', accentDim: '#a88c65',
+        borderDefault: '#36312e', borderSubtle: '#262220', borderHover: '#4d4642',
+        fontSans: 'Inter', fontDisplay: 'Playfair Display', fontMono: 'JetBrains Mono',
+        radius: 4, radiusLg: 8,
+      },
+      summary: 'Editorial luxury commerce storefront with bespoke typography, curated product catalog, and craft storytelling.',
+    }
+  }
+
+  // 7. Architectural / Creative Portfolio
+  if (/\b(portfolio|architect(?:ural|ure)?|creative|studio|designer|personal|photography|monograph)\b/i.test(prompt)) {
     return {
       modality: 'architecture-portfolio',
       brandName: brandName || 'Studio Kōsen',
@@ -109,7 +155,58 @@ export function analyzePromptDomain(prompt: string): DesignInference {
     }
   }
 
-  // 6. Developer Platform / API Tooling
+  // 8. Project Management / Kanban Workflow
+  if (/\b(kanban|project\s+management|tasks?|sprints?|scrum|trello|jira|flowboard)\b/i.test(prompt)) {
+    return {
+      modality: 'kanban-app',
+      brandName: brandName || 'FlowForge',
+      themePreset: {
+        bg0: '#090d16', bg1: '#0f172a', bg2: '#1e293b', bg3: '#334155', bg4: '#475569', bg5: '#64748b',
+        text0: '#f8fafc', text1: '#e2e8f0', text2: '#94a3b8', text3: '#64748b',
+        accent: '#10b981', accentDim: '#059669',
+        borderDefault: '#334155', borderSubtle: '#1e293b', borderHover: '#475569',
+        fontSans: 'Plus Jakarta Sans', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
+        radius: 8, radiusLg: 12,
+      },
+      summary: 'Collaborative task execution workspace with sprint columns, priority queues, and team throughput metrics.',
+    }
+  }
+
+  // 9. SaaS Marketing / Product Launch / High-Conversion Landing Page
+  if (/\b(saas|software|marketing|landing\s+page|b2b|subscription|startup\s+launch|product\s+hunt|pricing)\b/i.test(prompt)) {
+    return {
+      modality: 'saas-marketing',
+      brandName: brandName || 'Synthetix AI',
+      themePreset: {
+        bg0: '#080811', bg1: '#0e0e1c', bg2: '#16162a', bg3: '#20203a', bg4: '#2c2c4e', bg5: '#3a3a64',
+        text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
+        accent: '#6366f1', accentDim: '#4f46e5',
+        borderDefault: '#1e1e38', borderSubtle: '#121224', borderHover: '#2e2e54',
+        fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+        radius: 8, radiusLg: 12,
+      },
+      summary: 'High-conversion SaaS marketing landing page with interactive hero, feature bento grid, enterprise metrics, transparent pricing tiers, and FAQ.',
+    }
+  }
+
+  // 10. Fintech / Trading / Executive Dashboard
+  if (/\b(fintech|balance|balances|analytics|trading|treasury|ledger|banking|liquidity|invest(?:ment|ing)|capital|crypto|dashboard)\b/i.test(prompt)) {
+    return {
+      modality: 'fintech-dashboard',
+      brandName: brandName || 'Apex Capital',
+      themePreset: {
+        bg0: '#070a11', bg1: '#0e1320', bg2: '#141c2e', bg3: '#1b253c', bg4: '#23304c', bg5: '#2c3c5e',
+        text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
+        accent: '#6366f1', accentDim: '#4f46e5',
+        borderDefault: '#1e293b', borderSubtle: '#141e2e', borderHover: '#334155',
+        fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+        radius: 8, radiusLg: 12,
+      },
+      summary: 'Data-dense financial operations interface with real-time liquidity charts, ledger, and multi-currency metrics.',
+    }
+  }
+
+  // Default: Developer Platform / API Tooling
   return {
     modality: 'developer-platform',
     brandName: brandName || 'ProtoForge Engine',
@@ -566,7 +663,7 @@ export function synthesizeTailoredLayout(prompt: string): SiteConfig {
         {
           id: 'block-bento-1',
           type: 'bento-grid',
-          variant: 'asymmetric',
+          variant: 'default',
           props: {
             eyebrow: 'Spatial Research',
             title: 'Monograph Highlights & Material Studies',
@@ -644,6 +741,625 @@ Every commission begins with an eight-week solar and acoustic survey of the topo
         name: brandName,
         theme: themePreset,
         pages: [{ id: 'page-home', name: 'Portfolio', path: '/', blocks }],
+        blocks,
+      }
+    }
+
+    case 'travel-booking': {
+      const blocks: BlockConfig[] = [
+        {
+          id: 'block-navbar-1',
+          type: 'navbar',
+          variant: 'default',
+          props: {
+            logo: brandName,
+            links: ['Destinations', 'Private Villas', 'Expeditions', 'Concierge'],
+            ctaText: 'Plan Journey',
+          },
+        },
+        {
+          id: 'block-hero-1',
+          type: 'hero',
+          variant: 'gradient',
+          props: {
+            badge: '2026 Private Collection',
+            headline: 'Discover Earth’s Most Remote Sanctuaries',
+            subheadline: 'Handpicked private villas, chartered expeditions, and immersive cultural journeys curated with bespoke concierge service.',
+            primaryCta: 'Explore Sanctuaries',
+            secondaryCta: 'Custom Itinerary',
+          },
+        },
+        {
+          id: 'block-product-grid-1',
+          type: 'product-grid',
+          variant: 'default',
+          props: {
+            label: 'Curated Escapes',
+            title: 'Featured Sanctuaries & Private Estates',
+            subtitle: 'Inspected rigorously across 140 luxury hospitality benchmarks.',
+            items: [
+              {
+                id: 'dest-1',
+                name: 'Amalfi Cliffside Glass Sanctuary',
+                price: '$1,450 / night',
+                originalPrice: '$1,800',
+                badge: 'Private Beach',
+                rating: 4.98,
+                category: 'Italy',
+                imageUrl: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'dest-2',
+                name: 'Kyoto Bamboo Forest Ryokan',
+                price: '$980 / night',
+                badge: 'Onsen Suite',
+                rating: 4.99,
+                category: 'Japan',
+                imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'dest-3',
+                name: 'Zermatt Alpine Glass Chalet',
+                price: '$2,100 / night',
+                badge: 'Matterhorn View',
+                rating: 5.0,
+                category: 'Switzerland',
+                imageUrl: 'https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'dest-4',
+                name: 'Santorini Caldera Horizon Villa',
+                price: '$1,650 / night',
+                badge: 'Sunset Infinity',
+                rating: 4.97,
+                category: 'Greece',
+                imageUrl: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=800&q=80',
+              },
+            ],
+          },
+        },
+        {
+          id: 'block-bento-1',
+          type: 'bento-grid',
+          variant: 'default',
+          props: {
+            label: 'The Hospitality Standard',
+            title: 'End-to-End Travel Logistics',
+            subtitle: 'We orchestrate every mile of your journey with meticulous precision.',
+            items: [
+              {
+                title: 'Private Aviation & Yacht Transfers',
+                subtitle: 'Seamless tarmac-to-estate transitions with verified global charter partners.',
+                tag: 'Air & Sea',
+                size: 'large',
+                imageUrl: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                title: 'Resident Private Chefs',
+                subtitle: 'Hyper-local seasonal dining crafted in your villa kitchen daily.',
+                tag: 'Gastronomy',
+                size: 'small',
+              },
+              {
+                title: 'Regenerative Footprint',
+                subtitle: '100% verified carbon offset on all domestic and chartered transit.',
+                tag: 'Sustainability',
+                size: 'small',
+              },
+            ],
+          },
+        },
+        {
+          id: 'block-stats-1',
+          type: 'stats',
+          variant: 'grid',
+          props: {
+            title: 'The Global Portfolio',
+            items: [
+              { value: '48', label: 'Countries Explored' },
+              { value: '2,400+', label: 'Verified Private Estates' },
+              { value: '4.98 / 5', label: 'Member Rating' },
+              { value: '24/7', label: 'On-Ground Concierge' },
+            ],
+          },
+        },
+        {
+          id: 'block-newsletter-1',
+          type: 'newsletter',
+          variant: 'simple',
+          props: {
+            title: 'The Private Voyager Dispatch',
+            subtitle: 'Be the first to access newly unsealed estates and seasonal private island previews.',
+            buttonText: 'Request Access',
+            socialProof: 'Over 28,000 discerning travelers worldwide',
+          },
+        },
+        {
+          id: 'block-footer-1',
+          type: 'footer',
+          variant: 'multi-column',
+          props: {
+            logo: brandName,
+            copyright: `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`,
+            links: ['Private Stays', 'Charter Fleet', 'Curated Journeys', 'Terms of Concierge'],
+          },
+        },
+      ]
+
+      return {
+        name: brandName,
+        theme: themePreset,
+        pages: [{ id: 'page-home', name: 'Travel Portal', path: '/', blocks }],
+        blocks,
+      }
+    }
+
+    case 'education-platform': {
+      const blocks: BlockConfig[] = [
+        {
+          id: 'block-app-nav-1',
+          type: 'app-sidebar',
+          variant: 'default',
+          props: {
+            appName: brandName,
+            workspace: 'Computer Science & AI Honors',
+            items: [
+              { label: 'Overview', icon: 'LayoutDashboard', active: true },
+              { label: 'Enrolled Courses', icon: 'BarChart2', badge: '4' },
+              { label: 'Assignments', icon: 'CreditCard', badge: '2 Due' },
+              { label: 'Live Studios', icon: 'Users', badge: 'Live' },
+              { label: 'Settings', icon: 'Settings' },
+            ],
+            userName: 'Sophia Patel',
+            userRole: 'Student Scholar',
+          },
+        },
+        {
+          id: 'block-dashboard-stats-1',
+          type: 'dashboard-stats',
+          variant: 'cards',
+          props: {
+            title: 'Academic Performance & Study Cadence',
+            subtitle: 'Continuous mastery benchmarks across enrolled engineering curricula',
+            items: [
+              { title: 'Weekly Study Volume', value: '28.4 hrs', change: '+14.2% vs target', isPositive: true, timeframe: 'optimal pace', icon: 'TrendingUp' },
+              { title: 'Curriculum Completion', value: '78.5%', change: '3 of 4 courses', isPositive: true, timeframe: 'on schedule', icon: 'Activity' },
+              { title: 'Cumulative GPA', value: '3.94 / 4.0', change: 'Dean’s Honor List', isPositive: true, timeframe: 'Fall Semester', icon: 'Shield' },
+              { title: 'Active Streak', value: '24 Days', change: 'Top 5% of cohort', isPositive: true, timeframe: 'consistent', icon: 'Users' },
+            ],
+          },
+        },
+        {
+          id: 'block-dashboard-chart-1',
+          type: 'dashboard-chart',
+          variant: 'area',
+          props: {
+            title: 'Weekly Study Hours & Focus Distribution',
+            subtitle: 'Synchronous lab hours, research reading, and code synthesis sessions',
+            total: '28.4 Total Hours',
+            change: '+4.2 hrs over target cadence',
+            points: [
+              { label: 'Mon', value: 4.5 }, { label: 'Tue', value: 5.2 }, { label: 'Wed', value: 3.8 },
+              { label: 'Thu', value: 6.1 }, { label: 'Fri', value: 4.2 }, { label: 'Sat', value: 2.6 },
+              { label: 'Sun', value: 2.0 },
+            ],
+          },
+        },
+        {
+          id: 'block-product-grid-1',
+          type: 'product-grid',
+          variant: 'default',
+          props: {
+            label: 'Current Courses',
+            title: 'Active Enrolled Modules',
+            subtitle: 'Interactive programming labs, seminar discussions, and peer evaluations.',
+            items: [
+              {
+                id: 'course-1',
+                name: 'Distributed Consensus & Raft Protocols',
+                price: 'Module 6 of 8',
+                originalPrice: 'CS-481',
+                badge: 'In Progress',
+                rating: 4.95,
+                category: 'Systems',
+                imageUrl: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'course-2',
+                name: 'Deep Generative Architectures & Attention',
+                price: 'Module 4 of 10',
+                originalPrice: 'AI-502',
+                badge: 'Quiz Tomorrow',
+                rating: 4.98,
+                category: 'Deep Learning',
+                imageUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'course-3',
+                name: 'Human-Computer Interaction Studio',
+                price: 'Module 7 of 8',
+                originalPrice: 'HCI-320',
+                badge: 'Final Prototype',
+                rating: 5.0,
+                category: 'UX Engineering',
+                imageUrl: 'https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'course-4',
+                name: 'Type-Safe Systems in Rust & TypeScript',
+                price: 'Module 3 of 6',
+                originalPrice: 'CS-340',
+                badge: 'Assignment Live',
+                rating: 4.9,
+                category: 'Software Architecture',
+                imageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80',
+              },
+            ],
+          },
+        },
+        {
+          id: 'block-data-table-1',
+          type: 'data-table',
+          variant: 'default',
+          props: {
+            title: 'Upcoming Deliverables & Assessments',
+            subtitle: 'Automated grading pipeline and peer review deadlines',
+            rows: [
+              { id: 'ASG-101', name: 'Raft Consensus Implementation', subtitle: 'CS-481 Lab 4', status: 'completed', amount: 'Grade: 98/100', date: 'Graded Today', category: 'Project' },
+              { id: 'ASG-102', name: 'Diffusion Model Sampling Optimizations', subtitle: 'AI-502 Midterm Paper', status: 'active', amount: 'Due Friday, 11:59 PM', date: 'In Review', category: 'Lab' },
+              { id: 'ASG-103', name: 'ProtoForge Usability Benchmark Study', subtitle: 'HCI-320 Phase 4 Report', status: 'pending', amount: 'Due Nov 30', date: 'Drafting', category: 'Research' },
+              { id: 'ASG-104', name: 'Zero-Copy Serialization Ledger', subtitle: 'CS-340 Problem Set', status: 'completed', amount: 'Grade: 100/100', date: 'Nov 24', category: 'Homework' },
+            ],
+          },
+        },
+      ]
+
+      return {
+        name: brandName,
+        theme: themePreset,
+        pages: [{ id: 'page-home', name: 'Learning Dashboard', path: '/', blocks }],
+        blocks,
+      }
+    }
+
+    case 'healthcare-clinic': {
+      const blocks: BlockConfig[] = [
+        {
+          id: 'block-app-nav-1',
+          type: 'app-sidebar',
+          variant: 'default',
+          props: {
+            appName: brandName,
+            workspace: 'Patient Care Portal',
+            items: [
+              { label: 'Health Overview', icon: 'LayoutDashboard', active: true },
+              { label: 'Appointments', icon: 'CreditCard', badge: 'Next: 2 PM' },
+              { label: 'Medical Records', icon: 'BarChart2' },
+              { label: 'Prescriptions', icon: 'Shield', badge: '1 Refill' },
+              { label: 'Care Team', icon: 'Users' },
+            ],
+            userName: 'Marcus Sterling',
+            userRole: 'Patient ID #849-012',
+          },
+        },
+        {
+          id: 'block-dashboard-stats-1',
+          type: 'dashboard-stats',
+          variant: 'cards',
+          props: {
+            title: 'Clinical Vitals & Preventive Adherence',
+            subtitle: 'Continuously monitored biometric telemetry and lab benchmarks',
+            items: [
+              { title: 'Resting Heart Rate', value: '62 BPM', change: 'Normal sinus rhythm', isPositive: true, timeframe: 'Health telemetry sync', icon: 'Activity' },
+              { title: 'Blood Pressure', value: '118/76 mmHg', change: 'Optimal clinical range', isPositive: true, timeframe: 'Last taken 3d ago', icon: 'TrendingUp' },
+              { title: 'Care Adherence', value: '98%', change: 'All vaccines current', isPositive: true, timeframe: 'Annual audit', icon: 'Shield' },
+              { title: 'Active Prescriptions', value: '2 Active', change: '1 ready for pickup', isPositive: true, timeframe: 'Nova Pharmacy', icon: 'DollarSign' },
+            ],
+          },
+        },
+        {
+          id: 'block-data-table-1',
+          type: 'data-table',
+          variant: 'default',
+          props: {
+            title: 'Scheduled Consultations & Specialist Visits',
+            subtitle: 'In-person clinic appointments and encrypted telehealth sessions',
+            rows: [
+              { id: 'MED-701', name: 'Dr. Elena Rostova, MD — Comprehensive Cardiology', subtitle: 'NovaHealth Main Pavilion, Suite 402', status: 'active', amount: 'Today, 2:00 PM', date: 'Confirmed', category: 'Specialist' },
+              { id: 'MED-702', name: 'Dr. Marcus Vance, DO — Preventive Wellness Follow-Up', subtitle: 'Telehealth Video Encounter', status: 'pending', amount: 'Dec 4, 10:30 AM', date: 'Scheduled', category: 'Telehealth' },
+              { id: 'MED-703', name: 'Comprehensive Metabolic Panel & Lipid Profile', subtitle: 'Diagnostic Center', status: 'completed', amount: 'Normal Findings', date: 'Nov 18, 2026', category: 'Diagnostics' },
+              { id: 'MED-704', name: 'Dr. Sarah Chen, MD — Dermatology Skin Scan', subtitle: 'Downtown Clinical Center', status: 'completed', amount: 'Benign / Clear', date: 'Oct 29, 2026', category: 'Clinical' },
+            ],
+          },
+        },
+        {
+          id: 'block-bento-1',
+          type: 'bento-grid',
+          variant: 'default',
+          props: {
+            label: 'Specialty Departments',
+            title: 'Multidisciplinary Clinical Centers',
+            subtitle: 'Coordinated care pathways across renowned clinical faculties.',
+            items: [
+              {
+                title: 'Precision Preventive Longevity Clinic',
+                subtitle: 'Comprehensive biomarker mapping, whole-genome screening, and metabolic optimization.',
+                tag: 'Genomics',
+                size: 'large',
+                imageUrl: 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                title: '24/7 Virtual Emergency Triage',
+                subtitle: 'Direct encrypted video consultation with board-certified physicians in under 3 minutes.',
+                tag: 'Urgent Care',
+                size: 'small',
+              },
+              {
+                title: 'Ambulatory Surgical Pavilion',
+                subtitle: 'Minimally invasive outpatient procedures with same-day digital recovery discharge.',
+                tag: 'Surgical',
+                size: 'small',
+              },
+            ],
+          },
+        },
+        {
+          id: 'block-contact-1',
+          type: 'contact',
+          variant: 'form',
+          props: {
+            title: 'Direct Care Team Inquiry & Clinical Hotline',
+            subtitle: 'Secure HIPAA-compliant portal for non-emergency patient triage and prescription renewals.',
+          },
+        },
+      ]
+
+      return {
+        name: brandName,
+        theme: themePreset,
+        pages: [{ id: 'page-home', name: 'Patient Portal', path: '/', blocks }],
+        blocks,
+      }
+    }
+
+    case 'fitness-mobile': {
+      const blocks: BlockConfig[] = [
+        {
+          id: 'block-app-nav-1',
+          type: 'app-sidebar',
+          variant: 'default',
+          props: {
+            appName: brandName,
+            workspace: 'Daily Athletic Hub',
+            items: [
+              { label: 'Activity Feed', icon: 'LayoutDashboard', active: true },
+              { label: 'Workouts', icon: 'Activity', badge: 'Today' },
+              { label: 'Heart Zones', icon: 'TrendingUp' },
+              { label: 'Nutrition', icon: 'BarChart2', badge: '94%' },
+              { label: 'Settings', icon: 'Settings' },
+            ],
+            userName: 'Kaelen Cross',
+            userRole: 'Elite Athlete',
+          },
+        },
+        {
+          id: 'block-dashboard-stats-1',
+          type: 'dashboard-stats',
+          variant: 'cards',
+          props: {
+            title: 'Daily Athletic Performance Target',
+            subtitle: 'Targeted caloric expenditure, step targets, and systemic recovery',
+            items: [
+              { title: 'Active Caloric Burn', value: '842 kcal', change: '+18% vs goal', isPositive: true, timeframe: 'Target: 750 kcal', icon: 'Activity' },
+              { title: 'Daily Step Volume', value: '12,480', change: '+2,480 over target', isPositive: true, timeframe: 'Optimal cadence', icon: 'TrendingUp' },
+              { title: 'Resting Heart Rate', value: '54 BPM', change: '-3 BPM (Improving)', isPositive: true, timeframe: 'Athletic baseline', icon: 'Shield' },
+              { title: 'System Recovery Score', value: '94%', change: 'Prime readiness', isPositive: true, timeframe: 'Sleep 8h 12m', icon: 'Users' },
+            ],
+          },
+        },
+        {
+          id: 'block-dashboard-chart-1',
+          type: 'dashboard-chart',
+          variant: 'area',
+          props: {
+            title: 'Heart Rate Intensity Curve & Strain',
+            subtitle: 'Intraday zone distribution from Zone 1 (Recovery) to Zone 5 (Max Aerobic)',
+            total: '142 BPM Peak',
+            change: '38 mins in Zone 4 Threshold',
+            points: [
+              { label: '06:00', value: 58 }, { label: '07:00', value: 124 }, { label: '08:00', value: 162 },
+              { label: '09:00', value: 110 }, { label: '12:00', value: 68 }, { label: '15:00', value: 72 },
+              { label: '18:00', value: 148 }, { label: '20:00', value: 64 },
+            ],
+          },
+        },
+        {
+          id: 'block-data-table-1',
+          type: 'data-table',
+          variant: 'default',
+          props: {
+            title: 'Logged Training Sessions Today',
+            subtitle: 'GPS tracked splits, volume progression, and heart rate telemetry',
+            rows: [
+              { id: 'LOG-401', name: 'Morning 8.5km Threshold Tempo Run', subtitle: 'Pace: 4:18/km • Cadence: 178 spm', status: 'completed', amount: '540 kcal • 36:42', date: '06:30 AM', category: 'Cardio' },
+              { id: 'LOG-402', name: 'Posterior Chain Hypertrophy & Pull-Ups', subtitle: '4 Sets Deadlifts @ 180kg • RPE 8.5', status: 'completed', amount: '320 kcal • 48:10', date: '12:15 PM', category: 'Strength' },
+              { id: 'LOG-403', name: 'Evening Mobility & Diaphragmatic Breathwork', subtitle: 'Hip mobility routine & foam rolling', status: 'active', amount: '60 kcal • 20:00', date: '08:00 PM', category: 'Recovery' },
+            ],
+          },
+        },
+        {
+          id: 'block-product-grid-1',
+          type: 'product-grid',
+          variant: 'default',
+          props: {
+            label: 'Coaching Programs',
+            title: 'Structured Athletic Protocols',
+            subtitle: 'Periodized training programs designed by Olympic conditioning coaches.',
+            items: [
+              {
+                id: 'fit-1',
+                name: 'Sub-3hr Marathon Preparation',
+                price: '16 Weeks',
+                originalPrice: '$180',
+                badge: 'Endurance',
+                rating: 4.97,
+                category: 'Running',
+                imageUrl: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'fit-2',
+                name: 'Olympic Weightlifting Mastery',
+                price: '12 Weeks',
+                originalPrice: '$150',
+                badge: 'Strength',
+                rating: 4.95,
+                category: 'Lifting',
+                imageUrl: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                id: 'fit-3',
+                name: 'Functional Kettlebell Athleticism',
+                price: '8 Weeks',
+                originalPrice: '$120',
+                badge: 'MetCon',
+                rating: 4.9,
+                category: 'Conditioning',
+                imageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
+              },
+            ],
+          },
+        },
+      ]
+
+      return {
+        name: brandName,
+        theme: themePreset,
+        pages: [{ id: 'page-home', name: 'Fitness Tracker', path: '/', blocks }],
+        blocks,
+      }
+    }
+
+    case 'saas-marketing': {
+      const blocks: BlockConfig[] = [
+        {
+          id: 'block-navbar-1',
+          type: 'navbar',
+          variant: 'default',
+          props: {
+            logo: brandName,
+            links: ['Platform', 'Architecture', 'Benchmarks', 'Pricing'],
+            ctaText: 'Start Free Trial',
+          },
+        },
+        {
+          id: 'block-hero-1',
+          type: 'hero',
+          variant: 'gradient',
+          props: {
+            badge: 'ProtoForge 3.0 Live',
+            headline: 'Autonomous UI Engineering From Natural Language',
+            subheadline: 'Synthesize deterministic JSON layout schemas, inspect live multi-device canvases, and export production-ready React TSX in milliseconds.',
+            primaryCta: 'Launch Workspace',
+            secondaryCta: 'View Benchmark',
+          },
+        },
+        {
+          id: 'block-bento-1',
+          type: 'bento-grid',
+          variant: 'default',
+          props: {
+            label: 'Core Architecture',
+            title: 'Engineered For Autonomous Generation',
+            subtitle: 'Replace brittle legacy templates with dynamic schema synthesis.',
+            items: [
+              {
+                title: 'Schema-First Abstract Syntax Tree',
+                subtitle: 'Every visual element is a deterministic, version-controlled JSON state object.',
+                tag: 'Core Engine',
+                size: 'large',
+                icon: 'Code',
+                imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+              },
+              {
+                title: 'Multi-Device Responsive Canvas',
+                subtitle: 'Instant fluid preview across Desktop (1440px), Tablet (768px), and Mobile (375px).',
+                tag: 'Canvas',
+                size: 'small',
+                icon: 'Sparkles',
+              },
+              {
+                title: 'Production React TSX Export',
+                subtitle: 'Export clean Tailwind CSS utility components with complete TypeScript type safety.',
+                tag: 'Export',
+                size: 'small',
+                icon: 'Zap',
+              },
+            ],
+          },
+        },
+        {
+          id: 'block-dashboard-stats-1',
+          type: 'dashboard-stats',
+          variant: 'cards',
+          props: {
+            title: 'System Scale & Enterprise Reliability',
+            subtitle: 'Benchmarked across thousands of autonomous prototype generations',
+            items: [
+              { title: 'Median Generation Latency', value: '1.2s', change: 'Direct AST synthesis', isPositive: true, timeframe: 'sub-second', icon: 'Zap' },
+              { title: 'Validation Pass Rate', value: '100%', change: 'Strict typing', isPositive: true, timeframe: 'automated tests', icon: 'Shield' },
+              { title: 'Prototypes Generated', value: '184,900+', change: '+34.2%', isPositive: true, timeframe: 'this quarter', icon: 'TrendingUp' },
+              { title: 'Active Engineers', value: '38,200', change: '+22.4%', isPositive: true, timeframe: 'global users', icon: 'Users' },
+            ],
+          },
+        },
+        {
+          id: 'block-pricing-1',
+          type: 'pricing',
+          variant: 'simple',
+          props: {
+            title: 'Transparent, Scalable Pricing',
+            subtitle: 'No lock-in. Full ownership of exported code.',
+          },
+        },
+        {
+          id: 'block-faq-1',
+          type: 'faq',
+          variant: 'accordion',
+          props: {
+            title: 'Frequently Asked Questions',
+            subtitle: 'Everything you need to know about ProtoForge generation',
+            items: [
+              { question: 'Does ProtoForge use static pre-built website templates?', answer: 'No. ProtoForge features a multi-stage AI design synthesizer that analyzes prompt semantics and builds tailored layouts with bespoke component hierarchies, schemas, and color palettes.' },
+              { question: 'Can I export clean code without vendor lock-in?', answer: 'Yes. You can export complete React TSX components with Tailwind CSS utility classes and clean type definitions anytime.' },
+            ],
+          },
+        },
+        {
+          id: 'block-cta-1',
+          type: 'cta',
+          variant: 'simple',
+          props: {
+            headline: 'Accelerate Your Product Prototyping Today',
+            subheadline: 'Stop drafting wireframes from scratch. Experience autonomous generative UI.',
+            buttonText: 'Launch Studio Free',
+          },
+        },
+        {
+          id: 'block-footer-1',
+          type: 'footer',
+          variant: 'multi-column',
+          props: {
+            logo: brandName,
+            copyright: `© ${new Date().getFullYear()} ${brandName}. All rights reserved.`,
+            links: ['Architecture', 'Benchmarks', 'SDK', 'Pricing', 'Security'],
+          },
+        },
+      ]
+
+      return {
+        name: brandName,
+        theme: themePreset,
+        pages: [{ id: 'page-home', name: 'SaaS Platform', path: '/', blocks }],
         blocks,
       }
     }
@@ -754,8 +1470,20 @@ Every commission begins with an eight-week solar and acoustic survey of the topo
 export async function generateSiteConfig(prompt: string, signal?: AbortSignal): Promise<GenerationOutcome> {
   let apiKey: string | null = null
   for (const k of STORAGE_KEYS) {
-    apiKey = localStorage.getItem(k)
-    if (apiKey) break
+    try {
+      apiKey = localStorage.getItem(k)
+      if (apiKey) break
+    } catch {
+      // In SSR or non-browser environments
+    }
+  }
+
+  if (!apiKey) {
+    apiKey =
+      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
+      (typeof globalThis !== 'undefined' &&
+        (globalThis as unknown as { process?: { env?: Record<string, string> } }).process?.env?.GEMINI_API_KEY) ||
+      null
   }
 
   // 1. Try Gemini Direct API if key exists
