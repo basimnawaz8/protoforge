@@ -25,7 +25,7 @@ function ColorInput({ value, onInput, onChange }: { value: string; onInput: (v: 
           const v = e.target.value
           if (/^#[0-9a-fA-F]{6}$/.test(v)) onChange(v)
         }}
-        className="w-[72px] px-1.5 py-1 rounded border border-border-default bg-bg-2 text-text-1 text-[10px] font-mono outline-none focus:border-green"
+        className="w-[72px] px-1.5 py-1 rounded border border-border-default bg-bg-2 text-text-1 text-[10px] font-mono outline-none focus:border-indigo-500"
       />
     </div>
   )
@@ -108,7 +108,7 @@ export function DesignPanel() {
               onClick={() => setTheme(preset.theme)}
               className={`p-2 rounded-lg border transition-all text-left ${
                 activePresetId === preset.id
-                  ? 'border-green bg-green/5'
+                  ? 'border-indigo-500 bg-indigo-500/10 text-indigo-400'
                   : 'border-border-default bg-bg-2 hover:border-border-hover hover:bg-bg-3'
               }`}
             >
@@ -179,7 +179,7 @@ export function DesignPanel() {
               <select
                 value={resolved[key]}
                 onChange={(e) => updateTheme({ [key]: e.target.value })}
-                className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-green cursor-pointer"
+                className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-indigo-500 cursor-pointer"
                 style={{ fontFamily: `"${resolved[key]}", sans-serif` }}
               >
                 {googleFontOptions.map((f) => (
@@ -203,7 +203,7 @@ export function DesignPanel() {
               max={24}
               value={resolved.radius}
               onChange={(e) => updateTheme({ radius: Number(e.target.value) })}
-              className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-green"
+              className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-indigo-500"
             />
           </div>
           <div>
@@ -214,7 +214,7 @@ export function DesignPanel() {
               max={32}
               value={resolved.radiusLg}
               onChange={(e) => updateTheme({ radiusLg: Number(e.target.value) })}
-              className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-green"
+              className="w-full px-2 py-1.5 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[11px] outline-none focus:border-indigo-500"
             />
           </div>
         </div>

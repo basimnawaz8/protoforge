@@ -13,8 +13,7 @@ interface FieldDef {
 const blockFields: Partial<Record<BlockType, { sections: { title: string; fields: FieldDef[] }[] }>> = {
   navbar: {
     sections: [
-      {
-        title: 'Content',
+      {\n        title: 'Content',
         fields: [
           { key: 'logo', label: 'Logo Text', type: 'text' },
           { key: 'logoImage', label: 'Logo Image URL', type: 'text' },
@@ -361,7 +360,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
             type="text"
             value={String(value || '')}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-green"
+            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-indigo-500"
           />
         </div>
       )
@@ -374,7 +373,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
             value={String(value || '')}
             onChange={(e) => onChange(e.target.value)}
             rows={3}
-            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-green resize-y"
+            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-indigo-500 resize-y"
           />
         </div>
       )
@@ -386,7 +385,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
           <select
             value={String(value || '')}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-green cursor-pointer"
+            className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-indigo-500 cursor-pointer"
           >
             {field.options?.map((opt) => (
               <option key={opt} value={opt}>{opt}</option>
@@ -410,7 +409,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
                   updated[i] = e.target.value
                   onChange(updated)
                 }}
-                className="flex-1 px-2 py-1 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-green"
+                className="flex-1 px-2 py-1 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-indigo-500"
               />
               <button
                 onClick={() => onChange(items.filter((_, idx) => idx !== i))}
@@ -422,7 +421,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
           ))}
           <button
             onClick={() => onChange([...items, ''])}
-            className="text-[10px] text-green hover:text-green-dim transition-colors mt-0.5"
+            className="text-[10px] text-indigo-400 hover:text-indigo-300 transition-colors mt-0.5"
           >
             + Add item
           </button>
@@ -478,7 +477,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
                       updated[i] = { ...updated[i], [key]: e.target.value }
                       onChange(updated)
                     }}
-                    className="w-full px-1.5 py-1 rounded border border-border-subtle bg-bg-3 text-text-0 text-[11px] outline-none focus:border-green"
+                    className="w-full px-1.5 py-1 rounded border border-border-subtle bg-bg-3 text-text-0 text-[11px] outline-none focus:border-indigo-500"
                   />
                 </div>
               ))}
@@ -486,7 +485,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
           ))}
           <button
             onClick={() => onChange([...items, createEmptyItem()])}
-            className="text-[10px] text-green hover:text-green-dim transition-colors"
+            className="text-[10px] text-indigo-400 hover:text-indigo-300 transition-colors"
           >
             + Add item
           </button>
@@ -526,7 +525,7 @@ export function PropertiesPanel({ block }: { block: BlockConfig }) {
         <span className="text-[11px] font-semibold uppercase tracking-wider text-text-2">
           Properties
         </span>
-        <span className="text-[10px] px-2 py-0.5 rounded-full bg-green-glow text-green font-semibold">
+        <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 font-semibold border border-indigo-500/30">
           {block.type}
         </span>
       </div>
