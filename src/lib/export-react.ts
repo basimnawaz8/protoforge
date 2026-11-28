@@ -191,6 +191,146 @@ function generateBlockTSX(block: BlockConfig): string {
 `
     }
 
+    case 'dashboard-stats': {
+      const title = (props.title as string) || 'Key Metrics'
+      const items = Array.isArray(props.items) ? props.items : []
+      return `
+      {/* Dashboard Stats */}
+      <section className="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">${escapeString(title)}</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${items.map((it: any) => `
+          <div className="p-5 rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div className="text-xs font-medium text-slate-500 mb-1">${escapeString(it.title)}</div>
+            <div className="text-2xl font-bold text-slate-900 mb-1">${escapeString(it.value)}</div>
+            <div className="text-xs font-semibold text-emerald-600">${escapeString(it.change || '')} ${escapeString(it.timeframe || '')}</div>
+          </div>`).join('')}
+        </div>
+      </section>
+`
+    }
+
+    case 'dashboard-chart': {
+      const title = (props.title as string) || 'Performance'
+      const total = (props.total as string) || '$1,248,920'
+      const change = (props.change as string) || '+23.5%'
+      return `
+      {/* Dashboard Chart */}
+      <section className="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="p-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-bold text-slate-900">${escapeString(title)}</h3>
+              <div className="text-2xl font-bold text-slate-900 mt-1">${escapeString(total)} <span className="text-xs font-semibold text-emerald-600">${escapeString(change)}</span></div>
+            </div>
+          </div>
+          <div className="h-48 bg-slate-50 rounded-lg border border-dashed border-slate-200 flex items-center justify-center text-slate-400 text-sm">
+            [Chart Area: Interactive Visualizer]
+          </div>
+        </div>
+      </section>
+`
+    }
+
+    case 'data-table': {
+      const title = (props.title as string) || 'Activity Ledger'
+      const rows = Array.isArray(props.rows) ? props.rows : []
+      return `
+      {/* Data Table */}
+      <section className="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+          <div className="p-4 border-b border-slate-200 font-bold text-slate-900">${escapeString(title)}</div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
+                <tr>
+                  <th className="py-3 px-4">Entity</th>
+                  <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                ${rows.map((r: any) => `
+                <tr className="hover:bg-slate-50/50">
+                  <td className="py-3 px-4 font-medium text-slate-900">${escapeString(r.name)}</td>
+                  <td className="py-3 px-4 text-slate-500">${escapeString(r.category || '')}</td>
+                  <td className="py-3 px-4"><span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-600">${escapeString(r.status || 'Active')}</span></td>
+                  <td className="py-3 px-4 text-right font-mono font-semibold">${escapeString(r.amount || '')}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+`
+    }
+
+    case 'kanban-board': {
+      const title = (props.title as string) || 'Kanban Project Board'
+      const columns = Array.isArray(props.columns) ? props.columns : []
+      return `
+      {/* Kanban Board */}
+      <section className="py-8 px-4 sm:px-6 max-w-7xl mx-auto">
+        <h3 className="text-lg font-bold text-slate-900 mb-4">${escapeString(title)}</h3>
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          ${columns.map((col: any) => `
+          <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="font-semibold text-sm text-slate-800 mb-3">${escapeString(col.title)} (${(col.cards || []).length})</div>
+            <div className="space-y-2">
+              ${(col.cards || []).map((c: any) => `
+              <div className="p-3 bg-white rounded-lg border border-slate-200 shadow-xs">
+                <div className="text-xs font-bold text-slate-900">${escapeString(c.title)}</div>
+                <div className="text-xs text-slate-500 mt-1">${escapeString(c.description || '')}</div>
+              </div>`).join('')}
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>
+`
+    }
+
+    case 'bento-grid': {
+      const title = (props.title as string) || 'Features'
+      const items = Array.isArray(props.items) ? props.items : []
+      return `
+      {/* Bento Grid */}
+      <section className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+        <h2 className="text-3xl font-extrabold text-slate-900 text-center mb-10">${escapeString(title)}</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${items.map((it: any, i: number) => `
+          <div className="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm ${i === 0 ? 'md:col-span-2' : ''}">
+            <h3 className="text-xl font-bold text-slate-900 mb-2">${escapeString(it.title)}</h3>
+            <p className="text-sm text-slate-600">${escapeString(it.subtitle || '')}</p>
+          </div>`).join('')}
+        </div>
+      </section>
+`
+    }
+
+    case 'product-grid': {
+      const title = (props.title as string) || 'Curated Products'
+      const items = Array.isArray(props.items) ? props.items : []
+      return `
+      {/* Product Grid */}
+      <section className="py-16 px-4 sm:px-6 max-w-7xl mx-auto">
+        <h2 className="text-2xl font-bold text-slate-900 mb-8">${escapeString(title)}</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          ${items.map((it: any) => `
+          <div className="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+            <div className="aspect-[3/4] bg-slate-100 relative">
+              ${it.imageUrl ? `<img src="${escapeString(it.imageUrl)}" alt="${escapeString(it.name)}" className="w-full h-full object-cover" />` : ''}
+            </div>
+            <div className="p-4">
+              <div className="font-semibold text-sm text-slate-900">${escapeString(it.name)}</div>
+              <div className="font-mono font-bold text-slate-900 mt-2">${escapeString(it.price)}</div>
+            </div>
+          </div>`).join('')}
+        </div>
+      </section>
+`
+    }
+
     default: {
       return `
       {/* Block: ${type} (${variant}) */}
