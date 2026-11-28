@@ -20,6 +20,13 @@ import { ContentBlock } from './content/ContentBlock'
 import { ImageBlock } from './image/ImageBlock'
 import { VideoBlock } from './video/VideoBlock'
 import { GalleryBlock } from './gallery/GalleryBlock'
+import { DashboardStatsBlock } from './dashboard-stats/DashboardStatsBlock'
+import { DashboardChartBlock } from './dashboard-chart/DashboardChartBlock'
+import { DataTableBlock } from './data-table/DataTableBlock'
+import { KanbanBlock } from './kanban-board/KanbanBlock'
+import { AppSidebarBlock } from './app-sidebar/AppSidebarBlock'
+import { BentoGridBlock } from './bento-grid/BentoGridBlock'
+import { ProductGridBlock } from './product-grid/ProductGridBlock'
 
 // Error boundary for individual blocks
 class BlockErrorBoundary extends Component<
@@ -78,6 +85,13 @@ const blockRenderers: Record<string, React.ComponentType<{ block: BlockConfig }>
   image: ImageBlock,
   video: VideoBlock,
   gallery: GalleryBlock,
+  'dashboard-stats': DashboardStatsBlock,
+  'dashboard-chart': DashboardChartBlock,
+  'data-table': DataTableBlock,
+  'kanban-board': KanbanBlock,
+  'app-sidebar': AppSidebarBlock,
+  'bento-grid': BentoGridBlock,
+  'product-grid': ProductGridBlock,
 }
 
 export function RenderBlock({ block }: { block: BlockConfig }): ReactNode {

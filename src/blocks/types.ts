@@ -18,6 +18,13 @@ export type BlockType =
   | 'image'
   | 'video'
   | 'gallery'
+  | 'dashboard-stats'
+  | 'dashboard-chart'
+  | 'data-table'
+  | 'kanban-board'
+  | 'app-sidebar'
+  | 'bento-grid'
+  | 'product-grid'
 
 export type BlockVariant = string
 
