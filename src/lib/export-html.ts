@@ -21,7 +21,8 @@ export interface ExportSiteOptions {
 // Helpers
 // ---------------------------------------------------------------------------
 
-function escapeHtml(str: string): string {
+function escapeHtml(input: unknown): string {
+  const str = input === null || input === undefined ? '' : String(input)
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

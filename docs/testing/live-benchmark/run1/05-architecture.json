@@ -1,0 +1,328 @@
+{
+  "name": "Studio Vallon Architectural Folio",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Overview Monograph",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-nav-1",
+          "type": "navbar",
+          "variant": "centered",
+          "props": {
+            "logo": "STUDIO VALLON",
+            "links": [
+              "Monographs",
+              "Doctrine",
+              "Essay",
+              "Practice"
+            ],
+            "ctaText": "Commission Work"
+          }
+        },
+        {
+          "id": "block-hero-1",
+          "type": "hero",
+          "variant": "minimal",
+          "props": {
+            "headline": "REDUCING ARCHITECTURE TO FORM, MASS, AND SILENT LIGHT.",
+            "subheadline": "A global spatial practice sculpting high-altitude alpine residences, brutalist cliffside pavilions, and quiet structural monoliths grounded in site context.",
+            "primaryCta": "Explore Works (2019–2025)",
+            "secondaryCta": "Read Monograph",
+            "badge": "ZURICH — KYOTO — LOS ANGELES"
+          }
+        },
+        {
+          "id": "block-stats-1",
+          "type": "stats",
+          "variant": "grid",
+          "props": {
+            "title": "PRACTICE METRICS",
+            "items": [
+              {
+                "value": "42",
+                "label": "Completed Monographs"
+              },
+              {
+                "value": "180k m²",
+                "label": "Enclosed Spatial Mass"
+              },
+              {
+                "value": "14",
+                "label": "International Honors"
+              },
+              {
+                "value": "100%",
+                "label": "Off-Grid Structural Autonomy"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-gallery-1",
+          "type": "gallery",
+          "variant": "masonry",
+          "props": {
+            "title": "SELECTED MONOGRAPHS",
+            "images": [
+              {
+                "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Villa Valais alpine concrete sanctuary",
+                "caption": "Monograph 034 — Villa Valais (Swiss Alps, 2024)"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Kyoto timber pavilion surrounded by bamboo forest",
+                "caption": "Monograph 029 — Arashiyama Teahouse (Kyoto, 2023)"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Minimal Scandinavian concrete interior with ceiling aperture",
+                "caption": "Monograph 038 — House of Light & Void (Oslo, 2024)"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Brutalist courtyard with cast concrete monolith pool",
+                "caption": "Monograph 041 — Obsidian Pavilion (Oaxaca, 2025)"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-bento-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "DESIGN DOCTRINE",
+            "title": "ARCHITECTURAL PILARS",
+            "subtitle": "Our methodology rejects ornamental trends in favor of structural longevity and material honesty.",
+            "items": [
+              {
+                "title": "Monolithic Massing",
+                "subtitle": "Form defined by tectonic weight, raw board-formed concrete, and basalt stone carved directly into terrain.",
+                "tag": "Tectonics",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Sculpted Light",
+                "subtitle": "Narrow light wells cut through shadow to mark seasonal shifts.",
+                "tag": "Atmosphere",
+                "size": "medium"
+              },
+              {
+                "title": "Material Permanence",
+                "subtitle": "Untreated cedar, zinc detailing, rammed earth, and honed travertine.",
+                "tag": "Sustain",
+                "size": "medium"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-content-1",
+          "type": "content",
+          "variant": "prose",
+          "props": {
+            "body": "## THE POETICS OF SILENT SPACE\n\nArchitecture is not the addition of elements, but the violent removal of visual noise until only pure spatial tension remains. In an era saturated with hyper-embellished surface details, Studio Vallon returns to foundational architectural elements: the heavy masonry wall, the framing aperture, and the quiet shadow.\n\n### Spatial Discipline\nEvery structure begins with an exhaustive inquiry into site hydrology, topography, and native timber species. We build not upon the land, but within its pre-existing geological rhythm."
+          }
+        },
+        {
+          "id": "block-contact-1",
+          "type": "contact",
+          "variant": "form",
+          "props": {
+            "title": "COMMISSION A MONOGRAPH",
+            "subtitle": "We accept a strictly limited schedule of four private residential and architectural commissions per calendar year."
+          }
+        },
+        {
+          "id": "block-footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "STUDIO VALLON",
+            "copyright": "© 2025 Studio Vallon Atelier AG. Zurich — Kyoto — Los Angeles. All Rights Reserved.",
+            "links": [
+              "Monographs",
+              "Monograph Index",
+              "Press & Monographs",
+              "Legal Notice"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-nav-1",
+      "type": "navbar",
+      "variant": "centered",
+      "props": {
+        "logo": "STUDIO VALLON",
+        "links": [
+          "Monographs",
+          "Doctrine",
+          "Essay",
+          "Practice"
+        ],
+        "ctaText": "Commission Work"
+      }
+    },
+    {
+      "id": "block-hero-1",
+      "type": "hero",
+      "variant": "minimal",
+      "props": {
+        "headline": "REDUCING ARCHITECTURE TO FORM, MASS, AND SILENT LIGHT.",
+        "subheadline": "A global spatial practice sculpting high-altitude alpine residences, brutalist cliffside pavilions, and quiet structural monoliths grounded in site context.",
+        "primaryCta": "Explore Works (2019–2025)",
+        "secondaryCta": "Read Monograph",
+        "badge": "ZURICH — KYOTO — LOS ANGELES"
+      }
+    },
+    {
+      "id": "block-stats-1",
+      "type": "stats",
+      "variant": "grid",
+      "props": {
+        "title": "PRACTICE METRICS",
+        "items": [
+          {
+            "value": "42",
+            "label": "Completed Monographs"
+          },
+          {
+            "value": "180k m²",
+            "label": "Enclosed Spatial Mass"
+          },
+          {
+            "value": "14",
+            "label": "International Honors"
+          },
+          {
+            "value": "100%",
+            "label": "Off-Grid Structural Autonomy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-gallery-1",
+      "type": "gallery",
+      "variant": "masonry",
+      "props": {
+        "title": "SELECTED MONOGRAPHS",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Villa Valais alpine concrete sanctuary",
+            "caption": "Monograph 034 — Villa Valais (Swiss Alps, 2024)"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Kyoto timber pavilion surrounded by bamboo forest",
+            "caption": "Monograph 029 — Arashiyama Teahouse (Kyoto, 2023)"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Minimal Scandinavian concrete interior with ceiling aperture",
+            "caption": "Monograph 038 — House of Light & Void (Oslo, 2024)"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Brutalist courtyard with cast concrete monolith pool",
+            "caption": "Monograph 041 — Obsidian Pavilion (Oaxaca, 2025)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-bento-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "DESIGN DOCTRINE",
+        "title": "ARCHITECTURAL PILARS",
+        "subtitle": "Our methodology rejects ornamental trends in favor of structural longevity and material honesty.",
+        "items": [
+          {
+            "title": "Monolithic Massing",
+            "subtitle": "Form defined by tectonic weight, raw board-formed concrete, and basalt stone carved directly into terrain.",
+            "tag": "Tectonics",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Sculpted Light",
+            "subtitle": "Narrow light wells cut through shadow to mark seasonal shifts.",
+            "tag": "Atmosphere",
+            "size": "medium"
+          },
+          {
+            "title": "Material Permanence",
+            "subtitle": "Untreated cedar, zinc detailing, rammed earth, and honed travertine.",
+            "tag": "Sustain",
+            "size": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-content-1",
+      "type": "content",
+      "variant": "prose",
+      "props": {
+        "body": "## THE POETICS OF SILENT SPACE\n\nArchitecture is not the addition of elements, but the violent removal of visual noise until only pure spatial tension remains. In an era saturated with hyper-embellished surface details, Studio Vallon returns to foundational architectural elements: the heavy masonry wall, the framing aperture, and the quiet shadow.\n\n### Spatial Discipline\nEvery structure begins with an exhaustive inquiry into site hydrology, topography, and native timber species. We build not upon the land, but within its pre-existing geological rhythm."
+      }
+    },
+    {
+      "id": "block-contact-1",
+      "type": "contact",
+      "variant": "form",
+      "props": {
+        "title": "COMMISSION A MONOGRAPH",
+        "subtitle": "We accept a strictly limited schedule of four private residential and architectural commissions per calendar year."
+      }
+    },
+    {
+      "id": "block-footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "STUDIO VALLON",
+        "copyright": "© 2025 Studio Vallon Atelier AG. Zurich — Kyoto — Los Angeles. All Rights Reserved.",
+        "links": [
+          "Monographs",
+          "Monograph Index",
+          "Press & Monographs",
+          "Legal Notice"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#09090B",
+    "bg1": "#111114",
+    "bg2": "#18181C",
+    "bg3": "#222226",
+    "bg4": "#2D2D33",
+    "bg5": "#383840",
+    "text0": "#FAF9F6",
+    "text1": "#A1A1AA",
+    "text2": "#71717A",
+    "text3": "#52525B",
+    "accent": "#FAF9F6",
+    "accentDim": "#27272A",
+    "borderDefault": "#27272A",
+    "borderSubtle": "#18181C",
+    "borderHover": "#3F3F46",
+    "fontSans": "Inter",
+    "fontDisplay": "Space Grotesk",
+    "fontMono": "JetBrains Mono",
+    "radius": 2,
+    "radiusLg": 4
+  }
+}

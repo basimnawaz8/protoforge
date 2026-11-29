@@ -1,0 +1,488 @@
+{
+  "name": "Fintech Analytics Account - Treasury Dashboard",
+  "pages": [
+    {
+      "id": "page-dashboard-home",
+      "name": "Global Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "fintech-sidebar-01",
+          "type": "app-sidebar",
+          "variant": "default",
+          "props": {
+            "appName": "Fintech Analytics",
+            "workspace": "Global Treasury",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "Transactions",
+                "icon": "ArrowRightLeft",
+                "badge": "12"
+              },
+              {
+                "label": "Liquidity Pool",
+                "icon": "Droplets"
+              },
+              {
+                "label": "Market Analysis",
+                "icon": "BarChart3"
+              },
+              {
+                "label": "Compliance",
+                "icon": "ShieldCheck"
+              },
+              {
+                "label": "Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Alex Thorne",
+            "userRole": "Treasury Manager"
+          }
+        },
+        {
+          "id": "fintech-stats-01",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Account Balances",
+            "subtitle": "Real-time consolidated liquidity across all entities",
+            "items": [
+              {
+                "title": "Total Net Liquidity",
+                "value": "$4,281,904.42",
+                "change": "+12.4%",
+                "isPositive": true,
+                "timeframe": "vs last month",
+                "icon": "Wallet"
+              },
+              {
+                "title": "USD Ledger Balance",
+                "value": "$2,104,882.00",
+                "change": "+2.1%",
+                "isPositive": true,
+                "timeframe": "vs last month",
+                "icon": "DollarSign"
+              },
+              {
+                "title": "EUR Holding",
+                "value": "€1,842,100.15",
+                "change": "-0.4%",
+                "isPositive": false,
+                "timeframe": "vs last month",
+                "icon": "Euro"
+              },
+              {
+                "title": "Pending Settlements",
+                "value": "$142,000.00",
+                "change": "Active",
+                "isPositive": true,
+                "timeframe": "8 transactions",
+                "icon": "Clock"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fintech-chart-01",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Liquidity Flow Analysis",
+            "subtitle": "Daily net cash position across primary operating accounts",
+            "total": "$4.28M",
+            "change": "Up 5.2% this week",
+            "points": [
+              {
+                "label": "Mon",
+                "value": 3100000,
+                "secondary": 2800000
+              },
+              {
+                "label": "Tue",
+                "value": 3400000,
+                "secondary": 2900000
+              },
+              {
+                "label": "Wed",
+                "value": 3200000,
+                "secondary": 3000000
+              },
+              {
+                "label": "Thu",
+                "value": 3800000,
+                "secondary": 3100000
+              },
+              {
+                "label": "Fri",
+                "value": 4100000,
+                "secondary": 3300000
+              },
+              {
+                "label": "Sat",
+                "value": 4200000,
+                "secondary": 3400000
+              },
+              {
+                "label": "Sun",
+                "value": 4281904,
+                "secondary": 3500000
+              }
+            ]
+          }
+        },
+        {
+          "id": "fintech-bento-01",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Market Insights",
+            "title": "Treasury Intelligence",
+            "subtitle": "Discover modular components crafted for peak performance.",
+            "items": [
+              {
+                "title": "Risk Exposure Score",
+                "subtitle": "Currently within safe operating limits for Volatility Index.",
+                "tag": "Low Risk",
+                "size": "medium",
+                "icon": "ShieldCheck"
+              },
+              {
+                "title": "Currency Distribution",
+                "subtitle": "USD: 49%, EUR: 43%, GBP: 8%",
+                "tag": "Diversified",
+                "size": "small",
+                "icon": "PieChart"
+              },
+              {
+                "title": "Upcoming Compliance Audit",
+                "subtitle": "Quarterly review scheduled for October 14th.",
+                "tag": "Action Required",
+                "size": "small",
+                "icon": "FileText"
+              },
+              {
+                "title": "FX Market Alert",
+                "subtitle": "EUR/USD spread widening. Hedge positions recommended for next 48h.",
+                "tag": "Market Alert",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "fintech-table-01",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Recent Ledger Transactions",
+            "subtitle": "Operational expenditures and incoming client settlements",
+            "rows": [
+              {
+                "id": "TXN-9021",
+                "name": "Stripe Settlement",
+                "subtitle": "Merchant Payout #821",
+                "status": "completed",
+                "amount": "+$42,100.00",
+                "date": "Oct 12, 2023",
+                "category": "Revenue"
+              },
+              {
+                "id": "TXN-9022",
+                "name": "AWS Cloud Services",
+                "subtitle": "Infrastructure - Monthly",
+                "status": "completed",
+                "amount": "-$12,450.00",
+                "date": "Oct 11, 2023",
+                "category": "SaaS"
+              },
+              {
+                "id": "TXN-9023",
+                "name": "Goldman Sachs FX",
+                "subtitle": "USD to EUR Conversion",
+                "status": "pending",
+                "amount": "-$250,000.00",
+                "date": "Oct 11, 2023",
+                "category": "Exchange"
+              },
+              {
+                "id": "TXN-9024",
+                "name": "Client A Settlement",
+                "subtitle": "Invoice #4401",
+                "status": "completed",
+                "amount": "+$12,000.00",
+                "date": "Oct 10, 2023",
+                "category": "Revenue"
+              },
+              {
+                "id": "TXN-9025",
+                "name": "Apple Inc. Payroll",
+                "subtitle": "Contractor Disbursement",
+                "status": "failed",
+                "amount": "-$3,200.00",
+                "date": "Oct 10, 2023",
+                "category": "Payroll"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "fintech-sidebar-01",
+      "type": "app-sidebar",
+      "variant": "default",
+      "props": {
+        "appName": "Fintech Analytics",
+        "workspace": "Global Treasury",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "Transactions",
+            "icon": "ArrowRightLeft",
+            "badge": "12"
+          },
+          {
+            "label": "Liquidity Pool",
+            "icon": "Droplets"
+          },
+          {
+            "label": "Market Analysis",
+            "icon": "BarChart3"
+          },
+          {
+            "label": "Compliance",
+            "icon": "ShieldCheck"
+          },
+          {
+            "label": "Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Alex Thorne",
+        "userRole": "Treasury Manager"
+      }
+    },
+    {
+      "id": "fintech-stats-01",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Account Balances",
+        "subtitle": "Real-time consolidated liquidity across all entities",
+        "items": [
+          {
+            "title": "Total Net Liquidity",
+            "value": "$4,281,904.42",
+            "change": "+12.4%",
+            "isPositive": true,
+            "timeframe": "vs last month",
+            "icon": "Wallet"
+          },
+          {
+            "title": "USD Ledger Balance",
+            "value": "$2,104,882.00",
+            "change": "+2.1%",
+            "isPositive": true,
+            "timeframe": "vs last month",
+            "icon": "DollarSign"
+          },
+          {
+            "title": "EUR Holding",
+            "value": "€1,842,100.15",
+            "change": "-0.4%",
+            "isPositive": false,
+            "timeframe": "vs last month",
+            "icon": "Euro"
+          },
+          {
+            "title": "Pending Settlements",
+            "value": "$142,000.00",
+            "change": "Active",
+            "isPositive": true,
+            "timeframe": "8 transactions",
+            "icon": "Clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fintech-chart-01",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Liquidity Flow Analysis",
+        "subtitle": "Daily net cash position across primary operating accounts",
+        "total": "$4.28M",
+        "change": "Up 5.2% this week",
+        "points": [
+          {
+            "label": "Mon",
+            "value": 3100000,
+            "secondary": 2800000
+          },
+          {
+            "label": "Tue",
+            "value": 3400000,
+            "secondary": 2900000
+          },
+          {
+            "label": "Wed",
+            "value": 3200000,
+            "secondary": 3000000
+          },
+          {
+            "label": "Thu",
+            "value": 3800000,
+            "secondary": 3100000
+          },
+          {
+            "label": "Fri",
+            "value": 4100000,
+            "secondary": 3300000
+          },
+          {
+            "label": "Sat",
+            "value": 4200000,
+            "secondary": 3400000
+          },
+          {
+            "label": "Sun",
+            "value": 4281904,
+            "secondary": 3500000
+          }
+        ]
+      }
+    },
+    {
+      "id": "fintech-bento-01",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Market Insights",
+        "title": "Treasury Intelligence",
+        "subtitle": "Discover modular components crafted for peak performance.",
+        "items": [
+          {
+            "title": "Risk Exposure Score",
+            "subtitle": "Currently within safe operating limits for Volatility Index.",
+            "tag": "Low Risk",
+            "size": "medium",
+            "icon": "ShieldCheck"
+          },
+          {
+            "title": "Currency Distribution",
+            "subtitle": "USD: 49%, EUR: 43%, GBP: 8%",
+            "tag": "Diversified",
+            "size": "small",
+            "icon": "PieChart"
+          },
+          {
+            "title": "Upcoming Compliance Audit",
+            "subtitle": "Quarterly review scheduled for October 14th.",
+            "tag": "Action Required",
+            "size": "small",
+            "icon": "FileText"
+          },
+          {
+            "title": "FX Market Alert",
+            "subtitle": "EUR/USD spread widening. Hedge positions recommended for next 48h.",
+            "tag": "Market Alert",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fintech-table-01",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Recent Ledger Transactions",
+        "subtitle": "Operational expenditures and incoming client settlements",
+        "rows": [
+          {
+            "id": "TXN-9021",
+            "name": "Stripe Settlement",
+            "subtitle": "Merchant Payout #821",
+            "status": "completed",
+            "amount": "+$42,100.00",
+            "date": "Oct 12, 2023",
+            "category": "Revenue"
+          },
+          {
+            "id": "TXN-9022",
+            "name": "AWS Cloud Services",
+            "subtitle": "Infrastructure - Monthly",
+            "status": "completed",
+            "amount": "-$12,450.00",
+            "date": "Oct 11, 2023",
+            "category": "SaaS"
+          },
+          {
+            "id": "TXN-9023",
+            "name": "Goldman Sachs FX",
+            "subtitle": "USD to EUR Conversion",
+            "status": "pending",
+            "amount": "-$250,000.00",
+            "date": "Oct 11, 2023",
+            "category": "Exchange"
+          },
+          {
+            "id": "TXN-9024",
+            "name": "Client A Settlement",
+            "subtitle": "Invoice #4401",
+            "status": "completed",
+            "amount": "+$12,000.00",
+            "date": "Oct 10, 2023",
+            "category": "Revenue"
+          },
+          {
+            "id": "TXN-9025",
+            "name": "Apple Inc. Payroll",
+            "subtitle": "Contractor Disbursement",
+            "status": "failed",
+            "amount": "-$3,200.00",
+            "date": "Oct 10, 2023",
+            "category": "Payroll"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#080C14",
+    "bg1": "#0F172A",
+    "bg2": "#1E293B",
+    "bg3": "#334155",
+    "bg4": "#475569",
+    "bg5": "#64748B",
+    "text0": "#F8FAFC",
+    "text1": "#CBD5E1",
+    "text2": "#94A3B8",
+    "text3": "#64748B",
+    "accent": "#6366F1",
+    "accentDim": "#312E81",
+    "borderDefault": "#1E293B",
+    "borderSubtle": "#0F172A",
+    "borderHover": "#6366F1",
+    "fontSans": "Inter",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 6,
+    "radiusLg": 10
+  }
+}
