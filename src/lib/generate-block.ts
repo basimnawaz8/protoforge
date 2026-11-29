@@ -1,9 +1,13 @@
 import type { BlockConfig } from '@/blocks/types'
 import { callGeminiJsonWithFallback, getGeminiKey } from '@/lib/gemini'
+import { buildBlockRefinePrompt } from '@/lib/block-refine-prompt'
+
+type RefineResult = { updatedProps?: Record<string, unknown>; explanation?: string }
 
 /**
  * Regenerate or refine an individual block's properties using Gemini,
- * preserving all other canvas elements.
+ * preserving all other canvas elements. Uses the browser's own key when one
+ * is set in Settings, otherwise the deployed server endpoint.
  *
  * There is no offline fallback: an earlier version silently replaced text with
  * canned strings when Gemini was unavailable, which looked like an AI edit but
@@ -15,30 +19,35 @@ export async function regenerateBlockWithAI(
   signal?: AbortSignal,
 ): Promise<{ updatedProps: Record<string, unknown>; explanation: string }> {
   const apiKey = getGeminiKey()
-  if (!apiKey) {
-    throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
+  let parsed: RefineResult
+
+  if (apiKey) {
+    ;({ data: parsed } = await callGeminiJsonWithFallback<RefineResult>({
+      apiKey,
+      userText: buildBlockRefinePrompt(block, instruction),
+      temperature: 0.7,
+      signal,
+    }))
+  } else {
+    let res: Response
+    try {
+      res = await fetch('/api/refine-block', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ block: { type: block.type, variant: block.variant, props: block.props }, instruction }),
+        signal,
+      })
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') throw err
+      throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
+    }
+    const isJson = (res.headers.get('content-type') || '').includes('application/json')
+    if (!isJson) throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
+    const body = await res.json()
+    if (!res.ok) throw new Error(body?.error || `AI edit failed (${res.status})`)
+    parsed = body
   }
 
-  const prompt = `You are a UI component designer for ProtoForge.
-You are given a "${block.type}" component (variant: "${block.variant}") with current properties:
-${JSON.stringify(block.props, null, 2)}
-
-User Instruction: "${instruction}"
-
-Update the component's properties according to the user instruction while preserving the existing property names and value types.
-Output a JSON object with this exact shape:
-{
-  "updatedProps": { ... },
-  "explanation": "Brief explanation of changes"
-}
-Return ONLY valid JSON.`
-
-  const { data: parsed } = await callGeminiJsonWithFallback<{ updatedProps?: Record<string, unknown>; explanation?: string }>({
-    apiKey,
-    userText: prompt,
-    temperature: 0.7,
-    signal,
-  })
   if (!parsed.updatedProps || typeof parsed.updatedProps !== 'object') {
     throw new Error('Gemini response did not include updatedProps')
   }
