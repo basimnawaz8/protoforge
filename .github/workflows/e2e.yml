@@ -1,0 +1,38 @@
+name: E2E tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: 'Also run live tests against the deployed site (uses Gemini quota)'
+        type: boolean
+        default: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Mocked editor E2E
+        run: npx playwright test editor
+      - name: Live site checks (images, fonts, real Gemini)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
+        env:
+          LIVE_BASE_URL: https://protoforge-hci.netlify.app
+        run: npx playwright test live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 14

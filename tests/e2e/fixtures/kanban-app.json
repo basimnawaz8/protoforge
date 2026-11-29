@@ -1,0 +1,466 @@
+{
+  "name": "ProjectFlow Management Suite",
+  "pages": [
+    {
+      "id": "page-main-dashboard",
+      "name": "Active Workspace",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-sidebar-1",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "ProjectFlow",
+            "workspace": "Product Engineering",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "Kanban Board",
+                "icon": "Kanban"
+              },
+              {
+                "label": "Team Members",
+                "icon": "Users",
+                "badge": "12"
+              },
+              {
+                "label": "Project Files",
+                "icon": "Layers"
+              },
+              {
+                "label": "Schedule",
+                "icon": "Calendar"
+              },
+              {
+                "label": "Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Alex Rivera",
+            "userRole": "Lead Designer"
+          }
+        },
+        {
+          "id": "stats-overview",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Project Health",
+            "subtitle": "Q3 Development Sprint",
+            "items": [
+              {
+                "title": "Active Tasks",
+                "value": "42",
+                "change": "+4",
+                "isPositive": false,
+                "icon": "ListTodo"
+              },
+              {
+                "title": "Completion Rate",
+                "value": "88%",
+                "change": "12%",
+                "isPositive": true,
+                "icon": "CheckCircle2"
+              },
+              {
+                "title": "Velocity",
+                "value": "34.5",
+                "change": "2.1",
+                "isPositive": true,
+                "icon": "TrendingUp"
+              },
+              {
+                "title": "Days to Launch",
+                "value": "14",
+                "timeframe": "Fixed",
+                "icon": "Timer"
+              }
+            ]
+          }
+        },
+        {
+          "id": "kanban-core",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Sprint Board: V2.4 Release",
+            "subtitle": "Focused on API stability and UI polish",
+            "columns": [
+              {
+                "id": "col-todo",
+                "title": "To Do",
+                "cards": [
+                  {
+                    "id": "task-1",
+                    "title": "Implement Webhook Auth",
+                    "description": "Add HMAC signature verification for all incoming hooks.",
+                    "priority": "high",
+                    "tag": "Security",
+                    "assignee": "Sarah K.",
+                    "dueDate": "Oct 12"
+                  },
+                  {
+                    "id": "task-2",
+                    "title": "Dark Mode Refactor",
+                    "description": "Audit contrast ratios across all utility components.",
+                    "priority": "medium",
+                    "tag": "UI/UX",
+                    "assignee": "Alex R.",
+                    "dueDate": "Oct 15"
+                  }
+                ]
+              },
+              {
+                "id": "col-progress",
+                "title": "In Progress",
+                "cards": [
+                  {
+                    "id": "task-3",
+                    "title": "Dashboard Performance",
+                    "description": "Optimize chart rendering for large datasets.",
+                    "priority": "urgent",
+                    "tag": "Performance",
+                    "assignee": "Chen W.",
+                    "dueDate": "Oct 10"
+                  },
+                  {
+                    "id": "task-4",
+                    "title": "User Onboarding Flow",
+                    "description": "Draft copy for the new multi-step welcome modal.",
+                    "priority": "low",
+                    "tag": "Marketing",
+                    "assignee": "Jordan M.",
+                    "dueDate": "Oct 18"
+                  }
+                ]
+              },
+              {
+                "id": "col-review",
+                "title": "Peer Review",
+                "cards": [
+                  {
+                    "id": "task-5",
+                    "title": "Export to CSV",
+                    "description": "Fix bug where null dates break the export engine.",
+                    "priority": "medium",
+                    "tag": "Bug",
+                    "assignee": "Sarah K.",
+                    "dueDate": "Oct 09"
+                  }
+                ]
+              },
+              {
+                "id": "col-done",
+                "title": "Completed",
+                "cards": [
+                  {
+                    "id": "task-6",
+                    "title": "Icon Library Audit",
+                    "description": "Standardize all Lucide icon sizes to 20px.",
+                    "priority": "low",
+                    "tag": "Design",
+                    "assignee": "Alex R.",
+                    "dueDate": "Oct 05"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "team-activity-log",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Team Activity Feed",
+            "subtitle": "Recent updates from your collaborators",
+            "rows": [
+              {
+                "id": "1",
+                "name": "Sarah K.",
+                "subtitle": "Backend Eng",
+                "status": "completed",
+                "category": "Moved 'Webhook Auth' to To Do",
+                "date": "2 mins ago"
+              },
+              {
+                "id": "2",
+                "name": "Chen W.",
+                "subtitle": "Lead Dev",
+                "status": "active",
+                "category": "Left a comment on 'Performance'",
+                "date": "14 mins ago"
+              },
+              {
+                "id": "3",
+                "name": "Jordan M.",
+                "subtitle": "Product",
+                "status": "pending",
+                "category": "Requested review for 'Onboarding'",
+                "date": "1 hour ago"
+              },
+              {
+                "id": "4",
+                "name": "Alex R.",
+                "subtitle": "Designer",
+                "status": "completed",
+                "category": "Uploaded 'v2-final.fig' to assets",
+                "date": "3 hours ago"
+              }
+            ],
+            "columns": [
+              "Member",
+              "Action",
+              "Status",
+              "Timestamp"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-sidebar-1",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "ProjectFlow",
+        "workspace": "Product Engineering",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "Kanban Board",
+            "icon": "Kanban"
+          },
+          {
+            "label": "Team Members",
+            "icon": "Users",
+            "badge": "12"
+          },
+          {
+            "label": "Project Files",
+            "icon": "Layers"
+          },
+          {
+            "label": "Schedule",
+            "icon": "Calendar"
+          },
+          {
+            "label": "Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Alex Rivera",
+        "userRole": "Lead Designer"
+      }
+    },
+    {
+      "id": "stats-overview",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Project Health",
+        "subtitle": "Q3 Development Sprint",
+        "items": [
+          {
+            "title": "Active Tasks",
+            "value": "42",
+            "change": "+4",
+            "isPositive": false,
+            "icon": "ListTodo"
+          },
+          {
+            "title": "Completion Rate",
+            "value": "88%",
+            "change": "12%",
+            "isPositive": true,
+            "icon": "CheckCircle2"
+          },
+          {
+            "title": "Velocity",
+            "value": "34.5",
+            "change": "2.1",
+            "isPositive": true,
+            "icon": "TrendingUp"
+          },
+          {
+            "title": "Days to Launch",
+            "value": "14",
+            "timeframe": "Fixed",
+            "icon": "Timer"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kanban-core",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Sprint Board: V2.4 Release",
+        "subtitle": "Focused on API stability and UI polish",
+        "columns": [
+          {
+            "id": "col-todo",
+            "title": "To Do",
+            "cards": [
+              {
+                "id": "task-1",
+                "title": "Implement Webhook Auth",
+                "description": "Add HMAC signature verification for all incoming hooks.",
+                "priority": "high",
+                "tag": "Security",
+                "assignee": "Sarah K.",
+                "dueDate": "Oct 12"
+              },
+              {
+                "id": "task-2",
+                "title": "Dark Mode Refactor",
+                "description": "Audit contrast ratios across all utility components.",
+                "priority": "medium",
+                "tag": "UI/UX",
+                "assignee": "Alex R.",
+                "dueDate": "Oct 15"
+              }
+            ]
+          },
+          {
+            "id": "col-progress",
+            "title": "In Progress",
+            "cards": [
+              {
+                "id": "task-3",
+                "title": "Dashboard Performance",
+                "description": "Optimize chart rendering for large datasets.",
+                "priority": "urgent",
+                "tag": "Performance",
+                "assignee": "Chen W.",
+                "dueDate": "Oct 10"
+              },
+              {
+                "id": "task-4",
+                "title": "User Onboarding Flow",
+                "description": "Draft copy for the new multi-step welcome modal.",
+                "priority": "low",
+                "tag": "Marketing",
+                "assignee": "Jordan M.",
+                "dueDate": "Oct 18"
+              }
+            ]
+          },
+          {
+            "id": "col-review",
+            "title": "Peer Review",
+            "cards": [
+              {
+                "id": "task-5",
+                "title": "Export to CSV",
+                "description": "Fix bug where null dates break the export engine.",
+                "priority": "medium",
+                "tag": "Bug",
+                "assignee": "Sarah K.",
+                "dueDate": "Oct 09"
+              }
+            ]
+          },
+          {
+            "id": "col-done",
+            "title": "Completed",
+            "cards": [
+              {
+                "id": "task-6",
+                "title": "Icon Library Audit",
+                "description": "Standardize all Lucide icon sizes to 20px.",
+                "priority": "low",
+                "tag": "Design",
+                "assignee": "Alex R.",
+                "dueDate": "Oct 05"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "team-activity-log",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Team Activity Feed",
+        "subtitle": "Recent updates from your collaborators",
+        "rows": [
+          {
+            "id": "1",
+            "name": "Sarah K.",
+            "subtitle": "Backend Eng",
+            "status": "completed",
+            "category": "Moved 'Webhook Auth' to To Do",
+            "date": "2 mins ago"
+          },
+          {
+            "id": "2",
+            "name": "Chen W.",
+            "subtitle": "Lead Dev",
+            "status": "active",
+            "category": "Left a comment on 'Performance'",
+            "date": "14 mins ago"
+          },
+          {
+            "id": "3",
+            "name": "Jordan M.",
+            "subtitle": "Product",
+            "status": "pending",
+            "category": "Requested review for 'Onboarding'",
+            "date": "1 hour ago"
+          },
+          {
+            "id": "4",
+            "name": "Alex R.",
+            "subtitle": "Designer",
+            "status": "completed",
+            "category": "Uploaded 'v2-final.fig' to assets",
+            "date": "3 hours ago"
+          }
+        ],
+        "columns": [
+          "Member",
+          "Action",
+          "Status",
+          "Timestamp"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FFFFFF",
+    "bg1": "#F9FAFB",
+    "bg2": "#F3F4F6",
+    "bg3": "#E5E7EB",
+    "bg4": "#D1D5DB",
+    "bg5": "#9CA3AF",
+    "text0": "#111827",
+    "text1": "#374151",
+    "text2": "#6B7280",
+    "text3": "#9CA3AF",
+    "accent": "#0D9488",
+    "accentDim": "#F0FDFA",
+    "borderDefault": "#E5E7EB",
+    "borderSubtle": "#F3F4F6",
+    "borderHover": "#D1D5DB",
+    "fontSans": "Inter",
+    "fontDisplay": "Sora",
+    "fontMono": "JetBrains Mono",
+    "radius": 8,
+    "radiusLg": 12
+  }
+}
