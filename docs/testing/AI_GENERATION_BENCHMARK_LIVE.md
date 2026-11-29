@@ -37,7 +37,7 @@ Configs and screenshots: [`live-benchmark/run1/`](live-benchmark/run1/).
 2. **The six "app" prompts collapse to one skeleton.** Fintech, Kanban, education, healthcare and fitness all return `app-sidebar → dashboard-stats → (chart) → bento-grid → data-table`. Cause: `src/lib/generation-prompt.ts` hard-codes a block recipe and a palette for each of ten domains that match the benchmark prompts one-to-one, and `callGeminiDirect` also passes the rule engine's "Inferred Modality" to Gemini. The model is following a template map written in prose.
 3. **Dashboards render as stacked web pages, not app screens.** `app-sidebar` renders as a horizontal top bar, and every block is a full-width section, so there is no real sidebar + content layout.
 4. **The mobile fitness prompt is a long desktop page squeezed to phone width** (11,900 px tall), not a phone screen.
-5. **Typography barely varies:** Plus Jakarta Sans in 9 of 10 body fonts; 4 of 10 accents are the same indigo `#6366F1`.
+5. **Typography barely varies:** Plus Jakarta Sans is the display or body font in 9 of 10 designs; 4 of 10 accents are the same indigo `#6366F1`.
 
 **Open: visual quality**
 6. **Theme accent ignored by parts of blocks.** Bento cards, section pills, "Learn more" links and product-grid cart buttons stay indigo on warm/luxury themes (fashion, restaurant).
@@ -94,11 +94,11 @@ Configs and screenshots: [`live-benchmark/run2/`](live-benchmark/run2/).
 | Layouts that crashed a block | 4 / 10 | 0 / 10 |
 | App prompts rendered as app shells (sidebar or tab bar beside content) | 0 / 6 | 6 / 6 |
 | Mobile prompt rendered as a phone screen with bottom tabs | no | yes |
-| Distinct display fonts | 3 | 7 |
-| Body font = Plus Jakarta Sans | 9 / 10 | 0 / 10 |
+| Distinct display fonts | 3 | 6 |
+| Plus Jakarta Sans used (display or body) | 9 / 10 | 0 / 10 |
 | Accent = default indigo #6366F1 | 3 / 10 | 0 / 10 |
 | Light themes | 1 / 10 | 6 / 10 |
-| Distinct radius values | 2 | 6 |
+| Distinct radius values | 5 | 7 |
 | Distinct block sequences | 10 | 10 |
 
 These counts come straight from the saved JSON in `run1/` and `run2/`. They measure variety, not whether a human finds the designs better; that needs the planned usability study.
