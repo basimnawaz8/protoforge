@@ -1,7 +1,7 @@
 import type { SiteConfig, BlockConfig, ThemeConfig } from '@/blocks/types'
 import { GENERATION_PROMPT } from '@/lib/generation-prompt'
 import { validateAndRepairSiteConfig } from '@/lib/schema-validator'
-import { callGeminiJson, getGeminiKey, getGeminiModel } from '@/lib/gemini'
+import { callGeminiJsonWithFallback, getGeminiKey, getGeminiModel } from '@/lib/gemini'
 
 export interface DesignInference {
   modality:
@@ -1477,8 +1477,8 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
   // 1. Gemini direct (key from Settings or .env.local)
   if (apiKey) {
     try {
-      const config = await callGeminiDirect(prompt, apiKey, model, signal)
-      return { config, source: 'gemini', model }
+      const { config, model: usedModel } = await callGeminiDirect(prompt, apiKey, model, signal)
+      return { config, source: 'gemini', model: usedModel }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw err
       fallbackReason = err instanceof Error ? err.message : String(err)
@@ -1525,7 +1525,12 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
   }
 }
 
-async function callGeminiDirect(prompt: string, apiKey: string, model: string, signal?: AbortSignal): Promise<SiteConfig> {
+async function callGeminiDirect(
+  prompt: string,
+  apiKey: string,
+  model: string,
+  signal?: AbortSignal,
+): Promise<{ config: SiteConfig; model: string }> {
   const inference = analyzePromptDomain(prompt)
   const userContent = `Synthesize a tailored, bespoke UI prototype configuration for: "${prompt}"
 Inferred Modality: ${inference.modality}
@@ -1535,7 +1540,7 @@ Design Goal: ${inference.summary}
 Create a complete, custom UI layout with appropriate blocks (Dashboards, Tables, Charts, Kanban, Product Grids, Bento, etc.).
 Output ONLY valid JSON.`
 
-  const parsed = await callGeminiJson({
+  const { data, model: usedModel } = await callGeminiJsonWithFallback({
     apiKey,
     model,
     userText: userContent,
@@ -1543,5 +1548,5 @@ Output ONLY valid JSON.`
     temperature: 0.75,
     signal,
   })
-  return validateAndRepairSiteConfig(parsed, prompt).config
+  return { config: validateAndRepairSiteConfig(data, prompt).config, model: usedModel }
 }

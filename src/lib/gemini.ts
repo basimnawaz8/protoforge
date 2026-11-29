@@ -8,6 +8,10 @@
  */
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash'
+/** Tried in order after the chosen model when it is overloaded or unavailable. */
+export const FALLBACK_GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite']
+/** Per-model time limit inside the fallback chain, so one stuck model does not use up the whole budget. */
+const PER_MODEL_TIMEOUT_MS = 30000
 export const GEMINI_KEY_STORAGE = ['protoforge-gemini-key', 'openpage-gemini-key']
 export const GEMINI_MODEL_STORAGE = 'protoforge-gemini-model'
 
@@ -59,6 +63,47 @@ export class GeminiError extends Error {
     this.name = 'GeminiError'
     this.status = status
   }
+}
+
+/** Overloaded / rate-limited / unavailable: worth retrying or trying another model. */
+function isTransient(status?: number): boolean {
+  return status === 429 || status === 500 || status === 503 || status === 504 || status === 404
+}
+
+/**
+ * Like callGeminiJson, but on transient errors (busy, rate limit, model not
+ * found) tries the fallback models in turn. Returns the parsed JSON and the
+ * model that answered. Throws the last error if every model fails.
+ */
+export async function callGeminiJsonWithFallback<T = unknown>(
+  opts: GeminiJsonOptions,
+): Promise<{ data: T; model: string }> {
+  const first = opts.model || getGeminiModel()
+  const models = [first, ...FALLBACK_GEMINI_MODELS.filter((m) => m !== first)]
+  const errors: string[] = []
+  for (const model of models) {
+    if (opts.signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+    const attempt = new AbortController()
+    const onAbort = () => attempt.abort()
+    opts.signal?.addEventListener('abort', onAbort)
+    const timer = setTimeout(() => attempt.abort(), PER_MODEL_TIMEOUT_MS)
+    try {
+      const data = await callGeminiJson<T>({ ...opts, model, signal: attempt.signal })
+      return { data, model }
+    } catch (err) {
+      if (opts.signal?.aborted) throw err
+      if (err instanceof Error && err.name === 'AbortError') {
+        errors.push(`Gemini (${model}) timed out`)
+        continue
+      }
+      if (!(err instanceof GeminiError) || !isTransient(err.status)) throw err
+      errors.push(err.message)
+    } finally {
+      clearTimeout(timer)
+      opts.signal?.removeEventListener('abort', onAbort)
+    }
+  }
+  throw new GeminiError(errors.join(' | '))
 }
 
 interface GeminiJsonOptions {

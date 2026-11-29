@@ -1,5 +1,5 @@
 import type { BlockConfig } from '@/blocks/types'
-import { callGeminiJson, getGeminiKey } from '@/lib/gemini'
+import { callGeminiJsonWithFallback, getGeminiKey } from '@/lib/gemini'
 
 /**
  * Regenerate or refine an individual block's properties using Gemini,
@@ -33,7 +33,7 @@ Output a JSON object with this exact shape:
 }
 Return ONLY valid JSON.`
 
-  const parsed = await callGeminiJson<{ updatedProps?: Record<string, unknown>; explanation?: string }>({
+  const { data: parsed } = await callGeminiJsonWithFallback<{ updatedProps?: Record<string, unknown>; explanation?: string }>({
     apiKey,
     userText: prompt,
     temperature: 0.7,

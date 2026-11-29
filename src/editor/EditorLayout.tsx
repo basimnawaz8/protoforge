@@ -63,7 +63,7 @@ function useGenerationOrchestration() {
       setGenerationError('Generation timed out')
       toast.error('Generation timed out. Try again or add a Gemini API key in Settings.')
       clearGeneration()
-    }, 60000)
+    }, 120000)
 
     generateSiteConfig(generationPrompt, controller.signal)
       .then(({ config, source, model, fallbackReason }) => {

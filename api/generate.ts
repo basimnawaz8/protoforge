@@ -1,6 +1,6 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { GENERATION_PROMPT } from '../src/lib/generation-prompt'
-import { callGeminiJson, DEFAULT_GEMINI_MODEL, GeminiError } from '../src/lib/gemini'
+import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../src/lib/gemini'
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY
 const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL
@@ -20,10 +20,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 55000)
+  const timeout = setTimeout(() => controller.abort(), 58000)
 
   try {
-    const parsed = await callGeminiJson({
+    const { data: parsed, model: usedModel } = await callGeminiJsonWithFallback({
       apiKey: GEMINI_API_KEY,
       model: GEMINI_MODEL,
       userText: `Generate a bespoke ProtoForge UI prototype configuration for: ${prompt}`,
@@ -32,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       signal: controller.signal,
     })
     clearTimeout(timeout)
-    res.setHeader('x-gemini-model', GEMINI_MODEL)
+    res.setHeader('x-gemini-model', usedModel)
     return res.status(200).json(parsed)
   } catch (err: unknown) {
     clearTimeout(timeout)
