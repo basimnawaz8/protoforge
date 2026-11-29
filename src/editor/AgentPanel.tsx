@@ -182,6 +182,7 @@ export function AgentPanel() {
     const lower = text.toLowerCase()
 
     // 1. If a block is currently selected, prioritize targeted element modification
+    let aiEditError: string | null = null
     if (selectedBlock) {
       if (lower.includes('delete') || lower.includes('remove')) {
         setShowTyping(false)
@@ -241,6 +242,7 @@ export function AgentPanel() {
         return
       } catch (err) {
         console.error(err)
+        aiEditError = err instanceof Error ? err.message : 'AI edit failed'
       }
     }
 
@@ -299,6 +301,14 @@ export function AgentPanel() {
     }
 
     // Fallback
+    if (aiEditError) {
+      toast.error(aiEditError)
+      setMessages((prev) => [
+        ...prev,
+        { id: `msg-${Date.now()}`, role: 'agent', text: `AI edit not applied. ${aiEditError}` },
+      ])
+      return
+    }
     setMessages((prev) => [
       ...prev,
       {

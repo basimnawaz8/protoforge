@@ -1,0 +1,404 @@
+{
+  "name": "PulseFit Performance Mobile",
+  "pages": [
+    {
+      "id": "mobile-dashboard",
+      "name": "Daily Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-tabs",
+          "type": "app-sidebar",
+          "variant": "bottom-tabs",
+          "props": {
+            "appName": "PulseFit",
+            "workspace": "Production Workspace",
+            "items": [
+              {
+                "label": "Home",
+                "icon": "Home",
+                "active": true
+              },
+              {
+                "label": "Training",
+                "icon": "Dumbbell"
+              },
+              {
+                "label": "Stats",
+                "icon": "Activity"
+              },
+              {
+                "label": "Social",
+                "icon": "Users"
+              },
+              {
+                "label": "Profile",
+                "icon": "User"
+              }
+            ],
+            "userName": "Sarah Chen",
+            "userRole": "Lead Architect"
+          }
+        },
+        {
+          "id": "daily-vitals",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Today's Vitals",
+            "subtitle": "Tuesday, Oct 24",
+            "items": [
+              {
+                "title": "Steps",
+                "value": "8,432",
+                "change": "84%",
+                "isPositive": true,
+                "icon": "Footprints"
+              },
+              {
+                "title": "Calories",
+                "value": "1,240",
+                "change": "210 left",
+                "isPositive": false,
+                "icon": "Flame"
+              },
+              {
+                "title": "BPM",
+                "value": "72",
+                "change": "Resting",
+                "isPositive": true,
+                "icon": "HeartPulse"
+              }
+            ]
+          }
+        },
+        {
+          "id": "weekly-activity",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Activity Level",
+            "subtitle": "Active minutes per day",
+            "total": "342 min",
+            "change": "+12% vs last week",
+            "points": [
+              {
+                "label": "Mon",
+                "value": 45
+              },
+              {
+                "label": "Tue",
+                "value": 62
+              },
+              {
+                "label": "Wed",
+                "value": 30
+              },
+              {
+                "label": "Thu",
+                "value": 55
+              },
+              {
+                "label": "Fri",
+                "value": 80
+              },
+              {
+                "label": "Sat",
+                "value": 40
+              },
+              {
+                "label": "Sun",
+                "value": 30
+              }
+            ]
+          }
+        },
+        {
+          "id": "featured-workouts",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Recommended",
+            "title": "Your Next Session",
+            "subtitle": "Discover modular components crafted for peak performance.",
+            "items": [
+              {
+                "title": "Hypertrophy Upper Body",
+                "subtitle": "45 min • Advanced",
+                "tag": "Weightlifting",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Yoga Flow",
+                "subtitle": "20 min",
+                "tag": "Recovery",
+                "size": "small",
+                "icon": "Leaf"
+              },
+              {
+                "title": "HIIT Sprint",
+                "subtitle": "15 min",
+                "tag": "Cardio",
+                "size": "small",
+                "icon": "Zap"
+              }
+            ]
+          }
+        },
+        {
+          "id": "recent-logs",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Recent History",
+            "subtitle": "Real-time transaction events and audit history",
+            "rows": [
+              {
+                "id": "1",
+                "name": "Morning Run",
+                "subtitle": "Outdoor",
+                "status": "completed",
+                "amount": "450 kcal",
+                "date": "Today",
+                "category": "Running"
+              },
+              {
+                "id": "2",
+                "name": "Deadlift Session",
+                "subtitle": "Gym",
+                "status": "completed",
+                "amount": "320 kcal",
+                "date": "Yesterday",
+                "category": "Strength"
+              },
+              {
+                "id": "3",
+                "name": "Evening Swim",
+                "subtitle": "Pool",
+                "status": "completed",
+                "amount": "280 kcal",
+                "date": "Oct 22",
+                "category": "Swimming"
+              }
+            ],
+            "columns": [
+              "Activity",
+              "Duration",
+              "Status",
+              "Date"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-tabs",
+      "type": "app-sidebar",
+      "variant": "bottom-tabs",
+      "props": {
+        "appName": "PulseFit",
+        "workspace": "Production Workspace",
+        "items": [
+          {
+            "label": "Home",
+            "icon": "Home",
+            "active": true
+          },
+          {
+            "label": "Training",
+            "icon": "Dumbbell"
+          },
+          {
+            "label": "Stats",
+            "icon": "Activity"
+          },
+          {
+            "label": "Social",
+            "icon": "Users"
+          },
+          {
+            "label": "Profile",
+            "icon": "User"
+          }
+        ],
+        "userName": "Sarah Chen",
+        "userRole": "Lead Architect"
+      }
+    },
+    {
+      "id": "daily-vitals",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Today's Vitals",
+        "subtitle": "Tuesday, Oct 24",
+        "items": [
+          {
+            "title": "Steps",
+            "value": "8,432",
+            "change": "84%",
+            "isPositive": true,
+            "icon": "Footprints"
+          },
+          {
+            "title": "Calories",
+            "value": "1,240",
+            "change": "210 left",
+            "isPositive": false,
+            "icon": "Flame"
+          },
+          {
+            "title": "BPM",
+            "value": "72",
+            "change": "Resting",
+            "isPositive": true,
+            "icon": "HeartPulse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "weekly-activity",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Activity Level",
+        "subtitle": "Active minutes per day",
+        "total": "342 min",
+        "change": "+12% vs last week",
+        "points": [
+          {
+            "label": "Mon",
+            "value": 45
+          },
+          {
+            "label": "Tue",
+            "value": 62
+          },
+          {
+            "label": "Wed",
+            "value": 30
+          },
+          {
+            "label": "Thu",
+            "value": 55
+          },
+          {
+            "label": "Fri",
+            "value": 80
+          },
+          {
+            "label": "Sat",
+            "value": 40
+          },
+          {
+            "label": "Sun",
+            "value": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "featured-workouts",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Recommended",
+        "title": "Your Next Session",
+        "subtitle": "Discover modular components crafted for peak performance.",
+        "items": [
+          {
+            "title": "Hypertrophy Upper Body",
+            "subtitle": "45 min • Advanced",
+            "tag": "Weightlifting",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Yoga Flow",
+            "subtitle": "20 min",
+            "tag": "Recovery",
+            "size": "small",
+            "icon": "Leaf"
+          },
+          {
+            "title": "HIIT Sprint",
+            "subtitle": "15 min",
+            "tag": "Cardio",
+            "size": "small",
+            "icon": "Zap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "recent-logs",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Recent History",
+        "subtitle": "Real-time transaction events and audit history",
+        "rows": [
+          {
+            "id": "1",
+            "name": "Morning Run",
+            "subtitle": "Outdoor",
+            "status": "completed",
+            "amount": "450 kcal",
+            "date": "Today",
+            "category": "Running"
+          },
+          {
+            "id": "2",
+            "name": "Deadlift Session",
+            "subtitle": "Gym",
+            "status": "completed",
+            "amount": "320 kcal",
+            "date": "Yesterday",
+            "category": "Strength"
+          },
+          {
+            "id": "3",
+            "name": "Evening Swim",
+            "subtitle": "Pool",
+            "status": "completed",
+            "amount": "280 kcal",
+            "date": "Oct 22",
+            "category": "Swimming"
+          }
+        ],
+        "columns": [
+          "Activity",
+          "Duration",
+          "Status",
+          "Date"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#09090B",
+    "bg1": "#18181B",
+    "bg2": "#27272A",
+    "bg3": "#3F3F46",
+    "bg4": "#52525B",
+    "bg5": "#71717A",
+    "text0": "#FFFFFF",
+    "text1": "#E4E4E7",
+    "text2": "#A1A1AA",
+    "text3": "#71717A",
+    "accent": "#A3E635",
+    "accentDim": "#365314",
+    "borderDefault": "#27272A",
+    "borderSubtle": "#18181B",
+    "borderHover": "#3F3F46",
+    "fontSans": "Manrope",
+    "fontDisplay": "Sora",
+    "fontMono": "Space Mono",
+    "radius": 16,
+    "radiusLg": 24
+  }
+}

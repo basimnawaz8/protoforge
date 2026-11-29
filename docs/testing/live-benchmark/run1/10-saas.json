@@ -1,0 +1,490 @@
+{
+  "name": "FluxMetric SaaS Platform",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Product Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "default",
+          "props": {
+            "logo": "FluxMetric",
+            "links": [
+              "Features",
+              "Metrics",
+              "Pricing",
+              "Docs"
+            ],
+            "ctaText": "Get Started"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "headline": "Infrastructure that scales with your ambition.",
+            "subheadline": "Deploy global-scale applications in minutes. FluxMetric handles the load balancing, security, and edge delivery so your team can focus on shipping features.",
+            "primaryCta": "Start for free",
+            "secondaryCta": "Book a demo",
+            "badge": "New: FluxMetric 2.0 is now live",
+            "heroImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "logos-1",
+          "type": "logocloud",
+          "variant": "default",
+          "props": {
+            "title": "Trusted by engineering teams at",
+            "logos": [
+              "Vercel",
+              "Stripe",
+              "Airbnb",
+              "Linear",
+              "Retool"
+            ]
+          }
+        },
+        {
+          "id": "stats-1",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Enterprise Performance Metrics",
+            "subtitle": "Real-time global throughput and efficiency gains across our network.",
+            "items": [
+              {
+                "title": "Global Uptime",
+                "value": "99.998%",
+                "change": "+0.002%",
+                "isPositive": true,
+                "timeframe": "vs last month",
+                "icon": "Activity"
+              },
+              {
+                "title": "Avg. Edge Latency",
+                "value": "14.2ms",
+                "change": "4.1ms",
+                "isPositive": true,
+                "timeframe": "improvement",
+                "icon": "Zap"
+              },
+              {
+                "title": "Total Requests",
+                "value": "4.2B",
+                "change": "+12%",
+                "isPositive": true,
+                "timeframe": "last 24h",
+                "icon": "Globe"
+              },
+              {
+                "title": "Egress Saved",
+                "value": "$2.4M",
+                "change": "+18%",
+                "isPositive": true,
+                "timeframe": "year to date",
+                "icon": "DollarSign"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bento-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Capabilities",
+            "title": "Everything you need to ship fast",
+            "subtitle": "A unified platform for modern development workflows.",
+            "items": [
+              {
+                "title": "Edge Config",
+                "subtitle": "Dynamic configuration with zero-latency updates worldwide.",
+                "tag": "Advanced",
+                "size": "large",
+                "icon": "Cpu",
+                "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Instant Rollbacks",
+                "subtitle": "Revert any deployment in under 200ms.",
+                "tag": "Safety",
+                "size": "medium",
+                "icon": "RefreshCcw"
+              },
+              {
+                "title": "Real-time Logs",
+                "subtitle": "Streaming telemetry for every request.",
+                "tag": "Insight",
+                "size": "medium",
+                "icon": "Terminal"
+              },
+              {
+                "title": "Global Firewall",
+                "subtitle": "L3/L4 DDoS protection built-in.",
+                "tag": "Security",
+                "size": "small",
+                "icon": "Shield"
+              }
+            ]
+          }
+        },
+        {
+          "id": "pricing-1",
+          "type": "pricing",
+          "variant": "simple",
+          "props": {
+            "title": "Predictable pricing for every scale",
+            "subtitle": "Start for free and scale as you grow with no hidden egress fees.",
+            "tiers": [
+              {
+                "name": "Hobby",
+                "price": "$0",
+                "description": "Perfect for side projects and learning.",
+                "features": [
+                  "Personal domains",
+                  "Community support",
+                  "100GB Bandwidth",
+                  "Edge Functions"
+                ],
+                "cta": "Start for free",
+                "featured": false
+              },
+              {
+                "name": "Pro",
+                "price": "$29",
+                "period": "per user/mo",
+                "description": "For growing teams and production apps.",
+                "features": [
+                  "Custom domains",
+                  "Priority support",
+                  "1TB Bandwidth",
+                  "Advanced Analytics",
+                  "Team collaboration"
+                ],
+                "cta": "Start 14-day trial",
+                "featured": true
+              },
+              {
+                "name": "Enterprise",
+                "price": "Custom",
+                "description": "For high-scale mission critical apps.",
+                "features": [
+                  "99.99% SLA",
+                  "Dedicated TAM",
+                  "Unlimited Bandwidth",
+                  "SSO/SAML",
+                  "Custom compliance"
+                ],
+                "cta": "Contact Sales",
+                "featured": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "faq-1",
+          "type": "faq",
+          "variant": "accordion",
+          "props": {
+            "title": "Frequently Asked Questions",
+            "subtitle": "Everything you need to know about FluxMetric.",
+            "items": [
+              {
+                "question": "How does FluxMetric compare to traditional CDNs?",
+                "answer": "FluxMetric isn't just a CDN; it's a full compute-at-edge platform. We provide dynamic execution, not just static caching, allowing you to run logic closer to your users."
+              },
+              {
+                "question": "Can I migrate my existing AWS/GCP workloads?",
+                "answer": "Yes, FluxMetric is built on open standards. We support standard container images and serverless functions, making migration seamless."
+              },
+              {
+                "question": "Is there a limit on bandwidth?",
+                "answer": "Our Hobby and Pro plans have generous soft limits. Enterprise plans offer unlimited egress with customized volume pricing."
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1",
+          "type": "cta",
+          "variant": "split",
+          "props": {
+            "headline": "Ready to accelerate your delivery?",
+            "subheadline": "Join over 50,000 developers shipping on FluxMetric.",
+            "buttonText": "Create Account Now"
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "FluxMetric",
+            "copyright": "© 2024 FluxMetric Inc. All rights reserved.",
+            "links": [
+              "Product",
+              "Company",
+              "Legal"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "default",
+      "props": {
+        "logo": "FluxMetric",
+        "links": [
+          "Features",
+          "Metrics",
+          "Pricing",
+          "Docs"
+        ],
+        "ctaText": "Get Started"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "headline": "Infrastructure that scales with your ambition.",
+        "subheadline": "Deploy global-scale applications in minutes. FluxMetric handles the load balancing, security, and edge delivery so your team can focus on shipping features.",
+        "primaryCta": "Start for free",
+        "secondaryCta": "Book a demo",
+        "badge": "New: FluxMetric 2.0 is now live",
+        "heroImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "logos-1",
+      "type": "logocloud",
+      "variant": "default",
+      "props": {
+        "title": "Trusted by engineering teams at",
+        "logos": [
+          "Vercel",
+          "Stripe",
+          "Airbnb",
+          "Linear",
+          "Retool"
+        ]
+      }
+    },
+    {
+      "id": "stats-1",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Enterprise Performance Metrics",
+        "subtitle": "Real-time global throughput and efficiency gains across our network.",
+        "items": [
+          {
+            "title": "Global Uptime",
+            "value": "99.998%",
+            "change": "+0.002%",
+            "isPositive": true,
+            "timeframe": "vs last month",
+            "icon": "Activity"
+          },
+          {
+            "title": "Avg. Edge Latency",
+            "value": "14.2ms",
+            "change": "4.1ms",
+            "isPositive": true,
+            "timeframe": "improvement",
+            "icon": "Zap"
+          },
+          {
+            "title": "Total Requests",
+            "value": "4.2B",
+            "change": "+12%",
+            "isPositive": true,
+            "timeframe": "last 24h",
+            "icon": "Globe"
+          },
+          {
+            "title": "Egress Saved",
+            "value": "$2.4M",
+            "change": "+18%",
+            "isPositive": true,
+            "timeframe": "year to date",
+            "icon": "DollarSign"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bento-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Capabilities",
+        "title": "Everything you need to ship fast",
+        "subtitle": "A unified platform for modern development workflows.",
+        "items": [
+          {
+            "title": "Edge Config",
+            "subtitle": "Dynamic configuration with zero-latency updates worldwide.",
+            "tag": "Advanced",
+            "size": "large",
+            "icon": "Cpu",
+            "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Instant Rollbacks",
+            "subtitle": "Revert any deployment in under 200ms.",
+            "tag": "Safety",
+            "size": "medium",
+            "icon": "RefreshCcw"
+          },
+          {
+            "title": "Real-time Logs",
+            "subtitle": "Streaming telemetry for every request.",
+            "tag": "Insight",
+            "size": "medium",
+            "icon": "Terminal"
+          },
+          {
+            "title": "Global Firewall",
+            "subtitle": "L3/L4 DDoS protection built-in.",
+            "tag": "Security",
+            "size": "small",
+            "icon": "Shield"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pricing-1",
+      "type": "pricing",
+      "variant": "simple",
+      "props": {
+        "title": "Predictable pricing for every scale",
+        "subtitle": "Start for free and scale as you grow with no hidden egress fees.",
+        "tiers": [
+          {
+            "name": "Hobby",
+            "price": "$0",
+            "description": "Perfect for side projects and learning.",
+            "features": [
+              "Personal domains",
+              "Community support",
+              "100GB Bandwidth",
+              "Edge Functions"
+            ],
+            "cta": "Start for free",
+            "featured": false
+          },
+          {
+            "name": "Pro",
+            "price": "$29",
+            "period": "per user/mo",
+            "description": "For growing teams and production apps.",
+            "features": [
+              "Custom domains",
+              "Priority support",
+              "1TB Bandwidth",
+              "Advanced Analytics",
+              "Team collaboration"
+            ],
+            "cta": "Start 14-day trial",
+            "featured": true
+          },
+          {
+            "name": "Enterprise",
+            "price": "Custom",
+            "description": "For high-scale mission critical apps.",
+            "features": [
+              "99.99% SLA",
+              "Dedicated TAM",
+              "Unlimited Bandwidth",
+              "SSO/SAML",
+              "Custom compliance"
+            ],
+            "cta": "Contact Sales",
+            "featured": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "faq-1",
+      "type": "faq",
+      "variant": "accordion",
+      "props": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Everything you need to know about FluxMetric.",
+        "items": [
+          {
+            "question": "How does FluxMetric compare to traditional CDNs?",
+            "answer": "FluxMetric isn't just a CDN; it's a full compute-at-edge platform. We provide dynamic execution, not just static caching, allowing you to run logic closer to your users."
+          },
+          {
+            "question": "Can I migrate my existing AWS/GCP workloads?",
+            "answer": "Yes, FluxMetric is built on open standards. We support standard container images and serverless functions, making migration seamless."
+          },
+          {
+            "question": "Is there a limit on bandwidth?",
+            "answer": "Our Hobby and Pro plans have generous soft limits. Enterprise plans offer unlimited egress with customized volume pricing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta-1",
+      "type": "cta",
+      "variant": "split",
+      "props": {
+        "headline": "Ready to accelerate your delivery?",
+        "subheadline": "Join over 50,000 developers shipping on FluxMetric.",
+        "buttonText": "Create Account Now"
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "FluxMetric",
+        "copyright": "© 2024 FluxMetric Inc. All rights reserved.",
+        "links": [
+          "Product",
+          "Company",
+          "Legal"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#080C14",
+    "bg1": "#0F172A",
+    "bg2": "#1E293B",
+    "bg3": "#334155",
+    "bg4": "#475569",
+    "bg5": "#64748B",
+    "text0": "#F8FAFC",
+    "text1": "#E2E8F0",
+    "text2": "#94A3B8",
+    "text3": "#64748B",
+    "accent": "#6366F1",
+    "accentDim": "#4338CA",
+    "borderDefault": "#1E293B",
+    "borderSubtle": "#0F172A",
+    "borderHover": "#6366F1",
+    "fontSans": "Inter",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 8,
+    "radiusLg": 16
+  }
+}

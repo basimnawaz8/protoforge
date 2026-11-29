@@ -6,6 +6,8 @@ import { BlockWrapper } from '@/blocks/BlockWrapper'
 import { RenderBlock } from '@/blocks/registry'
 import { resolveTheme, themeToCSS } from '@/lib/theme-presets'
 import { useGoogleFonts } from '@/lib/useGoogleFonts'
+import { splitAppShell } from '@/lib/app-shell'
+import type { BlockConfig } from '@/blocks/types'
 
 export function Canvas() {
   const blocks = useConfigStore((s) => {
@@ -21,32 +23,44 @@ export function Canvas() {
   const cssVars = useMemo(() => themeToCSS(resolved), [resolved])
   useGoogleFonts([resolved.fontSans, resolved.fontDisplay, resolved.fontMono])
 
-  const maxWidth = viewport === 'desktop' ? '880px' : viewport === 'tablet' ? '768px' : '375px'
+  const maxWidth = viewport === 'desktop' ? '1280px' : viewport === 'tablet' ? '768px' : '375px'
 
   if (blocks.length === 0) {
     return <CanvasEmpty />
   }
 
+  const shell = splitAppShell(blocks)
+  const renderOne = (block: BlockConfig) => (
+    <BlockWrapper
+      key={block.id}
+      block={block}
+      isSelected={selectedBlockId === block.id}
+      onSelect={() => selectBlock(block.id)}
+    >
+      <RenderBlock block={block} />
+    </BlockWrapper>
+  )
+
   const canvasContent = (
     <div
       className="@container border rounded-xl min-h-[400px] relative z-[1] overflow-hidden transition-all duration-300"
-      style={{ width: '100%', maxWidth, ...cssVars, color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)', borderColor: 'var(--color-border-default)' } as React.CSSProperties}
+      style={{ width: viewport === 'desktop' ? '100%' : maxWidth, maxWidth, ...cssVars, color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)', borderColor: 'var(--color-border-default)' } as React.CSSProperties}
       onClick={(e) => {
         if (e.target === e.currentTarget) selectBlock(null)
       }}
       role="region"
       aria-label={`Site preview, ${blocks.length} blocks, ${viewport} viewport`}
     >
-      {blocks.map((block) => (
-        <BlockWrapper
-          key={block.id}
-          block={block}
-          isSelected={selectedBlockId === block.id}
-          onSelect={() => selectBlock(block.id)}
-        >
-          <RenderBlock block={block} />
-        </BlockWrapper>
-      ))}
+      {shell.rail ? (
+        // App shell: navigation rail on the left, screen content on the right
+        <div className="flex flex-col @md:flex-row min-h-[640px]">
+          <div className="@md:w-60 shrink-0 @md:sticky @md:top-0 @md:self-stretch">{renderOne(shell.rail)}</div>
+          <div className="flex-1 min-w-0 @container">{shell.content.map(renderOne)}</div>
+        </div>
+      ) : (
+        shell.content.map(renderOne)
+      )}
+      {shell.tabs && <div className="sticky bottom-0 z-[2]">{renderOne(shell.tabs)}</div>}
     </div>
   )
 

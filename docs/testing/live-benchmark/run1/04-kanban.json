@@ -1,0 +1,552 @@
+{
+  "name": "Momentum PM Workspace",
+  "pages": [
+    {
+      "id": "page-main-workspace",
+      "name": "Project Dashboard",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "sidebar-nav",
+          "type": "app-sidebar",
+          "variant": "default",
+          "props": {
+            "appName": "Momentum PM",
+            "workspace": "Engineering Dept",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "layout-dashboard",
+                "active": true
+              },
+              {
+                "label": "Active Board",
+                "icon": "kanban",
+                "badge": "Sprint 14"
+              },
+              {
+                "label": "Product Backlog",
+                "icon": "list-todo"
+              },
+              {
+                "label": "Team Activity",
+                "icon": "users"
+              },
+              {
+                "label": "Project Settings",
+                "icon": "settings"
+              }
+            ],
+            "userName": "Alex Sterling",
+            "userRole": "Lead Architect"
+          }
+        },
+        {
+          "id": "sprint-metrics",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Sprint Overview",
+            "subtitle": "Q3 Technical Roadmap - Sprint 14 Progress",
+            "items": [
+              {
+                "title": "Completion Rate",
+                "value": "74%",
+                "change": "+12%",
+                "isPositive": true,
+                "timeframe": "vs last sprint",
+                "icon": "check-circle"
+              },
+              {
+                "title": "Active Blockers",
+                "value": "3",
+                "change": "-2",
+                "isPositive": true,
+                "timeframe": "since monday",
+                "icon": "alert-circle"
+              },
+              {
+                "title": "Story Points",
+                "value": "142",
+                "change": "+18",
+                "isPositive": true,
+                "timeframe": "added recently",
+                "icon": "zap"
+              },
+              {
+                "title": "Team Velocity",
+                "value": "48.5",
+                "change": "Stable",
+                "isPositive": true,
+                "timeframe": "Avg 4 sprints",
+                "icon": "trending-up"
+              }
+            ]
+          }
+        },
+        {
+          "id": "active-kanban",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Engineering Kanban",
+            "subtitle": "Current sprint tasks and development lifecycle",
+            "columns": [
+              {
+                "id": "col-todo",
+                "title": "Backlog",
+                "cards": [
+                  {
+                    "id": "task-101",
+                    "title": "Refactor Auth Middleware",
+                    "description": "Standardize JWT validation across microservices.",
+                    "priority": "high",
+                    "tag": "Backend",
+                    "assignee": "Jordan M.",
+                    "dueDate": "Oct 24"
+                  },
+                  {
+                    "id": "task-102",
+                    "title": "Design System Audit",
+                    "description": "Review color contrast ratios for accessibility compliance.",
+                    "priority": "medium",
+                    "tag": "UI/UX",
+                    "assignee": "Sarah K.",
+                    "dueDate": "Oct 26"
+                  }
+                ]
+              },
+              {
+                "id": "col-progress",
+                "title": "In Progress",
+                "cards": [
+                  {
+                    "id": "task-103",
+                    "title": "API Gateway Implementation",
+                    "description": "Deploying KrakenD for the new staging environment.",
+                    "priority": "urgent",
+                    "tag": "DevOps",
+                    "assignee": "Liam W.",
+                    "dueDate": "Oct 22"
+                  },
+                  {
+                    "id": "task-104",
+                    "title": "Mobile Push Notifications",
+                    "description": "Integrate Firebase Cloud Messaging for iOS/Android.",
+                    "priority": "high",
+                    "tag": "Mobile",
+                    "assignee": "Emma R.",
+                    "dueDate": "Oct 23"
+                  }
+                ]
+              },
+              {
+                "id": "col-review",
+                "title": "Peer Review",
+                "cards": [
+                  {
+                    "id": "task-105",
+                    "title": "Payment Webhook Handler",
+                    "description": "Unit tests for Stripe signature verification.",
+                    "priority": "medium",
+                    "tag": "Fintech",
+                    "assignee": "Alex S.",
+                    "dueDate": "Oct 20"
+                  }
+                ]
+              },
+              {
+                "id": "col-done",
+                "title": "Completed",
+                "cards": [
+                  {
+                    "id": "task-106",
+                    "title": "Postgres Migration",
+                    "description": "Completed version 14.2 update on production clusters.",
+                    "priority": "low",
+                    "tag": "Database",
+                    "assignee": "David L.",
+                    "dueDate": "Oct 18"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "throughput-chart",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Development Throughput",
+            "subtitle": "Task completion volume vs. incoming requests",
+            "total": "412 Tasks",
+            "change": "+24% Productivity",
+            "points": [
+              {
+                "label": "Mon",
+                "value": 12,
+                "secondary": 8
+              },
+              {
+                "label": "Tue",
+                "value": 18,
+                "secondary": 14
+              },
+              {
+                "label": "Wed",
+                "value": 22,
+                "secondary": 19
+              },
+              {
+                "label": "Thu",
+                "value": 34,
+                "secondary": 24
+              },
+              {
+                "label": "Fri",
+                "value": 28,
+                "secondary": 22
+              },
+              {
+                "label": "Sat",
+                "value": 8,
+                "secondary": 5
+              },
+              {
+                "label": "Sun",
+                "value": 5,
+                "secondary": 3
+              }
+            ]
+          }
+        },
+        {
+          "id": "team-activity",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Team Activity Feed",
+            "subtitle": "Live audit log of workspace changes",
+            "rows": [
+              {
+                "id": "act-1",
+                "name": "Sarah K.",
+                "subtitle": "Moved 'Design System Audit' to Backlog",
+                "status": "active",
+                "category": "Project Update",
+                "date": "2 mins ago"
+              },
+              {
+                "id": "act-2",
+                "name": "Liam W.",
+                "subtitle": "Completed 'API Gateway Implementation'",
+                "status": "completed",
+                "category": "Deployment",
+                "date": "14 mins ago"
+              },
+              {
+                "id": "act-3",
+                "name": "Jordan M.",
+                "subtitle": "Failed to merge PR #442 (Conflicts)",
+                "status": "failed",
+                "category": "Git Activity",
+                "date": "1 hour ago"
+              },
+              {
+                "id": "act-4",
+                "name": "System Bot",
+                "subtitle": "Nightly backup of 'Production DB' pending",
+                "status": "pending",
+                "category": "Maintenance",
+                "date": "3 hours ago"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "sidebar-nav",
+      "type": "app-sidebar",
+      "variant": "default",
+      "props": {
+        "appName": "Momentum PM",
+        "workspace": "Engineering Dept",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "layout-dashboard",
+            "active": true
+          },
+          {
+            "label": "Active Board",
+            "icon": "kanban",
+            "badge": "Sprint 14"
+          },
+          {
+            "label": "Product Backlog",
+            "icon": "list-todo"
+          },
+          {
+            "label": "Team Activity",
+            "icon": "users"
+          },
+          {
+            "label": "Project Settings",
+            "icon": "settings"
+          }
+        ],
+        "userName": "Alex Sterling",
+        "userRole": "Lead Architect"
+      }
+    },
+    {
+      "id": "sprint-metrics",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Sprint Overview",
+        "subtitle": "Q3 Technical Roadmap - Sprint 14 Progress",
+        "items": [
+          {
+            "title": "Completion Rate",
+            "value": "74%",
+            "change": "+12%",
+            "isPositive": true,
+            "timeframe": "vs last sprint",
+            "icon": "check-circle"
+          },
+          {
+            "title": "Active Blockers",
+            "value": "3",
+            "change": "-2",
+            "isPositive": true,
+            "timeframe": "since monday",
+            "icon": "alert-circle"
+          },
+          {
+            "title": "Story Points",
+            "value": "142",
+            "change": "+18",
+            "isPositive": true,
+            "timeframe": "added recently",
+            "icon": "zap"
+          },
+          {
+            "title": "Team Velocity",
+            "value": "48.5",
+            "change": "Stable",
+            "isPositive": true,
+            "timeframe": "Avg 4 sprints",
+            "icon": "trending-up"
+          }
+        ]
+      }
+    },
+    {
+      "id": "active-kanban",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Engineering Kanban",
+        "subtitle": "Current sprint tasks and development lifecycle",
+        "columns": [
+          {
+            "id": "col-todo",
+            "title": "Backlog",
+            "cards": [
+              {
+                "id": "task-101",
+                "title": "Refactor Auth Middleware",
+                "description": "Standardize JWT validation across microservices.",
+                "priority": "high",
+                "tag": "Backend",
+                "assignee": "Jordan M.",
+                "dueDate": "Oct 24"
+              },
+              {
+                "id": "task-102",
+                "title": "Design System Audit",
+                "description": "Review color contrast ratios for accessibility compliance.",
+                "priority": "medium",
+                "tag": "UI/UX",
+                "assignee": "Sarah K.",
+                "dueDate": "Oct 26"
+              }
+            ]
+          },
+          {
+            "id": "col-progress",
+            "title": "In Progress",
+            "cards": [
+              {
+                "id": "task-103",
+                "title": "API Gateway Implementation",
+                "description": "Deploying KrakenD for the new staging environment.",
+                "priority": "urgent",
+                "tag": "DevOps",
+                "assignee": "Liam W.",
+                "dueDate": "Oct 22"
+              },
+              {
+                "id": "task-104",
+                "title": "Mobile Push Notifications",
+                "description": "Integrate Firebase Cloud Messaging for iOS/Android.",
+                "priority": "high",
+                "tag": "Mobile",
+                "assignee": "Emma R.",
+                "dueDate": "Oct 23"
+              }
+            ]
+          },
+          {
+            "id": "col-review",
+            "title": "Peer Review",
+            "cards": [
+              {
+                "id": "task-105",
+                "title": "Payment Webhook Handler",
+                "description": "Unit tests for Stripe signature verification.",
+                "priority": "medium",
+                "tag": "Fintech",
+                "assignee": "Alex S.",
+                "dueDate": "Oct 20"
+              }
+            ]
+          },
+          {
+            "id": "col-done",
+            "title": "Completed",
+            "cards": [
+              {
+                "id": "task-106",
+                "title": "Postgres Migration",
+                "description": "Completed version 14.2 update on production clusters.",
+                "priority": "low",
+                "tag": "Database",
+                "assignee": "David L.",
+                "dueDate": "Oct 18"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "throughput-chart",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Development Throughput",
+        "subtitle": "Task completion volume vs. incoming requests",
+        "total": "412 Tasks",
+        "change": "+24% Productivity",
+        "points": [
+          {
+            "label": "Mon",
+            "value": 12,
+            "secondary": 8
+          },
+          {
+            "label": "Tue",
+            "value": 18,
+            "secondary": 14
+          },
+          {
+            "label": "Wed",
+            "value": 22,
+            "secondary": 19
+          },
+          {
+            "label": "Thu",
+            "value": 34,
+            "secondary": 24
+          },
+          {
+            "label": "Fri",
+            "value": 28,
+            "secondary": 22
+          },
+          {
+            "label": "Sat",
+            "value": 8,
+            "secondary": 5
+          },
+          {
+            "label": "Sun",
+            "value": 5,
+            "secondary": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "team-activity",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Team Activity Feed",
+        "subtitle": "Live audit log of workspace changes",
+        "rows": [
+          {
+            "id": "act-1",
+            "name": "Sarah K.",
+            "subtitle": "Moved 'Design System Audit' to Backlog",
+            "status": "active",
+            "category": "Project Update",
+            "date": "2 mins ago"
+          },
+          {
+            "id": "act-2",
+            "name": "Liam W.",
+            "subtitle": "Completed 'API Gateway Implementation'",
+            "status": "completed",
+            "category": "Deployment",
+            "date": "14 mins ago"
+          },
+          {
+            "id": "act-3",
+            "name": "Jordan M.",
+            "subtitle": "Failed to merge PR #442 (Conflicts)",
+            "status": "failed",
+            "category": "Git Activity",
+            "date": "1 hour ago"
+          },
+          {
+            "id": "act-4",
+            "name": "System Bot",
+            "subtitle": "Nightly backup of 'Production DB' pending",
+            "status": "pending",
+            "category": "Maintenance",
+            "date": "3 hours ago"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#020617",
+    "bg1": "#0F172A",
+    "bg2": "#1E293B",
+    "bg3": "#334155",
+    "bg4": "#475569",
+    "bg5": "#64748B",
+    "text0": "#F8FAFC",
+    "text1": "#E2E8F0",
+    "text2": "#94A3B8",
+    "text3": "#64748B",
+    "accent": "#6366F1",
+    "accentDim": "#312E81",
+    "borderDefault": "#1E293B",
+    "borderSubtle": "#0F172A",
+    "borderHover": "#334155",
+    "fontSans": "Inter",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 8,
+    "radiusLg": 12
+  }
+}

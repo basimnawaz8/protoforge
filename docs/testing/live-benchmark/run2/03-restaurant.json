@@ -1,0 +1,344 @@
+{
+  "name": "Komorebi Ramen Bar",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Home",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "centered",
+          "props": {
+            "logo": "KOMOREBI",
+            "links": [
+              "Our Story",
+              "Menu",
+              "Private Dining",
+              "Locations"
+            ],
+            "ctaText": "Reserve a Table"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "minimal",
+          "props": {
+            "headline": "Artisanal Ramen Crafted with Patience",
+            "subheadline": "Twenty-four hours of simmering. Hand-rolled noodles. A symphony of umami in every bowl.",
+            "primaryCta": "View the Menu",
+            "secondaryCta": "Book Experience",
+            "badge": "Authentic Hakata Style",
+            "heroImage": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "stats-1",
+          "type": "stats",
+          "variant": "bar",
+          "props": {
+            "title": "By the numbers",
+            "items": [
+              {
+                "value": "24h",
+                "label": "Broth Simmer"
+              },
+              {
+                "value": "100%",
+                "label": "Handmade Noodles"
+              },
+              {
+                "value": "12",
+                "label": "Regional Toppings"
+              },
+              {
+                "value": "1994",
+                "label": "Founded in Fukuoka"
+              }
+            ]
+          }
+        },
+        {
+          "id": "content-1",
+          "type": "content",
+          "variant": "prose",
+          "props": {
+            "body": "## The Philosophy of the Bowl\n\nAt Komorebi, we believe that ramen is more than just a meal—it is a meticulous craft. Our *Tonkotsu* broth is a labor of love, prepared daily using traditional methods passed down through generations. We source our flour from Hokkaido to create noodles with the perfect 'bite,' ensuring each strand carries the essence of our signature soup.\n\n> \"The steam from the bowl is the first invitation to a journey of flavor.\""
+          }
+        },
+        {
+          "id": "menu-grid",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Seasonal Menu",
+            "title": "Signature Bowls",
+            "subtitle": "From creamy Tonkotsu to delicate Shio, explore our curated selection.",
+            "items": [
+              {
+                "id": "r-1",
+                "name": "Black Garlic Tonkotsu",
+                "price": "$18.50",
+                "badge": "House Special",
+                "category": "Ramen",
+                "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+                "rating": 4.9
+              },
+              {
+                "id": "r-2",
+                "name": "Spicy Miso Red",
+                "price": "$17.00",
+                "category": "Ramen",
+                "imageUrl": "https://images.unsplash.com/photo-1591814468924-caf88d1232e1?auto=format&fit=crop&w=800&q=80",
+                "rating": 4.8
+              },
+              {
+                "id": "r-3",
+                "name": "Truffle Shoyu",
+                "price": "$21.00",
+                "badge": "Limited",
+                "category": "Ramen",
+                "imageUrl": "https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=800&q=80",
+                "rating": 5
+              },
+              {
+                "id": "r-4",
+                "name": "Yuzu Shio",
+                "price": "$16.50",
+                "category": "Ramen",
+                "imageUrl": "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                "rating": 4.7
+              }
+            ]
+          }
+        },
+        {
+          "id": "gallery-1",
+          "type": "gallery",
+          "variant": "masonry",
+          "props": {
+            "title": "Inside the Kitchen",
+            "images": [
+              {
+                "src": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+                "caption": "The Soul of the Bar"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+                "caption": "Fresh Ingredients"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1511910849309-0dffb8c83e46?auto=format&fit=crop&w=800&q=80",
+                "caption": "Traditional Service"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reservation-form",
+          "type": "contact",
+          "variant": "form",
+          "props": {
+            "title": "Secure Your Seat",
+            "subtitle": "Due to our intimate seating, we recommend booking at least 48 hours in advance for weekend service."
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "KOMOREBI",
+            "copyright": "© 2024 Komorebi Culinary Group. All rights reserved.",
+            "links": [
+              "Careers",
+              "Press Kit",
+              "Sourcing",
+              "Privacy Policy"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "centered",
+      "props": {
+        "logo": "KOMOREBI",
+        "links": [
+          "Our Story",
+          "Menu",
+          "Private Dining",
+          "Locations"
+        ],
+        "ctaText": "Reserve a Table"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "minimal",
+      "props": {
+        "headline": "Artisanal Ramen Crafted with Patience",
+        "subheadline": "Twenty-four hours of simmering. Hand-rolled noodles. A symphony of umami in every bowl.",
+        "primaryCta": "View the Menu",
+        "secondaryCta": "Book Experience",
+        "badge": "Authentic Hakata Style",
+        "heroImage": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "stats-1",
+      "type": "stats",
+      "variant": "bar",
+      "props": {
+        "title": "By the numbers",
+        "items": [
+          {
+            "value": "24h",
+            "label": "Broth Simmer"
+          },
+          {
+            "value": "100%",
+            "label": "Handmade Noodles"
+          },
+          {
+            "value": "12",
+            "label": "Regional Toppings"
+          },
+          {
+            "value": "1994",
+            "label": "Founded in Fukuoka"
+          }
+        ]
+      }
+    },
+    {
+      "id": "content-1",
+      "type": "content",
+      "variant": "prose",
+      "props": {
+        "body": "## The Philosophy of the Bowl\n\nAt Komorebi, we believe that ramen is more than just a meal—it is a meticulous craft. Our *Tonkotsu* broth is a labor of love, prepared daily using traditional methods passed down through generations. We source our flour from Hokkaido to create noodles with the perfect 'bite,' ensuring each strand carries the essence of our signature soup.\n\n> \"The steam from the bowl is the first invitation to a journey of flavor.\""
+      }
+    },
+    {
+      "id": "menu-grid",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Seasonal Menu",
+        "title": "Signature Bowls",
+        "subtitle": "From creamy Tonkotsu to delicate Shio, explore our curated selection.",
+        "items": [
+          {
+            "id": "r-1",
+            "name": "Black Garlic Tonkotsu",
+            "price": "$18.50",
+            "badge": "House Special",
+            "category": "Ramen",
+            "imageUrl": "https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&w=800&q=80",
+            "rating": 4.9
+          },
+          {
+            "id": "r-2",
+            "name": "Spicy Miso Red",
+            "price": "$17.00",
+            "category": "Ramen",
+            "imageUrl": "https://images.unsplash.com/photo-1591814468924-caf88d1232e1?auto=format&fit=crop&w=800&q=80",
+            "rating": 4.8
+          },
+          {
+            "id": "r-3",
+            "name": "Truffle Shoyu",
+            "price": "$21.00",
+            "badge": "Limited",
+            "category": "Ramen",
+            "imageUrl": "https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=800&q=80",
+            "rating": 5
+          },
+          {
+            "id": "r-4",
+            "name": "Yuzu Shio",
+            "price": "$16.50",
+            "category": "Ramen",
+            "imageUrl": "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+            "rating": 4.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery-1",
+      "type": "gallery",
+      "variant": "masonry",
+      "props": {
+        "title": "Inside the Kitchen",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80",
+            "caption": "The Soul of the Bar"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80",
+            "caption": "Fresh Ingredients"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1511910849309-0dffb8c83e46?auto=format&fit=crop&w=800&q=80",
+            "caption": "Traditional Service"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reservation-form",
+      "type": "contact",
+      "variant": "form",
+      "props": {
+        "title": "Secure Your Seat",
+        "subtitle": "Due to our intimate seating, we recommend booking at least 48 hours in advance for weekend service."
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "KOMOREBI",
+        "copyright": "© 2024 Komorebi Culinary Group. All rights reserved.",
+        "links": [
+          "Careers",
+          "Press Kit",
+          "Sourcing",
+          "Privacy Policy"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#0D0C0B",
+    "bg1": "#161514",
+    "bg2": "#23211F",
+    "bg3": "#2D2A28",
+    "bg4": "#3D3935",
+    "bg5": "#4D4843",
+    "text0": "#F5F2ED",
+    "text1": "#D9D1C7",
+    "text2": "#A39B92",
+    "text3": "#706962",
+    "accent": "#E31837",
+    "accentDim": "#63101C",
+    "borderDefault": "#3D3935",
+    "borderSubtle": "#23211F",
+    "borderHover": "#E31837",
+    "fontSans": "Outfit",
+    "fontDisplay": "Shippori Mincho",
+    "fontMono": "Space Mono",
+    "radius": 4,
+    "radiusLg": 8
+  }
+}

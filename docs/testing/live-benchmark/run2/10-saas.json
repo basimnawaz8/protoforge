@@ -1,0 +1,626 @@
+{
+  "name": "PulseEngine Landing Page",
+  "pages": [
+    {
+      "id": "page-landing",
+      "name": "Landing Page",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-nav-1",
+          "type": "navbar",
+          "variant": "default",
+          "props": {
+            "logo": "PulseEngine",
+            "links": [
+              "Features",
+              "Architecture",
+              "Metrics",
+              "Pricing",
+              "Docs"
+            ],
+            "ctaText": "Start Free Trial"
+          }
+        },
+        {
+          "id": "block-hero-1",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "headline": "Stream, analyze, and scale event data at lightspeed",
+            "subheadline": "Build ultra-low latency event pipelines in minutes. Process billions of telemetry records with zero infrastructure management and automated schema sync.",
+            "primaryCta": "Start Building Free",
+            "secondaryCta": "Watch Interactive Demo",
+            "badge": "⚡ PulseEngine v3.0 is Now Live",
+            "heroImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "block-logos-1",
+          "type": "logocloud",
+          "variant": "default",
+          "props": {
+            "title": "Trusted by data engineering teams at fast-growing companies",
+            "logos": [
+              "Vercel",
+              "Supabase",
+              "Linear",
+              "Stripe",
+              "Retool",
+              "OpenAI"
+            ]
+          }
+        },
+        {
+          "id": "block-stats-1",
+          "type": "stats",
+          "variant": "grid",
+          "props": {
+            "title": "Built for extreme workload demands",
+            "items": [
+              {
+                "value": "< 4.2ms",
+                "label": "Average P99 Latency"
+              },
+              {
+                "value": "18.4 Billion",
+                "label": "Events Streamed Daily"
+              },
+              {
+                "value": "99.999%",
+                "label": "Guaranteed Service Uptime"
+              },
+              {
+                "value": "85%",
+                "label": "Lower Compute Overhead"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-bento-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Core Engine",
+            "title": "Everything you need for modern data flows",
+            "subtitle": "Modular primitives designed to eliminate pipeline maintenance and dataset lock-in.",
+            "items": [
+              {
+                "title": "Real-Time Event Ingestion",
+                "subtitle": "Ingest millions of records per second via HTTP, WebSockets, or gRPC endpoints with automatic load balancing.",
+                "tag": "Ingestion Engine",
+                "size": "large",
+                "icon": "Zap",
+                "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Zero-Copy Warehouse Sync",
+                "subtitle": "Directly pipe structured telemetry into Snowflake, BigQuery, and ClickHouse continuously.",
+                "tag": "Storage",
+                "size": "medium",
+                "icon": "Database"
+              },
+              {
+                "title": "Instant GraphQL & REST APIs",
+                "subtitle": "Auto-generate secure, cached API layers directly on top of your live event streams.",
+                "tag": "Developer Tools",
+                "size": "medium",
+                "icon": "Code"
+              },
+              {
+                "title": "SOC2 & HIPAA Encryption",
+                "subtitle": "End-to-end encryption with tenant key management and continuous audit compliance.",
+                "tag": "Security",
+                "size": "small",
+                "icon": "Shield"
+              },
+              {
+                "title": "Autonomous Auto-Scaling",
+                "subtitle": "Dynamically scale compute nodes up and down without manual cluster provisioning.",
+                "tag": "Infrastructure",
+                "size": "small",
+                "icon": "Cpu"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-features-1",
+          "type": "features",
+          "variant": "grid",
+          "props": {
+            "title": "Architected for engineering precision",
+            "subtitle": "Designed from the ground up for seamless integration into your existing backend workflows.",
+            "items": [
+              {
+                "icon": "Layers",
+                "title": "Declarative Schema Migrations",
+                "description": "Version control your data models using Git workflows and push migrations with zero downtime."
+              },
+              {
+                "icon": "Activity",
+                "title": "Real-time Telemetry Visualizer",
+                "description": "Inspect payload data, step through transformations, and isolate pipeline bottlenecks instantly."
+              },
+              {
+                "icon": "Server",
+                "title": "Edge Stream Worker Nodes",
+                "description": "Execute lightweight WASM transformation functions closer to your end users globally."
+              },
+              {
+                "icon": "Lock",
+                "title": "Field-Level Access Control",
+                "description": "Define fine-grained permission masks to anonymize PII before data hits external warehouses."
+              }
+            ],
+            "label": "Developer First"
+          }
+        },
+        {
+          "id": "block-testimonials-1",
+          "type": "testimonials",
+          "variant": "cards",
+          "props": {
+            "title": "Engineers love building with PulseEngine",
+            "subtitle": "Here is what leading technical teams have to say about replacing their legacy data pipelines.",
+            "items": [
+              {
+                "name": "Elena Rostova",
+                "role": "VP of Infrastructure, CloudScale",
+                "quote": "PulseEngine allowed us to eliminate 14 custom Kafka consumers and cut our monthly data infrastructure bill by over 60% within two weeks.",
+                "rating": 5,
+                "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+              },
+              {
+                "name": "Marcus Chen",
+                "role": "Principal Architect, PayFlux",
+                "quote": "The sub-5ms response time and zero-setup schemas made integrating our transaction events completely painless for our dev team.",
+                "rating": 5,
+                "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+              },
+              {
+                "name": "Sarah Jenkins",
+                "role": "Head of Data, HyperAnalytics",
+                "quote": "Having end-to-end encryption out of the box saved our team months of compliance prep work for our SOC2 Type II audit.",
+                "rating": 5,
+                "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-pricing-1",
+          "type": "pricing",
+          "variant": "comparison",
+          "props": {
+            "title": "Transparent, usage-based pricing",
+            "subtitle": "Start for free on our Developer plan. Upgrade as your data pipeline throughput grows.",
+            "tiers": [
+              {
+                "name": "Developer",
+                "price": "$0",
+                "period": "forever",
+                "description": "Ideal for side projects, prototypes, and early testing.",
+                "features": [
+                  "10 Million events / month",
+                  "3-day data retention window",
+                  "Community Discord support",
+                  "Standard REST & HTTP endpoints",
+                  "1 Active stream pipeline"
+                ],
+                "cta": "Get Started Free",
+                "featured": false
+              },
+              {
+                "name": "Pro Engine",
+                "price": "$79",
+                "period": "per month",
+                "description": "Designed for fast-scaling startups and production workloads.",
+                "features": [
+                  "250 Million events / month",
+                  "30-day data retention window",
+                  "Priority email & Slack support",
+                  "Zero-copy warehouse connectors",
+                  "Edge WASM transformations",
+                  "SOC2 Type II compliance"
+                ],
+                "cta": "Start 14-Day Free Trial",
+                "featured": true
+              },
+              {
+                "name": "Enterprise",
+                "price": "Custom",
+                "period": "billed annually",
+                "description": "Dedicated infrastructure, custom SLAs, and high volume.",
+                "features": [
+                  "Unlimited event volume",
+                  "Custom retention limits",
+                  "24/7 Dedicated phone & Slack SLA",
+                  "Single-tenant VPC deployments",
+                  "Custom KMS encryption keys",
+                  "Dedicated solution engineer"
+                ],
+                "cta": "Contact Sales",
+                "featured": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-faq-1",
+          "type": "faq",
+          "variant": "accordion",
+          "props": {
+            "title": "Frequently Asked Questions",
+            "subtitle": "Got questions about data streaming? We've got answers.",
+            "items": [
+              {
+                "question": "How does PulseEngine handle data volume spikes?",
+                "answer": "PulseEngine's compute layer auto-scales instantly using distributed edge nodes. Spikes are buffered gracefully without dropped packets or backpressure issues."
+              },
+              {
+                "question": "Can I deploy PulseEngine within my own AWS or GCP VPC?",
+                "answer": "Yes! Our Enterprise tier supports single-tenant VPC deployments via Helm charts and Terraform modules so your data never leaves your perimeter."
+              },
+              {
+                "question": "What happens if I exceed my plan's monthly event allowance?",
+                "answer": "We never hard-stop your pipelines. Extra events are billed at a predictable rate of $0.0002 per 10k events on the Pro plan."
+              },
+              {
+                "question": "How hard is it to migrate from Kafka or AWS Kinesis?",
+                "answer": "Most teams migrate in under a day. We provide drop-in SDK wrappers for Node.js, Python, Go, and Rust that match Kafka client APIs."
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-cta-1",
+          "type": "cta",
+          "variant": "split",
+          "props": {
+            "headline": "Ready to supercharge your event infrastructure?",
+            "subheadline": "Join thousands of developers streaming billions of events with sub-millisecond reliability.",
+            "buttonText": "Start Free in 2 Minutes"
+          }
+        },
+        {
+          "id": "block-footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "PulseEngine",
+            "copyright": "© 2025 PulseEngine Inc. All rights reserved.",
+            "links": [
+              "Documentation",
+              "API Reference",
+              "System Status",
+              "Privacy Policy",
+              "Terms of Service",
+              "GitHub"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-nav-1",
+      "type": "navbar",
+      "variant": "default",
+      "props": {
+        "logo": "PulseEngine",
+        "links": [
+          "Features",
+          "Architecture",
+          "Metrics",
+          "Pricing",
+          "Docs"
+        ],
+        "ctaText": "Start Free Trial"
+      }
+    },
+    {
+      "id": "block-hero-1",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "headline": "Stream, analyze, and scale event data at lightspeed",
+        "subheadline": "Build ultra-low latency event pipelines in minutes. Process billions of telemetry records with zero infrastructure management and automated schema sync.",
+        "primaryCta": "Start Building Free",
+        "secondaryCta": "Watch Interactive Demo",
+        "badge": "⚡ PulseEngine v3.0 is Now Live",
+        "heroImage": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "block-logos-1",
+      "type": "logocloud",
+      "variant": "default",
+      "props": {
+        "title": "Trusted by data engineering teams at fast-growing companies",
+        "logos": [
+          "Vercel",
+          "Supabase",
+          "Linear",
+          "Stripe",
+          "Retool",
+          "OpenAI"
+        ]
+      }
+    },
+    {
+      "id": "block-stats-1",
+      "type": "stats",
+      "variant": "grid",
+      "props": {
+        "title": "Built for extreme workload demands",
+        "items": [
+          {
+            "value": "< 4.2ms",
+            "label": "Average P99 Latency"
+          },
+          {
+            "value": "18.4 Billion",
+            "label": "Events Streamed Daily"
+          },
+          {
+            "value": "99.999%",
+            "label": "Guaranteed Service Uptime"
+          },
+          {
+            "value": "85%",
+            "label": "Lower Compute Overhead"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-bento-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Core Engine",
+        "title": "Everything you need for modern data flows",
+        "subtitle": "Modular primitives designed to eliminate pipeline maintenance and dataset lock-in.",
+        "items": [
+          {
+            "title": "Real-Time Event Ingestion",
+            "subtitle": "Ingest millions of records per second via HTTP, WebSockets, or gRPC endpoints with automatic load balancing.",
+            "tag": "Ingestion Engine",
+            "size": "large",
+            "icon": "Zap",
+            "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Zero-Copy Warehouse Sync",
+            "subtitle": "Directly pipe structured telemetry into Snowflake, BigQuery, and ClickHouse continuously.",
+            "tag": "Storage",
+            "size": "medium",
+            "icon": "Database"
+          },
+          {
+            "title": "Instant GraphQL & REST APIs",
+            "subtitle": "Auto-generate secure, cached API layers directly on top of your live event streams.",
+            "tag": "Developer Tools",
+            "size": "medium",
+            "icon": "Code"
+          },
+          {
+            "title": "SOC2 & HIPAA Encryption",
+            "subtitle": "End-to-end encryption with tenant key management and continuous audit compliance.",
+            "tag": "Security",
+            "size": "small",
+            "icon": "Shield"
+          },
+          {
+            "title": "Autonomous Auto-Scaling",
+            "subtitle": "Dynamically scale compute nodes up and down without manual cluster provisioning.",
+            "tag": "Infrastructure",
+            "size": "small",
+            "icon": "Cpu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-features-1",
+      "type": "features",
+      "variant": "grid",
+      "props": {
+        "title": "Architected for engineering precision",
+        "subtitle": "Designed from the ground up for seamless integration into your existing backend workflows.",
+        "items": [
+          {
+            "icon": "Layers",
+            "title": "Declarative Schema Migrations",
+            "description": "Version control your data models using Git workflows and push migrations with zero downtime."
+          },
+          {
+            "icon": "Activity",
+            "title": "Real-time Telemetry Visualizer",
+            "description": "Inspect payload data, step through transformations, and isolate pipeline bottlenecks instantly."
+          },
+          {
+            "icon": "Server",
+            "title": "Edge Stream Worker Nodes",
+            "description": "Execute lightweight WASM transformation functions closer to your end users globally."
+          },
+          {
+            "icon": "Lock",
+            "title": "Field-Level Access Control",
+            "description": "Define fine-grained permission masks to anonymize PII before data hits external warehouses."
+          }
+        ],
+        "label": "Developer First"
+      }
+    },
+    {
+      "id": "block-testimonials-1",
+      "type": "testimonials",
+      "variant": "cards",
+      "props": {
+        "title": "Engineers love building with PulseEngine",
+        "subtitle": "Here is what leading technical teams have to say about replacing their legacy data pipelines.",
+        "items": [
+          {
+            "name": "Elena Rostova",
+            "role": "VP of Infrastructure, CloudScale",
+            "quote": "PulseEngine allowed us to eliminate 14 custom Kafka consumers and cut our monthly data infrastructure bill by over 60% within two weeks.",
+            "rating": 5,
+            "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+          },
+          {
+            "name": "Marcus Chen",
+            "role": "Principal Architect, PayFlux",
+            "quote": "The sub-5ms response time and zero-setup schemas made integrating our transaction events completely painless for our dev team.",
+            "rating": 5,
+            "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+          },
+          {
+            "name": "Sarah Jenkins",
+            "role": "Head of Data, HyperAnalytics",
+            "quote": "Having end-to-end encryption out of the box saved our team months of compliance prep work for our SOC2 Type II audit.",
+            "rating": 5,
+            "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=200&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-pricing-1",
+      "type": "pricing",
+      "variant": "comparison",
+      "props": {
+        "title": "Transparent, usage-based pricing",
+        "subtitle": "Start for free on our Developer plan. Upgrade as your data pipeline throughput grows.",
+        "tiers": [
+          {
+            "name": "Developer",
+            "price": "$0",
+            "period": "forever",
+            "description": "Ideal for side projects, prototypes, and early testing.",
+            "features": [
+              "10 Million events / month",
+              "3-day data retention window",
+              "Community Discord support",
+              "Standard REST & HTTP endpoints",
+              "1 Active stream pipeline"
+            ],
+            "cta": "Get Started Free",
+            "featured": false
+          },
+          {
+            "name": "Pro Engine",
+            "price": "$79",
+            "period": "per month",
+            "description": "Designed for fast-scaling startups and production workloads.",
+            "features": [
+              "250 Million events / month",
+              "30-day data retention window",
+              "Priority email & Slack support",
+              "Zero-copy warehouse connectors",
+              "Edge WASM transformations",
+              "SOC2 Type II compliance"
+            ],
+            "cta": "Start 14-Day Free Trial",
+            "featured": true
+          },
+          {
+            "name": "Enterprise",
+            "price": "Custom",
+            "period": "billed annually",
+            "description": "Dedicated infrastructure, custom SLAs, and high volume.",
+            "features": [
+              "Unlimited event volume",
+              "Custom retention limits",
+              "24/7 Dedicated phone & Slack SLA",
+              "Single-tenant VPC deployments",
+              "Custom KMS encryption keys",
+              "Dedicated solution engineer"
+            ],
+            "cta": "Contact Sales",
+            "featured": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-faq-1",
+      "type": "faq",
+      "variant": "accordion",
+      "props": {
+        "title": "Frequently Asked Questions",
+        "subtitle": "Got questions about data streaming? We've got answers.",
+        "items": [
+          {
+            "question": "How does PulseEngine handle data volume spikes?",
+            "answer": "PulseEngine's compute layer auto-scales instantly using distributed edge nodes. Spikes are buffered gracefully without dropped packets or backpressure issues."
+          },
+          {
+            "question": "Can I deploy PulseEngine within my own AWS or GCP VPC?",
+            "answer": "Yes! Our Enterprise tier supports single-tenant VPC deployments via Helm charts and Terraform modules so your data never leaves your perimeter."
+          },
+          {
+            "question": "What happens if I exceed my plan's monthly event allowance?",
+            "answer": "We never hard-stop your pipelines. Extra events are billed at a predictable rate of $0.0002 per 10k events on the Pro plan."
+          },
+          {
+            "question": "How hard is it to migrate from Kafka or AWS Kinesis?",
+            "answer": "Most teams migrate in under a day. We provide drop-in SDK wrappers for Node.js, Python, Go, and Rust that match Kafka client APIs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-cta-1",
+      "type": "cta",
+      "variant": "split",
+      "props": {
+        "headline": "Ready to supercharge your event infrastructure?",
+        "subheadline": "Join thousands of developers streaming billions of events with sub-millisecond reliability.",
+        "buttonText": "Start Free in 2 Minutes"
+      }
+    },
+    {
+      "id": "block-footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "PulseEngine",
+        "copyright": "© 2025 PulseEngine Inc. All rights reserved.",
+        "links": [
+          "Documentation",
+          "API Reference",
+          "System Status",
+          "Privacy Policy",
+          "Terms of Service",
+          "GitHub"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#08090E",
+    "bg1": "#0F111A",
+    "bg2": "#161926",
+    "bg3": "#1F2436",
+    "bg4": "#2A3047",
+    "bg5": "#363E5A",
+    "text0": "#F8FAFC",
+    "text1": "#CBD5E1",
+    "text2": "#94A3B8",
+    "text3": "#64748B",
+    "accent": "#7C3AED",
+    "accentDim": "#5B21B6",
+    "borderDefault": "#1E293B",
+    "borderSubtle": "#0F172A",
+    "borderHover": "#334155",
+    "fontSans": "Inter",
+    "fontDisplay": "Bricolage Grotesque",
+    "fontMono": "JetBrains Mono",
+    "radius": 12,
+    "radiusLg": 16
+  }
+}

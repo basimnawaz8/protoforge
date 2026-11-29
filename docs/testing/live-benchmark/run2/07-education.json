@@ -1,0 +1,472 @@
+{
+  "name": "Lumina Learning Dashboard",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "Learning Dashboard",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-sidebar",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "Lumina",
+            "workspace": "Student Portal",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "My Courses",
+                "icon": "BookOpen",
+                "badge": "4"
+              },
+              {
+                "label": "Learning Paths",
+                "icon": "GitBranch"
+              },
+              {
+                "label": "Statistics",
+                "icon": "BarChart3"
+              },
+              {
+                "label": "Community",
+                "icon": "Users"
+              },
+              {
+                "label": "Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Alex Rivera",
+            "userRole": "Premium Learner"
+          }
+        },
+        {
+          "id": "learning-stats",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Learning Overview",
+            "subtitle": "Your activity over the last 30 days",
+            "items": [
+              {
+                "title": "Hours Studied",
+                "value": "42.5h",
+                "change": "12%",
+                "isPositive": true,
+                "icon": "Clock"
+              },
+              {
+                "title": "Courses Completed",
+                "value": "12",
+                "change": "2",
+                "isPositive": true,
+                "icon": "CheckCircle2"
+              },
+              {
+                "title": "Current Streak",
+                "value": "8 Days",
+                "change": "3",
+                "isPositive": true,
+                "icon": "Flame"
+              },
+              {
+                "title": "Points Earned",
+                "value": "2,450",
+                "change": "15%",
+                "isPositive": true,
+                "icon": "Trophy"
+              }
+            ]
+          }
+        },
+        {
+          "id": "study-hours-chart",
+          "type": "dashboard-chart",
+          "variant": "bar",
+          "props": {
+            "title": "Weekly Study Focus",
+            "subtitle": "Daily focus hours compared to last week",
+            "total": "14.2 hrs",
+            "change": "Active Week",
+            "points": [
+              {
+                "label": "Mon",
+                "value": 2.5,
+                "secondary": 1.8
+              },
+              {
+                "label": "Tue",
+                "value": 3.1,
+                "secondary": 2.2
+              },
+              {
+                "label": "Wed",
+                "value": 1.8,
+                "secondary": 2.5
+              },
+              {
+                "label": "Thu",
+                "value": 4.2,
+                "secondary": 1.5
+              },
+              {
+                "label": "Fri",
+                "value": 2.6,
+                "secondary": 3
+              },
+              {
+                "label": "Sat",
+                "value": 0.5,
+                "secondary": 1.2
+              },
+              {
+                "label": "Sun",
+                "value": 0,
+                "secondary": 0.8
+              }
+            ]
+          }
+        },
+        {
+          "id": "active-courses-table",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Current Courses",
+            "subtitle": "Continue where you left off",
+            "rows": [
+              {
+                "id": "1",
+                "name": "Advanced UI Architecture",
+                "subtitle": "Module 4: Design Systems",
+                "category": "Design",
+                "status": "active",
+                "date": "2 hours ago",
+                "amount": "78%"
+              },
+              {
+                "id": "2",
+                "name": "Fullstack React & Next.js",
+                "subtitle": "Module 12: Server Actions",
+                "category": "Development",
+                "status": "active",
+                "date": "Yesterday",
+                "amount": "45%"
+              },
+              {
+                "id": "3",
+                "name": "Data Visualization with D3",
+                "subtitle": "Module 2: SVG Basics",
+                "category": "Data Science",
+                "status": "pending",
+                "date": "3 days ago",
+                "amount": "12%"
+              },
+              {
+                "id": "4",
+                "name": "Behavioral Psychology in UX",
+                "subtitle": "Final Project",
+                "category": "Research",
+                "status": "completed",
+                "date": "Last week",
+                "amount": "100%"
+              }
+            ],
+            "columns": [
+              "Course Module",
+              "Category",
+              "Status",
+              "Last Activity",
+              "Progress"
+            ]
+          }
+        },
+        {
+          "id": "recommended-courses",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Curated Collection",
+            "title": "Recommended for Your Path",
+            "subtitle": "Based on your interest in Product Design and Engineering",
+            "items": [
+              {
+                "id": "rec-1",
+                "name": "Micro-interactions Mastery",
+                "price": "Free",
+                "category": "Design",
+                "rating": 4.9,
+                "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+                "badge": "Popular"
+              },
+              {
+                "id": "rec-2",
+                "name": "Type Design Fundamentals",
+                "price": "$49.00",
+                "category": "Typography",
+                "rating": 4.7,
+                "imageUrl": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "rec-3",
+                "name": "Advanced CSS Grid & Flexbox",
+                "price": "$29.00",
+                "category": "Development",
+                "rating": 4.8,
+                "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
+                "badge": "New"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-sidebar",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "Lumina",
+        "workspace": "Student Portal",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "My Courses",
+            "icon": "BookOpen",
+            "badge": "4"
+          },
+          {
+            "label": "Learning Paths",
+            "icon": "GitBranch"
+          },
+          {
+            "label": "Statistics",
+            "icon": "BarChart3"
+          },
+          {
+            "label": "Community",
+            "icon": "Users"
+          },
+          {
+            "label": "Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Alex Rivera",
+        "userRole": "Premium Learner"
+      }
+    },
+    {
+      "id": "learning-stats",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Learning Overview",
+        "subtitle": "Your activity over the last 30 days",
+        "items": [
+          {
+            "title": "Hours Studied",
+            "value": "42.5h",
+            "change": "12%",
+            "isPositive": true,
+            "icon": "Clock"
+          },
+          {
+            "title": "Courses Completed",
+            "value": "12",
+            "change": "2",
+            "isPositive": true,
+            "icon": "CheckCircle2"
+          },
+          {
+            "title": "Current Streak",
+            "value": "8 Days",
+            "change": "3",
+            "isPositive": true,
+            "icon": "Flame"
+          },
+          {
+            "title": "Points Earned",
+            "value": "2,450",
+            "change": "15%",
+            "isPositive": true,
+            "icon": "Trophy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "study-hours-chart",
+      "type": "dashboard-chart",
+      "variant": "bar",
+      "props": {
+        "title": "Weekly Study Focus",
+        "subtitle": "Daily focus hours compared to last week",
+        "total": "14.2 hrs",
+        "change": "Active Week",
+        "points": [
+          {
+            "label": "Mon",
+            "value": 2.5,
+            "secondary": 1.8
+          },
+          {
+            "label": "Tue",
+            "value": 3.1,
+            "secondary": 2.2
+          },
+          {
+            "label": "Wed",
+            "value": 1.8,
+            "secondary": 2.5
+          },
+          {
+            "label": "Thu",
+            "value": 4.2,
+            "secondary": 1.5
+          },
+          {
+            "label": "Fri",
+            "value": 2.6,
+            "secondary": 3
+          },
+          {
+            "label": "Sat",
+            "value": 0.5,
+            "secondary": 1.2
+          },
+          {
+            "label": "Sun",
+            "value": 0,
+            "secondary": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "active-courses-table",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Current Courses",
+        "subtitle": "Continue where you left off",
+        "rows": [
+          {
+            "id": "1",
+            "name": "Advanced UI Architecture",
+            "subtitle": "Module 4: Design Systems",
+            "category": "Design",
+            "status": "active",
+            "date": "2 hours ago",
+            "amount": "78%"
+          },
+          {
+            "id": "2",
+            "name": "Fullstack React & Next.js",
+            "subtitle": "Module 12: Server Actions",
+            "category": "Development",
+            "status": "active",
+            "date": "Yesterday",
+            "amount": "45%"
+          },
+          {
+            "id": "3",
+            "name": "Data Visualization with D3",
+            "subtitle": "Module 2: SVG Basics",
+            "category": "Data Science",
+            "status": "pending",
+            "date": "3 days ago",
+            "amount": "12%"
+          },
+          {
+            "id": "4",
+            "name": "Behavioral Psychology in UX",
+            "subtitle": "Final Project",
+            "category": "Research",
+            "status": "completed",
+            "date": "Last week",
+            "amount": "100%"
+          }
+        ],
+        "columns": [
+          "Course Module",
+          "Category",
+          "Status",
+          "Last Activity",
+          "Progress"
+        ]
+      }
+    },
+    {
+      "id": "recommended-courses",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Curated Collection",
+        "title": "Recommended for Your Path",
+        "subtitle": "Based on your interest in Product Design and Engineering",
+        "items": [
+          {
+            "id": "rec-1",
+            "name": "Micro-interactions Mastery",
+            "price": "Free",
+            "category": "Design",
+            "rating": 4.9,
+            "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+            "badge": "Popular"
+          },
+          {
+            "id": "rec-2",
+            "name": "Type Design Fundamentals",
+            "price": "$49.00",
+            "category": "Typography",
+            "rating": 4.7,
+            "imageUrl": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "rec-3",
+            "name": "Advanced CSS Grid & Flexbox",
+            "price": "$29.00",
+            "category": "Development",
+            "rating": 4.8,
+            "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80",
+            "badge": "New"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FFFFFF",
+    "bg1": "#F8FAFC",
+    "bg2": "#F1F5F9",
+    "bg3": "#E2E8F0",
+    "bg4": "#CBD5E1",
+    "bg5": "#94A3B8",
+    "text0": "#0F172A",
+    "text1": "#334155",
+    "text2": "#64748B",
+    "text3": "#94A3B8",
+    "accent": "#0D9488",
+    "accentDim": "#CCFBF1",
+    "borderDefault": "#E2E8F0",
+    "borderSubtle": "#F1F5F9",
+    "borderHover": "#CBD5E1",
+    "fontSans": "Inter",
+    "fontDisplay": "Outfit",
+    "fontMono": "JetBrains Mono",
+    "radius": 12,
+    "radiusLg": 16
+  }
+}

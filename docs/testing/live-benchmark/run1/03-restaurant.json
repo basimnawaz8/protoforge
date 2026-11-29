@@ -1,0 +1,468 @@
+{
+  "name": "Ichiryu Artisanal Ramen Lab",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Home Showcase",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-nav",
+          "type": "navbar",
+          "variant": "centered",
+          "props": {
+            "logo": "一流 ICHIRYU RAMEN LAB",
+            "links": [
+              "Culinary Craft",
+              "Seasonal Menu",
+              "Ambience",
+              "Press & Accolades"
+            ],
+            "ctaText": "Reserve a Counter Seat"
+          }
+        },
+        {
+          "id": "block-hero",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "headline": "Crafted Broth. Hand-Rolled Noodles. Absolute Discipline.",
+            "subheadline": "Experience an 18-seat culinary sanctuary dedicated to 36-hour simmered Tonkotsu broth, hand-extruded rye noodles, and masterfully torched A5 Wagyu chashu.",
+            "primaryCta": "Book a Reservation",
+            "secondaryCta": "Explore Menu",
+            "badge": "Tokyo Michelin Bib Gourmand 2024",
+            "heroImage": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "block-features",
+          "type": "features",
+          "variant": "grid",
+          "props": {
+            "title": "The Four Pillars of Ichiryu",
+            "subtitle": "Every bowl is built on centuries of Japanese tradition, elevated through precision thermal extraction and obsessive ingredient sourcing.",
+            "items": [
+              {
+                "icon": "Flame",
+                "title": "36-Hour Kurobuta Broth",
+                "description": "Slow-simmered Berkshire pork bones, aromatics, and purified alkaline water emulsified under continuous high heat."
+              },
+              {
+                "icon": "Wheat",
+                "title": "Daily Rye-Blend Noodles",
+                "description": "Extruded every morning with 34% hydration for optimum bite, spring, and broth absorption dynamics."
+              },
+              {
+                "icon": "Utensils",
+                "title": "A5 Miyazaki Chashu",
+                "description": "Heritage pork belly braised in 30-year master tare stock, finished over binchotan charcoal flame before serving."
+              },
+              {
+                "icon": "Droplet",
+                "title": "Aged Shoyu Tare",
+                "description": "Blended from three artisanal Japanese coastal breweries, aged in cedar barrels for unparalleled umami balance."
+              }
+            ],
+            "label": "OUR PHILOSOPHY"
+          }
+        },
+        {
+          "id": "block-menu",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "AUTUMN SELECTION",
+            "title": "Signature Bowls & Izakaya Small Plates",
+            "subtitle": "Curated dishes using seasonal wild mushrooms, house-made dashi infusions, and rare imported Japanese condiments.",
+            "items": [
+              {
+                "id": "item-1",
+                "name": "Black Garlic Tonkotsu Special",
+                "price": "$22.50",
+                "badge": "House Signature",
+                "rating": 4.9,
+                "category": "Ramen Bowls",
+                "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "item-2",
+                "name": "Kyoto Clarity Shoyu Ramen",
+                "price": "$19.00",
+                "badge": "Clear Dashi",
+                "rating": 4.8,
+                "category": "Ramen Bowls",
+                "imageUrl": "https://images.unsplash.com/photo-1591814468924-caf88d12502e?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "item-3",
+                "name": "Spicy Tantan Dip Tsukemen",
+                "price": "$24.00",
+                "badge": "Dipping Style",
+                "rating": 5,
+                "category": "Tsukemen",
+                "imageUrl": "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "item-4",
+                "name": "A5 Wagyu & Black Truffle Gyoza",
+                "price": "$16.50",
+                "badge": "Izakaya Plate",
+                "rating": 4.9,
+                "category": "Small Plates",
+                "imageUrl": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "item-5",
+                "name": "Matcha Charcoal Parfait",
+                "price": "$12.00",
+                "badge": "Dessert",
+                "rating": 4.7,
+                "category": "Sweets",
+                "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "item-6",
+                "name": "Junmai Daiginjo Sake Flight",
+                "price": "$28.00",
+                "badge": "Pairing",
+                "rating": 4.9,
+                "category": "Beverages",
+                "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-bento",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "THE EXPERIENCE",
+            "title": "Intimate Atmosphere & Culinary Discipline",
+            "subtitle": "Step into a quiet haven of scorched cedar, ambient warm glow, and steaming cauldron craft.",
+            "items": [
+              {
+                "title": "18-Seat Hinoki Wood Omakase Counter",
+                "subtitle": "Watch Master Chef Kenji Sato assemble each bowl live with theatrical precision.",
+                "tag": "Intimate Seating",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Daily Noodle Workshop",
+                "subtitle": "Stone-ground Hokkaido wheat pressed into custom thickness tailored to each broth type.",
+                "tag": "Daily Production",
+                "size": "medium"
+              },
+              {
+                "title": "Curated Junmai Sake Cellar",
+                "subtitle": "Over 40 rare bottles sourced directly from micro-breweries across Niigata & Kyoto.",
+                "tag": "Sommelier Selection",
+                "size": "medium"
+              },
+              {
+                "title": "Late Night Tsukemen Service",
+                "subtitle": "Serving concentrated reduced broth bowls Friday & Saturday until 2:00 AM.",
+                "tag": "Midnight Hours",
+                "size": "small"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-press",
+          "type": "testimonials",
+          "variant": "cards",
+          "props": {
+            "title": "Critical Acclaim",
+            "subtitle": "What renowned culinary publications say about Ichiryu Ramen Lab.",
+            "items": [
+              {
+                "name": "Michelin Guide Inspector",
+                "role": "2024 Tokyo Selection",
+                "quote": "An unwavering commitment to broth viscosity and noodle bite. The Black Garlic Tonkotsu is a triumphs of thermal extraction.",
+                "rating": 5
+              },
+              {
+                "name": "Tokyo Culinary Digest",
+                "role": "Gastronomy Reviewer",
+                "quote": "Ichiryu sets an immaculate standard for modern ramen dining—stripping away vanity to deliver raw, soul-warming umami.",
+                "rating": 5
+              },
+              {
+                "name": "Food & Wine Magazine",
+                "role": "International Dining Guide",
+                "quote": "The 18-seat counter offers one of the most immersive, fragrant, and satisfying dining experiences in the entire Pacific Rim.",
+                "rating": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-reservation",
+          "type": "contact",
+          "variant": "form",
+          "props": {
+            "title": "Chef’s Counter Reservations",
+            "subtitle": "Reservations release 30 days in advance at midnight JST. Limited walk-in counter spots available for lunch service."
+          }
+        },
+        {
+          "id": "block-footer",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "一流 ICHIRYU RAMEN LAB",
+            "copyright": "© 2024 Ichiryu Culinary Group. All rights reserved. Crafted with precision.",
+            "links": [
+              "Philosophy",
+              "Full Menu",
+              "Private Dining",
+              "Press Kit"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-nav",
+      "type": "navbar",
+      "variant": "centered",
+      "props": {
+        "logo": "一流 ICHIRYU RAMEN LAB",
+        "links": [
+          "Culinary Craft",
+          "Seasonal Menu",
+          "Ambience",
+          "Press & Accolades"
+        ],
+        "ctaText": "Reserve a Counter Seat"
+      }
+    },
+    {
+      "id": "block-hero",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "headline": "Crafted Broth. Hand-Rolled Noodles. Absolute Discipline.",
+        "subheadline": "Experience an 18-seat culinary sanctuary dedicated to 36-hour simmered Tonkotsu broth, hand-extruded rye noodles, and masterfully torched A5 Wagyu chashu.",
+        "primaryCta": "Book a Reservation",
+        "secondaryCta": "Explore Menu",
+        "badge": "Tokyo Michelin Bib Gourmand 2024",
+        "heroImage": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "block-features",
+      "type": "features",
+      "variant": "grid",
+      "props": {
+        "title": "The Four Pillars of Ichiryu",
+        "subtitle": "Every bowl is built on centuries of Japanese tradition, elevated through precision thermal extraction and obsessive ingredient sourcing.",
+        "items": [
+          {
+            "icon": "Flame",
+            "title": "36-Hour Kurobuta Broth",
+            "description": "Slow-simmered Berkshire pork bones, aromatics, and purified alkaline water emulsified under continuous high heat."
+          },
+          {
+            "icon": "Wheat",
+            "title": "Daily Rye-Blend Noodles",
+            "description": "Extruded every morning with 34% hydration for optimum bite, spring, and broth absorption dynamics."
+          },
+          {
+            "icon": "Utensils",
+            "title": "A5 Miyazaki Chashu",
+            "description": "Heritage pork belly braised in 30-year master tare stock, finished over binchotan charcoal flame before serving."
+          },
+          {
+            "icon": "Droplet",
+            "title": "Aged Shoyu Tare",
+            "description": "Blended from three artisanal Japanese coastal breweries, aged in cedar barrels for unparalleled umami balance."
+          }
+        ],
+        "label": "OUR PHILOSOPHY"
+      }
+    },
+    {
+      "id": "block-menu",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "AUTUMN SELECTION",
+        "title": "Signature Bowls & Izakaya Small Plates",
+        "subtitle": "Curated dishes using seasonal wild mushrooms, house-made dashi infusions, and rare imported Japanese condiments.",
+        "items": [
+          {
+            "id": "item-1",
+            "name": "Black Garlic Tonkotsu Special",
+            "price": "$22.50",
+            "badge": "House Signature",
+            "rating": 4.9,
+            "category": "Ramen Bowls",
+            "imageUrl": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "item-2",
+            "name": "Kyoto Clarity Shoyu Ramen",
+            "price": "$19.00",
+            "badge": "Clear Dashi",
+            "rating": 4.8,
+            "category": "Ramen Bowls",
+            "imageUrl": "https://images.unsplash.com/photo-1591814468924-caf88d12502e?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "item-3",
+            "name": "Spicy Tantan Dip Tsukemen",
+            "price": "$24.00",
+            "badge": "Dipping Style",
+            "rating": 5,
+            "category": "Tsukemen",
+            "imageUrl": "https://images.unsplash.com/photo-1617093727343-374698b1b08d?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "item-4",
+            "name": "A5 Wagyu & Black Truffle Gyoza",
+            "price": "$16.50",
+            "badge": "Izakaya Plate",
+            "rating": 4.9,
+            "category": "Small Plates",
+            "imageUrl": "https://images.unsplash.com/photo-1541696432-82c6da8ce7bf?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "item-5",
+            "name": "Matcha Charcoal Parfait",
+            "price": "$12.00",
+            "badge": "Dessert",
+            "rating": 4.7,
+            "category": "Sweets",
+            "imageUrl": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "item-6",
+            "name": "Junmai Daiginjo Sake Flight",
+            "price": "$28.00",
+            "badge": "Pairing",
+            "rating": 4.9,
+            "category": "Beverages",
+            "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-bento",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "THE EXPERIENCE",
+        "title": "Intimate Atmosphere & Culinary Discipline",
+        "subtitle": "Step into a quiet haven of scorched cedar, ambient warm glow, and steaming cauldron craft.",
+        "items": [
+          {
+            "title": "18-Seat Hinoki Wood Omakase Counter",
+            "subtitle": "Watch Master Chef Kenji Sato assemble each bowl live with theatrical precision.",
+            "tag": "Intimate Seating",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Daily Noodle Workshop",
+            "subtitle": "Stone-ground Hokkaido wheat pressed into custom thickness tailored to each broth type.",
+            "tag": "Daily Production",
+            "size": "medium"
+          },
+          {
+            "title": "Curated Junmai Sake Cellar",
+            "subtitle": "Over 40 rare bottles sourced directly from micro-breweries across Niigata & Kyoto.",
+            "tag": "Sommelier Selection",
+            "size": "medium"
+          },
+          {
+            "title": "Late Night Tsukemen Service",
+            "subtitle": "Serving concentrated reduced broth bowls Friday & Saturday until 2:00 AM.",
+            "tag": "Midnight Hours",
+            "size": "small"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-press",
+      "type": "testimonials",
+      "variant": "cards",
+      "props": {
+        "title": "Critical Acclaim",
+        "subtitle": "What renowned culinary publications say about Ichiryu Ramen Lab.",
+        "items": [
+          {
+            "name": "Michelin Guide Inspector",
+            "role": "2024 Tokyo Selection",
+            "quote": "An unwavering commitment to broth viscosity and noodle bite. The Black Garlic Tonkotsu is a triumphs of thermal extraction.",
+            "rating": 5
+          },
+          {
+            "name": "Tokyo Culinary Digest",
+            "role": "Gastronomy Reviewer",
+            "quote": "Ichiryu sets an immaculate standard for modern ramen dining—stripping away vanity to deliver raw, soul-warming umami.",
+            "rating": 5
+          },
+          {
+            "name": "Food & Wine Magazine",
+            "role": "International Dining Guide",
+            "quote": "The 18-seat counter offers one of the most immersive, fragrant, and satisfying dining experiences in the entire Pacific Rim.",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-reservation",
+      "type": "contact",
+      "variant": "form",
+      "props": {
+        "title": "Chef’s Counter Reservations",
+        "subtitle": "Reservations release 30 days in advance at midnight JST. Limited walk-in counter spots available for lunch service."
+      }
+    },
+    {
+      "id": "block-footer",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "一流 ICHIRYU RAMEN LAB",
+        "copyright": "© 2024 Ichiryu Culinary Group. All rights reserved. Crafted with precision.",
+        "links": [
+          "Philosophy",
+          "Full Menu",
+          "Private Dining",
+          "Press Kit"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#0E0C0B",
+    "bg1": "#161311",
+    "bg2": "#211C1A",
+    "bg3": "#2D2724",
+    "bg4": "#3D3531",
+    "bg5": "#4D433F",
+    "text0": "#F7F2EC",
+    "text1": "#E6DDD4",
+    "text2": "#B3A598",
+    "text3": "#807367",
+    "accent": "#D94E34",
+    "accentDim": "#5E2217",
+    "borderDefault": "#2D2522",
+    "borderSubtle": "#1F1917",
+    "borderHover": "#423631",
+    "fontSans": "Plus Jakarta Sans, sans-serif",
+    "fontDisplay": "Playfair Display, serif",
+    "fontMono": "JetBrains Mono, monospace",
+    "radius": 6,
+    "radiusLg": 12
+  }
+}

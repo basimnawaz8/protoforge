@@ -1,9 +1,7 @@
 import type { SiteConfig, BlockConfig, ThemeConfig } from '@/blocks/types'
 import { GENERATION_PROMPT } from '@/lib/generation-prompt'
 import { validateAndRepairSiteConfig } from '@/lib/schema-validator'
-
-const GEMINI_MODEL = 'gemini-2.0-flash'
-const STORAGE_KEYS = ['protoforge-gemini-key', 'openpage-gemini-key']
+import { callGeminiJsonWithFallback, getGeminiKey, getGeminiModel } from '@/lib/gemini'
 
 export interface DesignInference {
   modality:
@@ -28,6 +26,10 @@ export interface GenerationOutcome {
   config: SiteConfig
   source: 'gemini' | 'synthesizer'
   inference?: DesignInference
+  /** Model that produced the layout, when source is 'gemini'. */
+  model?: string
+  /** Why the offline synthesizer was used instead of Gemini. */
+  fallbackReason?: string
 }
 
 /**
@@ -1468,55 +1470,49 @@ Every commission begins with an eight-week solar and acoustic survey of the topo
  * 4. Never outputs a static generic template
  */
 export async function generateSiteConfig(prompt: string, signal?: AbortSignal): Promise<GenerationOutcome> {
-  let apiKey: string | null = null
-  for (const k of STORAGE_KEYS) {
-    try {
-      apiKey = localStorage.getItem(k)
-      if (apiKey) break
-    } catch {
-      // In SSR or non-browser environments
-    }
-  }
+  const apiKey = getGeminiKey()
+  const model = getGeminiModel()
+  let fallbackReason: string | undefined
 
-  if (!apiKey) {
-    apiKey =
-      (typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY) ||
-      (typeof globalThis !== 'undefined' &&
-        (globalThis as unknown as { process?: { env?: Record<string, string> } }).process?.env?.GEMINI_API_KEY) ||
-      null
-  }
-
-  // 1. Try Gemini Direct API if key exists
+  // 1. Gemini direct (key from Settings or .env.local)
   if (apiKey) {
     try {
-      const config = await callGeminiDirect(prompt, apiKey, signal)
-      return { config, source: 'gemini' }
+      const { config, model: usedModel } = await callGeminiDirect(prompt, apiKey, model, signal)
+      return { config, source: 'gemini', model: usedModel }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw err
-      console.warn('Gemini direct call failed, falling back to bespoke design synthesizer:', err)
+      fallbackReason = err instanceof Error ? err.message : String(err)
+      console.warn('Gemini direct call failed, using offline synthesizer:', err)
     }
   }
 
-  // 2. Try Server API endpoint if running with backend
-  try {
-    const res = await fetch('/api/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt }),
-      signal,
-    })
-
-    const contentType = res.headers.get('content-type') || ''
-    if (contentType.includes('application/json') && res.ok) {
-      const raw = await res.json()
-      const validated = validateAndRepairSiteConfig(raw, prompt).config
-      return { config: validated, source: 'gemini' }
+  // 2. Server endpoint (key kept server-side on Vercel)
+  if (!apiKey) {
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+        signal,
+      })
+      const contentType = res.headers.get('content-type') || ''
+      if (contentType.includes('application/json')) {
+        const raw = await res.json()
+        if (res.ok) {
+          const validated = validateAndRepairSiteConfig(raw, prompt).config
+          return { config: validated, source: 'gemini', model: res.headers.get('x-gemini-model') || undefined }
+        }
+        fallbackReason = raw?.error ? String(raw.error) : `Server generation failed (${res.status})`
+      } else {
+        fallbackReason = 'No Gemini API key configured and no /api/generate server available'
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') throw err
+      fallbackReason = 'No Gemini API key configured and /api/generate is unreachable'
     }
-  } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') throw err
   }
 
-  // 3. Bespoke Deterministic AI Design Synthesizer (NOT a static template!)
+  // 3. Offline deterministic synthesizer (rule-based, not live AI)
   const inference = analyzePromptDomain(prompt)
   const config = synthesizeTailoredLayout(prompt)
   const validated = validateAndRepairSiteConfig(config, config.name).config
@@ -1525,41 +1521,31 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
     config: validated,
     source: 'synthesizer',
     inference,
+    fallbackReason,
   }
 }
 
-async function callGeminiDirect(prompt: string, apiKey: string, signal?: AbortSignal): Promise<SiteConfig> {
-  const inference = analyzePromptDomain(prompt)
-  const userContent = `Synthesize a tailored, bespoke UI prototype configuration for: "${prompt}"
-Inferred Modality: ${inference.modality}
-Inferred Brand Name: ${inference.brandName}
-Design Goal: ${inference.summary}
+async function callGeminiDirect(
+  prompt: string,
+  apiKey: string,
+  model: string,
+  signal?: AbortSignal,
+): Promise<{ config: SiteConfig; model: string }> {
+  // The rule-based domain guess is deliberately NOT passed to Gemini: it
+  // pushed every prompt towards one of ten fixed recipes.
+  const userContent = `Design a UI prototype for this request:
 
-Create a complete, custom UI layout with appropriate blocks (Dashboards, Tables, Charts, Kanban, Product Grids, Bento, etc.).
-Output ONLY valid JSON.`
+"${prompt}"
 
-  const res = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal,
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: userContent }] }],
-        systemInstruction: { parts: [{ text: GENERATION_PROMPT }] },
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.75 },
-      }),
-    },
-  )
+Follow the design reasoning steps. Return ONLY the JSON object.`
 
-  if (!res.ok) {
-    throw new Error(`Gemini API returned status ${res.status}: ${res.statusText}`)
-  }
-
-  const data = await res.json()
-  const text = data.candidates?.[0]?.content?.parts?.[0]?.text
-  if (!text) throw new Error('Received empty generation from Gemini API')
-
-  const parsed = JSON.parse(text)
-  return validateAndRepairSiteConfig(parsed, prompt).config
+  const { data, model: usedModel } = await callGeminiJsonWithFallback({
+    apiKey,
+    model,
+    userText: userContent,
+    systemText: GENERATION_PROMPT,
+    temperature: 0.75,
+    signal,
+  })
+  return { config: validateAndRepairSiteConfig(data, prompt).config, model: usedModel }
 }

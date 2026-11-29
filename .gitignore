@@ -26,3 +26,8 @@ dist-ssr
 test-results/
 GTM.md
 WORKPLAN-*.md
+
+# Local secrets
+.env
+.env.local
+.env.*.local

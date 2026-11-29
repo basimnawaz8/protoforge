@@ -1,0 +1,538 @@
+{
+  "name": "Lumina Academy - Learning Dashboard",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "Student Dashboard",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "lms-sidebar-1",
+          "type": "app-sidebar",
+          "variant": "default",
+          "props": {
+            "appName": "Lumina Learn",
+            "workspace": "Computer Science Track",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "layout-dashboard",
+                "active": true
+              },
+              {
+                "label": "My Courses",
+                "icon": "book-open",
+                "badge": "4 Active"
+              },
+              {
+                "label": "Schedule & Labs",
+                "icon": "calendar"
+              },
+              {
+                "label": "Assignments",
+                "icon": "file-text",
+                "badge": "2 Due"
+              },
+              {
+                "label": "Certificates",
+                "icon": "award"
+              },
+              {
+                "label": "Peer Forum",
+                "icon": "messages-square"
+              }
+            ],
+            "userName": "Alex Rivera",
+            "userRole": "Senior Scholar"
+          }
+        },
+        {
+          "id": "lms-stats-1",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Academic Overview",
+            "subtitle": "Your active learning metrics for this term",
+            "items": [
+              {
+                "title": "Weekly Study Time",
+                "value": "24.5 hrs",
+                "change": "+18% vs last week",
+                "isPositive": true,
+                "timeframe": "This week",
+                "icon": "clock"
+              },
+              {
+                "title": "Course Completion",
+                "value": "78%",
+                "change": "+5% progress",
+                "isPositive": true,
+                "timeframe": "Current semester",
+                "icon": "trending-up"
+              },
+              {
+                "title": "Learning Streak",
+                "value": "14 Days",
+                "change": "Personal best!",
+                "isPositive": true,
+                "timeframe": "Consecutive days",
+                "icon": "zap"
+              },
+              {
+                "title": "Skill Badges",
+                "value": "12 Earned",
+                "change": "2 pending review",
+                "isPositive": true,
+                "timeframe": "Total verified",
+                "icon": "shield-check"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lms-chart-1",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Study Cadence & Lab Focus",
+            "subtitle": "Hours logged in coding labs vs interactive lecture video modules",
+            "total": "24.5 Hours",
+            "change": "+3.8h target surplus",
+            "points": [
+              {
+                "label": "Mon",
+                "value": 3.5,
+                "secondary": 2
+              },
+              {
+                "label": "Tue",
+                "value": 4.2,
+                "secondary": 2.5
+              },
+              {
+                "label": "Wed",
+                "value": 5,
+                "secondary": 3.1
+              },
+              {
+                "label": "Thu",
+                "value": 2.8,
+                "secondary": 1.5
+              },
+              {
+                "label": "Fri",
+                "value": 6.1,
+                "secondary": 4
+              },
+              {
+                "label": "Sat",
+                "value": 4,
+                "secondary": 2.8
+              },
+              {
+                "label": "Sun",
+                "value": 3.2,
+                "secondary": 1.8
+              }
+            ]
+          }
+        },
+        {
+          "id": "lms-courses-grid-1",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "In Progress",
+            "title": "Enrolled Courses",
+            "subtitle": "Pick up right where you left off",
+            "items": [
+              {
+                "id": "course-101",
+                "name": "Advanced Neural Networks & Transformers",
+                "price": "Enrolled",
+                "badge": "85% Complete",
+                "rating": 4.9,
+                "category": "Artificial Intelligence",
+                "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "course-102",
+                "name": "Design Systems Architecture & Tokens",
+                "price": "Enrolled",
+                "badge": "62% Complete",
+                "rating": 4.9,
+                "category": "UX & Frontend",
+                "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "course-103",
+                "name": "Distributed Cloud Systems in Go",
+                "price": "Enrolled",
+                "badge": "40% Complete",
+                "rating": 4.8,
+                "category": "Backend Systems",
+                "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lms-ledger-1",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Assignments & Syllabus Schedule",
+            "subtitle": "Upcoming quiz deadlines, lab submissions, and peer evaluations",
+            "rows": [
+              {
+                "id": "ASN-8041",
+                "name": "Lab 04: Transformer Attention Head Implementation",
+                "subtitle": "AI & Machine Learning Track",
+                "status": "pending",
+                "amount": "Due in 24h",
+                "date": "Tomorrow, 11:59 PM",
+                "category": "Lab Work"
+              },
+              {
+                "id": "ASN-8039",
+                "name": "Design Tokens & WCAG Accessibility Audit",
+                "subtitle": "UX Architecture",
+                "status": "completed",
+                "amount": "Grade: 98/100",
+                "date": "Oct 19, 2024",
+                "category": "Project"
+              },
+              {
+                "id": "ASN-8035",
+                "name": "Raft Consensus Protocol Benchmarks",
+                "subtitle": "Distributed Systems",
+                "status": "active",
+                "amount": "Due in 4 days",
+                "date": "Oct 28, 2024",
+                "category": "Problem Set"
+              },
+              {
+                "id": "ASN-8028",
+                "name": "Midterm Peer Review & Synthesis",
+                "subtitle": "AI & Machine Learning Track",
+                "status": "completed",
+                "amount": "Grade: 100/100",
+                "date": "Oct 15, 2024",
+                "category": "Peer Review"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lms-recommendations-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Career Development",
+            "title": "Recommended Specializations",
+            "subtitle": "Curated for your target role: Staff AI Architect",
+            "items": [
+              {
+                "title": "LLM Fine-Tuning & Model Quantization",
+                "subtitle": "Master LoRA, QLoRA, and vLLM deployment strategies with hands-on GPU labs.",
+                "tag": "Trending Specialization",
+                "size": "large",
+                "icon": "cpu",
+                "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "WebAssembly & High-Performance Rust",
+                "subtitle": "Compile native speed binaries directly to modern browser engines.",
+                "tag": "Advanced Track",
+                "size": "medium",
+                "icon": "code"
+              },
+              {
+                "title": "Vector Databases & RAG Pipelines",
+                "subtitle": "Build sub-millisecond similarity search engines using Qdrant and Pinecone.",
+                "tag": "New Module",
+                "size": "medium",
+                "icon": "database"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "lms-sidebar-1",
+      "type": "app-sidebar",
+      "variant": "default",
+      "props": {
+        "appName": "Lumina Learn",
+        "workspace": "Computer Science Track",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "layout-dashboard",
+            "active": true
+          },
+          {
+            "label": "My Courses",
+            "icon": "book-open",
+            "badge": "4 Active"
+          },
+          {
+            "label": "Schedule & Labs",
+            "icon": "calendar"
+          },
+          {
+            "label": "Assignments",
+            "icon": "file-text",
+            "badge": "2 Due"
+          },
+          {
+            "label": "Certificates",
+            "icon": "award"
+          },
+          {
+            "label": "Peer Forum",
+            "icon": "messages-square"
+          }
+        ],
+        "userName": "Alex Rivera",
+        "userRole": "Senior Scholar"
+      }
+    },
+    {
+      "id": "lms-stats-1",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Academic Overview",
+        "subtitle": "Your active learning metrics for this term",
+        "items": [
+          {
+            "title": "Weekly Study Time",
+            "value": "24.5 hrs",
+            "change": "+18% vs last week",
+            "isPositive": true,
+            "timeframe": "This week",
+            "icon": "clock"
+          },
+          {
+            "title": "Course Completion",
+            "value": "78%",
+            "change": "+5% progress",
+            "isPositive": true,
+            "timeframe": "Current semester",
+            "icon": "trending-up"
+          },
+          {
+            "title": "Learning Streak",
+            "value": "14 Days",
+            "change": "Personal best!",
+            "isPositive": true,
+            "timeframe": "Consecutive days",
+            "icon": "zap"
+          },
+          {
+            "title": "Skill Badges",
+            "value": "12 Earned",
+            "change": "2 pending review",
+            "isPositive": true,
+            "timeframe": "Total verified",
+            "icon": "shield-check"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lms-chart-1",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Study Cadence & Lab Focus",
+        "subtitle": "Hours logged in coding labs vs interactive lecture video modules",
+        "total": "24.5 Hours",
+        "change": "+3.8h target surplus",
+        "points": [
+          {
+            "label": "Mon",
+            "value": 3.5,
+            "secondary": 2
+          },
+          {
+            "label": "Tue",
+            "value": 4.2,
+            "secondary": 2.5
+          },
+          {
+            "label": "Wed",
+            "value": 5,
+            "secondary": 3.1
+          },
+          {
+            "label": "Thu",
+            "value": 2.8,
+            "secondary": 1.5
+          },
+          {
+            "label": "Fri",
+            "value": 6.1,
+            "secondary": 4
+          },
+          {
+            "label": "Sat",
+            "value": 4,
+            "secondary": 2.8
+          },
+          {
+            "label": "Sun",
+            "value": 3.2,
+            "secondary": 1.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "lms-courses-grid-1",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "In Progress",
+        "title": "Enrolled Courses",
+        "subtitle": "Pick up right where you left off",
+        "items": [
+          {
+            "id": "course-101",
+            "name": "Advanced Neural Networks & Transformers",
+            "price": "Enrolled",
+            "badge": "85% Complete",
+            "rating": 4.9,
+            "category": "Artificial Intelligence",
+            "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "course-102",
+            "name": "Design Systems Architecture & Tokens",
+            "price": "Enrolled",
+            "badge": "62% Complete",
+            "rating": 4.9,
+            "category": "UX & Frontend",
+            "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "course-103",
+            "name": "Distributed Cloud Systems in Go",
+            "price": "Enrolled",
+            "badge": "40% Complete",
+            "rating": 4.8,
+            "category": "Backend Systems",
+            "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lms-ledger-1",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Assignments & Syllabus Schedule",
+        "subtitle": "Upcoming quiz deadlines, lab submissions, and peer evaluations",
+        "rows": [
+          {
+            "id": "ASN-8041",
+            "name": "Lab 04: Transformer Attention Head Implementation",
+            "subtitle": "AI & Machine Learning Track",
+            "status": "pending",
+            "amount": "Due in 24h",
+            "date": "Tomorrow, 11:59 PM",
+            "category": "Lab Work"
+          },
+          {
+            "id": "ASN-8039",
+            "name": "Design Tokens & WCAG Accessibility Audit",
+            "subtitle": "UX Architecture",
+            "status": "completed",
+            "amount": "Grade: 98/100",
+            "date": "Oct 19, 2024",
+            "category": "Project"
+          },
+          {
+            "id": "ASN-8035",
+            "name": "Raft Consensus Protocol Benchmarks",
+            "subtitle": "Distributed Systems",
+            "status": "active",
+            "amount": "Due in 4 days",
+            "date": "Oct 28, 2024",
+            "category": "Problem Set"
+          },
+          {
+            "id": "ASN-8028",
+            "name": "Midterm Peer Review & Synthesis",
+            "subtitle": "AI & Machine Learning Track",
+            "status": "completed",
+            "amount": "Grade: 100/100",
+            "date": "Oct 15, 2024",
+            "category": "Peer Review"
+          }
+        ]
+      }
+    },
+    {
+      "id": "lms-recommendations-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Career Development",
+        "title": "Recommended Specializations",
+        "subtitle": "Curated for your target role: Staff AI Architect",
+        "items": [
+          {
+            "title": "LLM Fine-Tuning & Model Quantization",
+            "subtitle": "Master LoRA, QLoRA, and vLLM deployment strategies with hands-on GPU labs.",
+            "tag": "Trending Specialization",
+            "size": "large",
+            "icon": "cpu",
+            "imageUrl": "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "WebAssembly & High-Performance Rust",
+            "subtitle": "Compile native speed binaries directly to modern browser engines.",
+            "tag": "Advanced Track",
+            "size": "medium",
+            "icon": "code"
+          },
+          {
+            "title": "Vector Databases & RAG Pipelines",
+            "subtitle": "Build sub-millisecond similarity search engines using Qdrant and Pinecone.",
+            "tag": "New Module",
+            "size": "medium",
+            "icon": "database"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#0B0914",
+    "bg1": "#131024",
+    "bg2": "#1C1836",
+    "bg3": "#272248",
+    "bg4": "#342E5C",
+    "bg5": "#443C78",
+    "text0": "#F4F3FA",
+    "text1": "#C7C3E0",
+    "text2": "#9791BE",
+    "text3": "#6E6796",
+    "accent": "#8B5CF6",
+    "accentDim": "#6D28D9",
+    "borderDefault": "#282347",
+    "borderSubtle": "#1E1A38",
+    "borderHover": "#3D356B",
+    "fontSans": "Inter",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 8,
+    "radiusLg": 12
+  }
+}

@@ -38,7 +38,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
   const [timeframe, setTimeframe] = useState<'30D' | '90D' | '1Y'>('30D')
 
   const title = props.title || 'Analytics & Performance'
-  const subtitle = props.subtitle || 'Real-time throughput and system event frequency'
+  const subtitle = props.subtitle
   const total = props.total || '$1,248,920'
   const change = props.change || '+23.5% this quarter'
 
@@ -70,17 +70,17 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
     <section className="px-6 @md:px-10 py-8 bg-bg-0">
       <div className="max-w-7xl mx-auto rounded-xl bg-bg-2 border border-border-default p-6 shadow-xl relative overflow-hidden">
         {/* Ambient Top Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-40 bg-indigo-500/10 rounded-full blur-[80px] pointer-events-none" />
+        <div className="absolute top-0 right-1/4 w-96 h-40 bg-green/10 rounded-full blur-[80px] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col @md:flex-row items-start @md:items-center justify-between gap-4 mb-6 pb-4 border-b border-border-subtle">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="p-1 rounded bg-indigo-500/15 text-indigo-400">
+              <span className="p-1 rounded bg-green/15 text-green">
                 <BarChart3 className="w-4 h-4" />
               </span>
               <h3 className="text-base font-bold text-text-0 tracking-tight">{title}</h3>
             </div>
-            <p className="text-[12.5px] text-text-2">{subtitle}</p>
+            {subtitle && <p className="text-[12.5px] text-text-2">{subtitle}</p>}
           </div>
 
           <div className="flex items-center gap-2 self-end @md:self-auto">
@@ -89,7 +89,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
                 <button
                   key={t}
                   onClick={() => setTimeframe(t)}
-                  className={`px-2.5 py-1 rounded transition-colors ${timeframe === t ? 'bg-bg-1 text-indigo-400 font-semibold shadow-sm' : 'hover:text-text-0'}`}
+                  className={`px-2.5 py-1 rounded transition-colors ${timeframe === t ? 'bg-bg-1 text-green font-semibold shadow-sm' : 'hover:text-text-0'}`}
                 >
                   {t}
                 </button>
@@ -118,7 +118,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
                     <div className="w-full relative flex items-end justify-center h-44">
                       <div
                         style={{ height: `${heightPct}%` }}
-                        className="w-full max-w-[32px] rounded-t-md bg-indigo-600 group-hover:bg-indigo-500 transition-all shadow-[0_0_12px_rgba(99,102,241,0.3)] relative"
+                        className="w-full max-w-[32px] rounded-t-md bg-green group-hover:bg-green transition-all shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.3)] relative"
                       >
                         <div className="opacity-0 group-hover:opacity-100 absolute -top-8 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-bg-4 text-[10px] font-mono text-text-0 shadow transition-opacity whitespace-nowrap">
                           {p.value}k
@@ -134,7 +134,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
             </div>
           ) : (
             <div className="w-full">
-              <svg className="w-full h-56 text-indigo-500" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
+              <svg className="w-full h-56 text-green" viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="currentColor" stopOpacity="0.35" />
@@ -149,7 +149,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
                     cx={c.x}
                     cy={c.y}
                     r={i === coords.length - 1 ? 5 : 3}
-                    className={i === coords.length - 1 ? 'fill-indigo-400 stroke-bg-0 stroke-2' : 'fill-indigo-500/70'}
+                    className={i === coords.length - 1 ? 'fill-green stroke-bg-0 stroke-2' : 'fill-green/70'}
                   />
                 ))}
               </svg>

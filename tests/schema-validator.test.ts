@@ -69,3 +69,15 @@ describe('validateAndRepairSiteConfig', () => {
     expect(report.config.pages?.[0].blocks.length).toBeGreaterThanOrEqual(1)
   })
 })
+
+describe('prop shape coercion (from live Gemini output)', () => {
+  it('turns navbar links returned as objects into strings', async () => {
+    const { validateAndRepairSiteConfig } = await import('../src/lib/schema-validator')
+    const r = validateAndRepairSiteConfig({
+      name: 'Aurelia',
+      blocks: [{ type: 'navbar', variant: 'centered', props: { logo: 'AURELIA', links: [{ label: 'Atelier', href: '#' }, { text: 'Stories' }] } }],
+    })
+    expect(r.config.blocks[0].props.links).toEqual(['Atelier', 'Stories'])
+    expect(r.repairedCount).toBe(1)
+  })
+})

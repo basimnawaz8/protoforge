@@ -1,0 +1,432 @@
+{
+  "name": "Aether Escapes - Travel Discovery & Booking Portal",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Explore & Book",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "default",
+          "props": {
+            "logo": "AETHER ESCAPES",
+            "links": [
+              "Sanctuaries",
+              "Private Fleets",
+              "Bespoke Journeys",
+              "Concierge Membership"
+            ],
+            "ctaText": "Plan Expedition"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "headline": "Curated Expeditions Beyond the Horizon",
+            "subheadline": "Bespoke itineraries, private island estates, and seamless global transfers engineered for the modern luxury nomad.",
+            "primaryCta": "Explore Sanctuaries",
+            "secondaryCta": "Consult Travel Architect",
+            "badge": "2025 World Collection Released",
+            "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "stats-1",
+          "type": "stats",
+          "variant": "grid",
+          "props": {
+            "title": "Unrivaled Hospitality Standards",
+            "items": [
+              {
+                "value": "142",
+                "label": "Private Destinations"
+              },
+              {
+                "value": "24/7",
+                "label": "Dedicated Concierge"
+              },
+              {
+                "value": "4.98",
+                "label": "Traveler Rating"
+              },
+              {
+                "value": "100%",
+                "label": "Carbon Neutral Offsets"
+              }
+            ]
+          }
+        },
+        {
+          "id": "destinations-grid",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Handpicked Destinations",
+            "title": "Exclusive Sanctuaries & Private Estates",
+            "subtitle": "Immersive luxury retreats with verified privacy, dedicated culinary teams, and direct helicopter access.",
+            "items": [
+              {
+                "id": "dest-1",
+                "name": "Amalfi Cliffside Villa",
+                "category": "Positano, Italy",
+                "price": "$2,800",
+                "originalPrice": "$3,200",
+                "badge": "Popular",
+                "rating": 4.98,
+                "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-2",
+                "name": "Kyoto Forest Sanctuary",
+                "category": "Kyoto, Japan",
+                "price": "$1,450",
+                "originalPrice": "$1,700",
+                "badge": "Eco Luxury",
+                "rating": 4.95,
+                "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-3",
+                "name": "Alpine Chalet Zermatt",
+                "category": "Valais, Switzerland",
+                "price": "$3,200",
+                "originalPrice": "$3,800",
+                "badge": "Winter Season",
+                "rating": 4.99,
+                "imageUrl": "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-4",
+                "name": "Bora Bora Lagoon Estate",
+                "category": "French Polynesia",
+                "price": "$4,100",
+                "badge": "Ultra Exclusive",
+                "rating": 5,
+                "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "bento-experiences",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Bespoke Modalities",
+            "title": "Beyond Standard Itineraries",
+            "subtitle": "Curated signature experiences tailored exclusively for Aether Escapes members.",
+            "items": [
+              {
+                "title": "Private Yacht Charters",
+                "subtitle": "Navigate Mediterranean coastlines on 140ft custom mega-yachts with Michelin-starred chefs aboard.",
+                "tag": "Maritime",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Helicopter Alpine Transfers",
+                "subtitle": "Bypass regional transit with direct alpine helipad transfers.",
+                "tag": "Aviation",
+                "size": "medium",
+                "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Private Vineyard Cellar Tastings",
+                "subtitle": "Exclusive entry to grand cru vineyards closed to the public in Bordeaux & Tuscany.",
+                "tag": "Culinary",
+                "size": "medium",
+                "imageUrl": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Private Island Buyouts",
+                "subtitle": "Complete island seclusion with dedicated security staff and marine teams.",
+                "tag": "Sanctuary",
+                "size": "small"
+              }
+            ]
+          }
+        },
+        {
+          "id": "testimonials-1",
+          "type": "testimonials",
+          "variant": "cards",
+          "props": {
+            "title": "Voices of the Modern Nomad",
+            "subtitle": "What our distinguished members say about their journey experiences.",
+            "items": [
+              {
+                "name": "Victoria Sterling",
+                "role": "Managing Director, Global Capital",
+                "quote": "Aether Escapes transformed our annual family retreat into a masterclass in private luxury. The seamless helicopter coordination in Zermatt was extraordinary.",
+                "rating": 5
+              },
+              {
+                "name": "Henrik Lindqvist",
+                "role": "Architectural Designer",
+                "quote": "The Kyoto forest sanctuary provided unprecedented stillness. Every single request was met with quiet elegance and precision.",
+                "rating": 5
+              },
+              {
+                "name": "Elena Rostova",
+                "role": "Tech Founder",
+                "quote": "The private yacht expedition along the Amalfi Coast exceeded all expectations. The level of privacy and custom curation is unmatched.",
+                "rating": 5
+              }
+            ]
+          }
+        },
+        {
+          "id": "cta-1",
+          "type": "cta",
+          "variant": "split",
+          "props": {
+            "headline": "Engineered for Unforgettable Travel",
+            "subheadline": "Connect with our senior travel architects to design your bespoke expedition itinerary.",
+            "buttonText": "Schedule Private Consultation"
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "AETHER ESCAPES",
+            "copyright": "© 2025 Aether Escapes Inc. All rights reserved.",
+            "links": [
+              "Sanctuaries",
+              "Private Fleets",
+              "Membership",
+              "Privacy Policy"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "default",
+      "props": {
+        "logo": "AETHER ESCAPES",
+        "links": [
+          "Sanctuaries",
+          "Private Fleets",
+          "Bespoke Journeys",
+          "Concierge Membership"
+        ],
+        "ctaText": "Plan Expedition"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "headline": "Curated Expeditions Beyond the Horizon",
+        "subheadline": "Bespoke itineraries, private island estates, and seamless global transfers engineered for the modern luxury nomad.",
+        "primaryCta": "Explore Sanctuaries",
+        "secondaryCta": "Consult Travel Architect",
+        "badge": "2025 World Collection Released",
+        "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "stats-1",
+      "type": "stats",
+      "variant": "grid",
+      "props": {
+        "title": "Unrivaled Hospitality Standards",
+        "items": [
+          {
+            "value": "142",
+            "label": "Private Destinations"
+          },
+          {
+            "value": "24/7",
+            "label": "Dedicated Concierge"
+          },
+          {
+            "value": "4.98",
+            "label": "Traveler Rating"
+          },
+          {
+            "value": "100%",
+            "label": "Carbon Neutral Offsets"
+          }
+        ]
+      }
+    },
+    {
+      "id": "destinations-grid",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Handpicked Destinations",
+        "title": "Exclusive Sanctuaries & Private Estates",
+        "subtitle": "Immersive luxury retreats with verified privacy, dedicated culinary teams, and direct helicopter access.",
+        "items": [
+          {
+            "id": "dest-1",
+            "name": "Amalfi Cliffside Villa",
+            "category": "Positano, Italy",
+            "price": "$2,800",
+            "originalPrice": "$3,200",
+            "badge": "Popular",
+            "rating": 4.98,
+            "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-2",
+            "name": "Kyoto Forest Sanctuary",
+            "category": "Kyoto, Japan",
+            "price": "$1,450",
+            "originalPrice": "$1,700",
+            "badge": "Eco Luxury",
+            "rating": 4.95,
+            "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-3",
+            "name": "Alpine Chalet Zermatt",
+            "category": "Valais, Switzerland",
+            "price": "$3,200",
+            "originalPrice": "$3,800",
+            "badge": "Winter Season",
+            "rating": 4.99,
+            "imageUrl": "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-4",
+            "name": "Bora Bora Lagoon Estate",
+            "category": "French Polynesia",
+            "price": "$4,100",
+            "badge": "Ultra Exclusive",
+            "rating": 5,
+            "imageUrl": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bento-experiences",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Bespoke Modalities",
+        "title": "Beyond Standard Itineraries",
+        "subtitle": "Curated signature experiences tailored exclusively for Aether Escapes members.",
+        "items": [
+          {
+            "title": "Private Yacht Charters",
+            "subtitle": "Navigate Mediterranean coastlines on 140ft custom mega-yachts with Michelin-starred chefs aboard.",
+            "tag": "Maritime",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Helicopter Alpine Transfers",
+            "subtitle": "Bypass regional transit with direct alpine helipad transfers.",
+            "tag": "Aviation",
+            "size": "medium",
+            "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Private Vineyard Cellar Tastings",
+            "subtitle": "Exclusive entry to grand cru vineyards closed to the public in Bordeaux & Tuscany.",
+            "tag": "Culinary",
+            "size": "medium",
+            "imageUrl": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Private Island Buyouts",
+            "subtitle": "Complete island seclusion with dedicated security staff and marine teams.",
+            "tag": "Sanctuary",
+            "size": "small"
+          }
+        ]
+      }
+    },
+    {
+      "id": "testimonials-1",
+      "type": "testimonials",
+      "variant": "cards",
+      "props": {
+        "title": "Voices of the Modern Nomad",
+        "subtitle": "What our distinguished members say about their journey experiences.",
+        "items": [
+          {
+            "name": "Victoria Sterling",
+            "role": "Managing Director, Global Capital",
+            "quote": "Aether Escapes transformed our annual family retreat into a masterclass in private luxury. The seamless helicopter coordination in Zermatt was extraordinary.",
+            "rating": 5
+          },
+          {
+            "name": "Henrik Lindqvist",
+            "role": "Architectural Designer",
+            "quote": "The Kyoto forest sanctuary provided unprecedented stillness. Every single request was met with quiet elegance and precision.",
+            "rating": 5
+          },
+          {
+            "name": "Elena Rostova",
+            "role": "Tech Founder",
+            "quote": "The private yacht expedition along the Amalfi Coast exceeded all expectations. The level of privacy and custom curation is unmatched.",
+            "rating": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta-1",
+      "type": "cta",
+      "variant": "split",
+      "props": {
+        "headline": "Engineered for Unforgettable Travel",
+        "subheadline": "Connect with our senior travel architects to design your bespoke expedition itinerary.",
+        "buttonText": "Schedule Private Consultation"
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "AETHER ESCAPES",
+        "copyright": "© 2025 Aether Escapes Inc. All rights reserved.",
+        "links": [
+          "Sanctuaries",
+          "Private Fleets",
+          "Membership",
+          "Privacy Policy"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#09141D",
+    "bg1": "#0F1E2C",
+    "bg2": "#16283A",
+    "bg3": "#1E3349",
+    "bg4": "#27405A",
+    "bg5": "#32506F",
+    "text0": "#F8FAFC",
+    "text1": "#E2E8F0",
+    "text2": "#94A3B8",
+    "text3": "#64748B",
+    "accent": "#0284C7",
+    "accentDim": "#0369A1",
+    "borderDefault": "#1E3349",
+    "borderSubtle": "#16283A",
+    "borderHover": "#0284C7",
+    "fontSans": "Plus Jakarta Sans",
+    "fontDisplay": "Playfair Display",
+    "fontMono": "JetBrains Mono",
+    "radius": 10,
+    "radiusLg": 16
+  }
+}

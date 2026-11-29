@@ -63,10 +63,10 @@ function useGenerationOrchestration() {
       setGenerationError('Generation timed out')
       toast.error('Generation timed out. Try again or add a Gemini API key in Settings.')
       clearGeneration()
-    }, 30000)
+    }, 120000)
 
     generateSiteConfig(generationPrompt, controller.signal)
-      .then(({ config, source }) => {
+      .then(({ config, source, model, fallbackReason }) => {
         clearTimeout(timeout)
         if (controller.signal.aborted) return
         setConfig(config)
@@ -76,9 +76,12 @@ function useGenerationOrchestration() {
         }
         clearGeneration()
         if (source === 'ai') {
-          toast.success('Bespoke prototype generated via Gemini AI.')
+          toast.success(`Prototype generated live by Gemini${model ? ` (${model})` : ''}.`)
         } else {
-          toast.success('Bespoke prototype forged via AI Design Synthesizer.')
+          toast.warning('Gemini was not used. This layout came from the offline rule-based synthesizer.', {
+            description: fallbackReason,
+            duration: 10000,
+          })
         }
       })
       .catch((err) => {

@@ -1,0 +1,335 @@
+[
+  {
+    "id": "01-fintech",
+    "source": "gemini",
+    "model": "gemini-3.6-flash",
+    "ms": 45042,
+    "name": "Apex Treasury - Fintech Analytics Dashboard",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:compact",
+      "dashboard-chart:area",
+      "dashboard-chart:bar",
+      "data-table:default"
+    ],
+    "accent": "#10B981",
+    "bg0": "#090D16",
+    "fonts": [
+      "Outfit",
+      "Manrope"
+    ],
+    "radius": 6
+  },
+  {
+    "id": "02-fashion",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 44299,
+    "name": "Aurelia Atelier - Premium Fashion",
+    "blocks": [
+      "navbar:centered",
+      "hero:minimal",
+      "bento-grid:default",
+      "product-grid:default",
+      "features:list",
+      "newsletter:simple",
+      "footer:multi-column"
+    ],
+    "accent": "#9E896A",
+    "bg0": "#FDFCFB",
+    "fonts": [
+      "Cormorant Garamond",
+      "Outfit"
+    ],
+    "radius": 2
+  },
+  {
+    "id": "03-restaurant",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 42311,
+    "name": "Komorebi Ramen Bar",
+    "blocks": [
+      "navbar:centered",
+      "hero:minimal",
+      "stats:bar",
+      "content:prose",
+      "product-grid:default",
+      "gallery:masonry",
+      "contact:form",
+      "footer:multi-column"
+    ],
+    "accent": "#E31837",
+    "bg0": "#0D0C0B",
+    "fonts": [
+      "Shippori Mincho",
+      "Outfit"
+    ],
+    "radius": 4
+  },
+  {
+    "id": "04-kanban",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 30248,
+    "name": "ProjectFlow Management Suite",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:compact",
+      "kanban-board:default",
+      "data-table:default"
+    ],
+    "accent": "#0D9488",
+    "bg0": "#FFFFFF",
+    "fonts": [
+      "Sora",
+      "Inter"
+    ],
+    "radius": 8
+  },
+  {
+    "id": "05-architecture",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 38535,
+    "name": "Studio Void Architecture Portfolio",
+    "blocks": [
+      "navbar:centered",
+      "hero:minimal",
+      "gallery:masonry",
+      "content:columns",
+      "image:side-by-side",
+      "stats:grid",
+      "footer:minimal"
+    ],
+    "accent": "#8C7851",
+    "bg0": "#FFFFFF",
+    "fonts": [
+      "Cormorant Garamond",
+      "Inter"
+    ],
+    "radius": 0
+  },
+  {
+    "id": "06-travel",
+    "source": "gemini",
+    "model": "gemini-3.6-flash",
+    "ms": 36357,
+    "name": "Vesper Luxury Travel & Stays",
+    "blocks": [
+      "navbar:default",
+      "hero:split",
+      "product-grid:default",
+      "bento-grid:default",
+      "stats:grid",
+      "features:grid",
+      "testimonials:cards",
+      "cta:split",
+      "footer:multi-column"
+    ],
+    "accent": "#0D9488",
+    "bg0": "#FDFBF7",
+    "fonts": [
+      "Fraunces",
+      "Manrope"
+    ],
+    "radius": 12
+  },
+  {
+    "id": "07-education",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 43428,
+    "name": "Lumina Learning Dashboard",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:cards",
+      "dashboard-chart:bar",
+      "data-table:default",
+      "product-grid:default"
+    ],
+    "accent": "#0D9488",
+    "bg0": "#FFFFFF",
+    "fonts": [
+      "Outfit",
+      "Inter"
+    ],
+    "radius": 12
+  },
+  {
+    "id": "08-healthcare",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 10467,
+    "name": "CarePoint Patient Portal",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:compact",
+      "data-table:default",
+      "team:grid",
+      "bento-grid:default"
+    ],
+    "accent": "#0284C7",
+    "bg0": "#F8FAFC",
+    "fonts": [
+      "Outfit",
+      "Inter"
+    ],
+    "radius": 12
+  },
+  {
+    "id": "09-fitness",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 9240,
+    "name": "PulseFit Performance Mobile",
+    "blocks": [
+      "app-sidebar:bottom-tabs",
+      "dashboard-stats:compact",
+      "dashboard-chart:area",
+      "bento-grid:default",
+      "data-table:default"
+    ],
+    "accent": "#A3E635",
+    "bg0": "#09090B",
+    "fonts": [
+      "Sora",
+      "Manrope"
+    ],
+    "radius": 16
+  },
+  {
+    "id": "10-saas",
+    "source": "gemini",
+    "model": "gemini-3.6-flash",
+    "ms": 23161,
+    "name": "PulseEngine Landing Page",
+    "blocks": [
+      "navbar:default",
+      "hero:split",
+      "logocloud:default",
+      "stats:grid",
+      "bento-grid:default",
+      "features:grid",
+      "testimonials:cards",
+      "pricing:comparison",
+      "faq:accordion",
+      "cta:split",
+      "footer:multi-column"
+    ],
+    "accent": "#7C3AED",
+    "bg0": "#08090E",
+    "fonts": [
+      "Bricolage Grotesque",
+      "Inter"
+    ],
+    "radius": 12
+  },
+  {
+    "id": "11-library",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 11631,
+    "name": "Libris Neighborhood Library",
+    "blocks": [
+      "app-sidebar:bottom-tabs",
+      "dashboard-stats:compact",
+      "data-table:default",
+      "product-grid:default",
+      "bento-grid:default"
+    ],
+    "accent": "#718355",
+    "bg0": "#FCFAF7",
+    "fonts": [
+      "Instrument Serif",
+      "Manrope"
+    ],
+    "radius": 12
+  },
+  {
+    "id": "12-bikeshare",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 10802,
+    "name": "VelosCity Admin Console",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:cards",
+      "dashboard-chart:area",
+      "data-table:default",
+      "kanban-board:default"
+    ],
+    "accent": "#10b981",
+    "bg0": "#0f172a",
+    "fonts": [
+      "Sora",
+      "Inter"
+    ],
+    "radius": 8
+  },
+  {
+    "id": "13-vinyl",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 11705,
+    "name": "Groove & Needle Vinyl Shop",
+    "blocks": [
+      "navbar:default",
+      "hero:minimal",
+      "product-grid:default",
+      "bento-grid:default",
+      "gallery:masonry",
+      "newsletter:simple",
+      "footer:multi-column"
+    ],
+    "accent": "#f97316",
+    "bg0": "#121212",
+    "fonts": [
+      "Bricolage Grotesque",
+      "Inter"
+    ],
+    "radius": 4
+  },
+  {
+    "id": "14-plantcare",
+    "source": "gemini",
+    "model": "gemini-3-flash-preview",
+    "ms": 12756,
+    "name": "Verdant - Plant Care Companion",
+    "blocks": [
+      "app-sidebar:bottom-tabs",
+      "dashboard-stats:compact",
+      "bento-grid:default",
+      "kanban-board:default"
+    ],
+    "accent": "#2D4F1E",
+    "bg0": "#FDFCFB",
+    "fonts": [
+      "Fraunces",
+      "Outfit"
+    ],
+    "radius": 16
+  },
+  {
+    "id": "15-wedding",
+    "source": "gemini",
+    "model": "gemini-3.6-flash",
+    "ms": 22352,
+    "name": "Aethel & Co. - Client Portal",
+    "blocks": [
+      "app-sidebar:sidebar",
+      "dashboard-stats:cards",
+      "dashboard-chart:bar",
+      "kanban-board:default",
+      "data-table:default",
+      "bento-grid:default"
+    ],
+    "accent": "#B86B53",
+    "bg0": "#FAF7F2",
+    "fonts": [
+      "Cormorant Garamond",
+      "Outfit"
+    ],
+    "radius": 12
+  }
+]

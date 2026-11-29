@@ -1,0 +1,524 @@
+{
+  "name": "Apex Treasury - Fintech Analytics Dashboard",
+  "pages": [
+    {
+      "id": "page-analytics-dashboard",
+      "name": "Treasury Analytics",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-nav-sidebar",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "Apex Capital",
+            "workspace": "Treasury & Clearing",
+            "items": [
+              {
+                "label": "Executive Overview",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "Account Balances",
+                "icon": "Wallet",
+                "badge": "12 Active"
+              },
+              {
+                "label": "Liquidity Analytics",
+                "icon": "TrendingUp"
+              },
+              {
+                "label": "Settlements & Ledger",
+                "icon": "Repeat"
+              },
+              {
+                "label": "Compliance & Limits",
+                "icon": "ShieldCheck"
+              },
+              {
+                "label": "Audit Reports",
+                "icon": "FileText"
+              },
+              {
+                "label": "System Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Elena Rostova",
+            "userRole": "Managing Director"
+          }
+        },
+        {
+          "id": "block-kpi-stats",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Capital Position & Liquidity",
+            "subtitle": "Real-time updates across multi-currency treasury accounts",
+            "items": [
+              {
+                "title": "Total Treasury Liquidity",
+                "value": "$128,490,210.50",
+                "change": "+4.18%",
+                "isPositive": true,
+                "timeframe": "vs last month",
+                "icon": "DollarSign"
+              },
+              {
+                "title": "Net Operating Cash Flow",
+                "value": "+$3,840,120.00",
+                "change": "+12.4%",
+                "isPositive": true,
+                "timeframe": "7-day rolling balance",
+                "icon": "TrendingUp"
+              },
+              {
+                "title": "Weighted Money Market APY",
+                "value": "5.38%",
+                "change": "+0.15%",
+                "isPositive": true,
+                "timeframe": "effective rate",
+                "icon": "Activity"
+              },
+              {
+                "title": "Pending Clearing & FX",
+                "value": "$1,420,800.00",
+                "change": "-2.3%",
+                "isPositive": true,
+                "timeframe": "18 open batches",
+                "icon": "Clock"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-chart-liquidity",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Liquidity Reserve Trajectory",
+            "subtitle": "30-day cumulative cash flow vs projected working capital reserves (in millions USD)",
+            "total": "$128.49M",
+            "change": "+$5.2M expected EOM",
+            "points": [
+              {
+                "label": "May 01",
+                "value": 118.2,
+                "secondary": 115
+              },
+              {
+                "label": "May 05",
+                "value": 120.4,
+                "secondary": 116.2
+              },
+              {
+                "label": "May 10",
+                "value": 119.8,
+                "secondary": 117.5
+              },
+              {
+                "label": "May 15",
+                "value": 122.5,
+                "secondary": 119
+              },
+              {
+                "label": "May 20",
+                "value": 125.1,
+                "secondary": 121.3
+              },
+              {
+                "label": "May 25",
+                "value": 124.8,
+                "secondary": 123
+              },
+              {
+                "label": "May 30",
+                "value": 128.4,
+                "secondary": 125.5
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-chart-cashflow",
+          "type": "dashboard-chart",
+          "variant": "bar",
+          "props": {
+            "title": "Cash Inflow vs Outflow Distribution",
+            "subtitle": "Categorized clearing volume by channel (USD Millions)",
+            "total": "$42.8M Executed",
+            "change": "98.4% auto-matched",
+            "points": [
+              {
+                "label": "SWIFT Wire",
+                "value": 18.5,
+                "secondary": 12.1
+              },
+              {
+                "label": "ACH Corp",
+                "value": 14.2,
+                "secondary": 9.8
+              },
+              {
+                "label": "FedNow Liquidity",
+                "value": 8.4,
+                "secondary": 3.2
+              },
+              {
+                "label": "FX Cross-Border",
+                "value": 6.1,
+                "secondary": 4.5
+              },
+              {
+                "label": "MMF Yield Sweep",
+                "value": 3.9,
+                "secondary": 1.2
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-transactions-table",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Live Treasury Settlements & Ledger",
+            "subtitle": "Real-time audit log of corporate wire transfers and automated clearing house settlements",
+            "rows": [
+              {
+                "id": "TXN-90241",
+                "name": "BlackRock Treasury Money Market Fund",
+                "subtitle": "Sweep Investment Allocation",
+                "category": "Treasury Sweep (USD)",
+                "status": "completed",
+                "date": "2024-05-30 14:32:04",
+                "amount": "+$12,500,000.00"
+              },
+              {
+                "id": "TXN-90240",
+                "name": "JPMorgan Chase Institutional Clearing",
+                "subtitle": "Interbank FX Settlement (EUR/USD)",
+                "category": "FX Wholesale Settlement",
+                "status": "completed",
+                "date": "2024-05-30 13:15:22",
+                "amount": "-$4,250,000.00"
+              },
+              {
+                "id": "TXN-90239",
+                "name": "Stripe Payments US Inc",
+                "subtitle": "Merchant Card Volume Batch Settlement",
+                "category": "Card Acquiring Batch",
+                "status": "completed",
+                "date": "2024-05-30 11:48:10",
+                "amount": "+$1,894,320.45"
+              },
+              {
+                "id": "TXN-90238",
+                "name": "AWS Cloud Infrastructure EMEA",
+                "subtitle": "Recurring Corporate Vendor ACH Outflow",
+                "category": "Corporate Disbursements",
+                "status": "pending",
+                "date": "2024-05-30 10:05:00",
+                "amount": "-$248,150.00"
+              },
+              {
+                "id": "TXN-90237",
+                "name": "Goldman Sachs Institutional Custody",
+                "subtitle": "Quarterly Dividend Distribution Batch",
+                "category": "Equity Operations",
+                "status": "active",
+                "date": "2024-05-30 09:20:18",
+                "amount": "-$850,000.00"
+              },
+              {
+                "id": "TXN-90236",
+                "name": "Barclays Corporate Banking London",
+                "subtitle": "UK Subsidiary Intercompany Funding Wire",
+                "category": "Intercompany Wire",
+                "status": "completed",
+                "date": "2024-05-29 17:40:55",
+                "amount": "-$2,100,000.00"
+              }
+            ],
+            "columns": [
+              "Transaction Partner / Entity",
+              "Settling Account",
+              "Clearing Status",
+              "Execution Date",
+              "Gross Amount"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-nav-sidebar",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "Apex Capital",
+        "workspace": "Treasury & Clearing",
+        "items": [
+          {
+            "label": "Executive Overview",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "Account Balances",
+            "icon": "Wallet",
+            "badge": "12 Active"
+          },
+          {
+            "label": "Liquidity Analytics",
+            "icon": "TrendingUp"
+          },
+          {
+            "label": "Settlements & Ledger",
+            "icon": "Repeat"
+          },
+          {
+            "label": "Compliance & Limits",
+            "icon": "ShieldCheck"
+          },
+          {
+            "label": "Audit Reports",
+            "icon": "FileText"
+          },
+          {
+            "label": "System Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Elena Rostova",
+        "userRole": "Managing Director"
+      }
+    },
+    {
+      "id": "block-kpi-stats",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Capital Position & Liquidity",
+        "subtitle": "Real-time updates across multi-currency treasury accounts",
+        "items": [
+          {
+            "title": "Total Treasury Liquidity",
+            "value": "$128,490,210.50",
+            "change": "+4.18%",
+            "isPositive": true,
+            "timeframe": "vs last month",
+            "icon": "DollarSign"
+          },
+          {
+            "title": "Net Operating Cash Flow",
+            "value": "+$3,840,120.00",
+            "change": "+12.4%",
+            "isPositive": true,
+            "timeframe": "7-day rolling balance",
+            "icon": "TrendingUp"
+          },
+          {
+            "title": "Weighted Money Market APY",
+            "value": "5.38%",
+            "change": "+0.15%",
+            "isPositive": true,
+            "timeframe": "effective rate",
+            "icon": "Activity"
+          },
+          {
+            "title": "Pending Clearing & FX",
+            "value": "$1,420,800.00",
+            "change": "-2.3%",
+            "isPositive": true,
+            "timeframe": "18 open batches",
+            "icon": "Clock"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-chart-liquidity",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Liquidity Reserve Trajectory",
+        "subtitle": "30-day cumulative cash flow vs projected working capital reserves (in millions USD)",
+        "total": "$128.49M",
+        "change": "+$5.2M expected EOM",
+        "points": [
+          {
+            "label": "May 01",
+            "value": 118.2,
+            "secondary": 115
+          },
+          {
+            "label": "May 05",
+            "value": 120.4,
+            "secondary": 116.2
+          },
+          {
+            "label": "May 10",
+            "value": 119.8,
+            "secondary": 117.5
+          },
+          {
+            "label": "May 15",
+            "value": 122.5,
+            "secondary": 119
+          },
+          {
+            "label": "May 20",
+            "value": 125.1,
+            "secondary": 121.3
+          },
+          {
+            "label": "May 25",
+            "value": 124.8,
+            "secondary": 123
+          },
+          {
+            "label": "May 30",
+            "value": 128.4,
+            "secondary": 125.5
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-chart-cashflow",
+      "type": "dashboard-chart",
+      "variant": "bar",
+      "props": {
+        "title": "Cash Inflow vs Outflow Distribution",
+        "subtitle": "Categorized clearing volume by channel (USD Millions)",
+        "total": "$42.8M Executed",
+        "change": "98.4% auto-matched",
+        "points": [
+          {
+            "label": "SWIFT Wire",
+            "value": 18.5,
+            "secondary": 12.1
+          },
+          {
+            "label": "ACH Corp",
+            "value": 14.2,
+            "secondary": 9.8
+          },
+          {
+            "label": "FedNow Liquidity",
+            "value": 8.4,
+            "secondary": 3.2
+          },
+          {
+            "label": "FX Cross-Border",
+            "value": 6.1,
+            "secondary": 4.5
+          },
+          {
+            "label": "MMF Yield Sweep",
+            "value": 3.9,
+            "secondary": 1.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-transactions-table",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Live Treasury Settlements & Ledger",
+        "subtitle": "Real-time audit log of corporate wire transfers and automated clearing house settlements",
+        "rows": [
+          {
+            "id": "TXN-90241",
+            "name": "BlackRock Treasury Money Market Fund",
+            "subtitle": "Sweep Investment Allocation",
+            "category": "Treasury Sweep (USD)",
+            "status": "completed",
+            "date": "2024-05-30 14:32:04",
+            "amount": "+$12,500,000.00"
+          },
+          {
+            "id": "TXN-90240",
+            "name": "JPMorgan Chase Institutional Clearing",
+            "subtitle": "Interbank FX Settlement (EUR/USD)",
+            "category": "FX Wholesale Settlement",
+            "status": "completed",
+            "date": "2024-05-30 13:15:22",
+            "amount": "-$4,250,000.00"
+          },
+          {
+            "id": "TXN-90239",
+            "name": "Stripe Payments US Inc",
+            "subtitle": "Merchant Card Volume Batch Settlement",
+            "category": "Card Acquiring Batch",
+            "status": "completed",
+            "date": "2024-05-30 11:48:10",
+            "amount": "+$1,894,320.45"
+          },
+          {
+            "id": "TXN-90238",
+            "name": "AWS Cloud Infrastructure EMEA",
+            "subtitle": "Recurring Corporate Vendor ACH Outflow",
+            "category": "Corporate Disbursements",
+            "status": "pending",
+            "date": "2024-05-30 10:05:00",
+            "amount": "-$248,150.00"
+          },
+          {
+            "id": "TXN-90237",
+            "name": "Goldman Sachs Institutional Custody",
+            "subtitle": "Quarterly Dividend Distribution Batch",
+            "category": "Equity Operations",
+            "status": "active",
+            "date": "2024-05-30 09:20:18",
+            "amount": "-$850,000.00"
+          },
+          {
+            "id": "TXN-90236",
+            "name": "Barclays Corporate Banking London",
+            "subtitle": "UK Subsidiary Intercompany Funding Wire",
+            "category": "Intercompany Wire",
+            "status": "completed",
+            "date": "2024-05-29 17:40:55",
+            "amount": "-$2,100,000.00"
+          }
+        ],
+        "columns": [
+          "Transaction Partner / Entity",
+          "Settling Account",
+          "Clearing Status",
+          "Execution Date",
+          "Gross Amount"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#090D16",
+    "bg1": "#111726",
+    "bg2": "#182032",
+    "bg3": "#212B42",
+    "bg4": "#2D3954",
+    "bg5": "#3D4D6E",
+    "text0": "#F8FAFC",
+    "text1": "#94A3B8",
+    "text2": "#64748B",
+    "text3": "#475569",
+    "accent": "#10B981",
+    "accentDim": "#059669",
+    "borderDefault": "#1E293B",
+    "borderSubtle": "#0F172A",
+    "borderHover": "#334155",
+    "fontSans": "Manrope",
+    "fontDisplay": "Outfit",
+    "fontMono": "JetBrains Mono",
+    "radius": 6,
+    "radiusLg": 10
+  }
+}

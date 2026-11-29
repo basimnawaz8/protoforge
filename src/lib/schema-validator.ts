@@ -3,6 +3,7 @@ import { blockMetadata } from '@/lib/block-metadata'
 
 const VALID_BLOCK_TYPES = new Set<string>(blockMetadata.map((b) => b.type))
 const VARIANT_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, new Set(b.variants)]))
+const OPTIONAL_COPY_KEYS = ['label', 'subtitle', 'subheadline', 'badge', 'socialProof', 'secondaryCta', 'tag']
 const DEFAULT_PROPS_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, b.defaultProps]))
 
 export interface ValidationReport {
@@ -164,7 +165,22 @@ function sanitizeBlock(rawBlock: unknown, index: number): { block: BlockConfig; 
   const defaultProps = DEFAULT_PROPS_MAP[type] || {}
   const rawProps = b.props && typeof b.props === 'object' ? (b.props as Record<string, unknown>) : {}
 
-  const mergedProps = { ...defaultProps, ...rawProps }
+  // When the AI supplied its own content, do not fill optional decorative
+  // copy (eyebrow labels, subtitles, badges) from the block's sample defaults;
+  // that leaked generic filler like "Discover modular components..." into
+  // unrelated designs.
+  const aiProvided = Object.keys(rawProps).length > 0
+  const mergedProps: Record<string, unknown> = { ...defaultProps }
+  if (aiProvided) {
+    for (const k of OPTIONAL_COPY_KEYS) {
+      if (!(k in rawProps) && typeof mergedProps[k] === 'string') delete mergedProps[k]
+    }
+  }
+  for (const [key, value] of Object.entries(rawProps)) {
+    const coerced = key in defaultProps ? coerceToShape(defaultProps[key], value) : { value, changed: false }
+    mergedProps[key] = coerced.value
+    if (coerced.changed) repaired = true
+  }
 
   return {
     block: {
@@ -175,6 +191,69 @@ function sanitizeBlock(rawBlock: unknown, index: number): { block: BlockConfig; 
     },
     repaired,
   }
+}
+
+function textOf(v: unknown): string | undefined {
+  if (typeof v === 'string') return v
+  if (typeof v === 'number' || typeof v === 'boolean') return String(v)
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>
+    for (const k of ['label', 'text', 'title', 'name', 'value']) {
+      if (typeof o[k] === 'string' || typeof o[k] === 'number') return String(o[k])
+    }
+  }
+  return undefined
+}
+
+/**
+ * Coerces an AI-provided prop value into the shape of the block's default
+ * value, e.g. Gemini often returns navbar links as [{label, href}] where the
+ * block expects string[]. Values that cannot be coerced fall back to the default.
+ */
+export function coerceToShape(def: unknown, value: unknown): { value: unknown; changed: boolean } {
+  if (value === undefined || value === null) return { value: def, changed: value === null }
+  if (def === undefined || def === null) return { value, changed: false }
+
+  if (typeof def === 'string') {
+    if (typeof value === 'string') return { value, changed: false }
+    const t = textOf(value)
+    return t !== undefined ? { value: t, changed: true } : { value: def, changed: true }
+  }
+  if (typeof def === 'number') {
+    if (typeof value === 'number' && Number.isFinite(value)) return { value, changed: false }
+    const n = parseFloat(String(textOf(value) ?? '').replace(/[^0-9.-]/g, ''))
+    return Number.isFinite(n) ? { value: n, changed: true } : { value: def, changed: true }
+  }
+  if (typeof def === 'boolean') {
+    return typeof value === 'boolean' ? { value, changed: false } : { value: Boolean(value), changed: true }
+  }
+  if (Array.isArray(def)) {
+    if (!Array.isArray(value)) return { value: def, changed: true }
+    if (def.length === 0) return { value, changed: false }
+    let changed = false
+    const sample = def[0]
+    const out = value
+      .map((item) => {
+        const r = coerceToShape(sample, item)
+        if (r.changed) changed = true
+        return r.value
+      })
+      .filter((v) => v !== undefined)
+    return { value: out, changed }
+  }
+  if (typeof def === 'object') {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return { value: def, changed: true }
+    let changed = false
+    const out: Record<string, unknown> = { ...(value as Record<string, unknown>) }
+    for (const [k, dv] of Object.entries(def as Record<string, unknown>)) {
+      if (!(k in out)) continue
+      const r = coerceToShape(dv, out[k])
+      out[k] = r.value
+      if (r.changed) changed = true
+    }
+    return { value: out, changed }
+  }
+  return { value, changed: false }
 }
 
 function createDefaultSiteConfig(name: string): SiteConfig {

@@ -1,0 +1,398 @@
+{
+  "name": "Libris Neighborhood Library",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "My Library",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-bottom",
+          "type": "app-sidebar",
+          "variant": "bottom-tabs",
+          "props": {
+            "appName": "Libris",
+            "workspace": "Production Workspace",
+            "items": [
+              {
+                "label": "Home",
+                "icon": "Home",
+                "active": true
+              },
+              {
+                "label": "Catalog",
+                "icon": "Search"
+              },
+              {
+                "label": "My Books",
+                "icon": "BookOpen",
+                "badge": "3"
+              },
+              {
+                "label": "Clubs",
+                "icon": "Users"
+              },
+              {
+                "label": "Profile",
+                "icon": "User"
+              }
+            ],
+            "userName": "Sarah Chen",
+            "userRole": "Lead Architect"
+          }
+        },
+        {
+          "id": "stats-overview",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Welcome back, Elena",
+            "subtitle": "You have 2 books due this week.",
+            "items": [
+              {
+                "title": "Books Out",
+                "value": "3",
+                "icon": "BookOpen"
+              },
+              {
+                "title": "Due Soon",
+                "value": "2",
+                "change": "48h",
+                "isPositive": false,
+                "icon": "Clock"
+              },
+              {
+                "title": "Reservations",
+                "value": "1",
+                "icon": "Bookmark"
+              },
+              {
+                "title": "Read Points",
+                "value": "850",
+                "icon": "Star"
+              }
+            ]
+          }
+        },
+        {
+          "id": "loans-table",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Current Loans",
+            "subtitle": "Manage your borrowed items and renewals",
+            "rows": [
+              {
+                "id": "1",
+                "name": "The Secret History",
+                "subtitle": "Donna Tartt",
+                "status": "active",
+                "date": "Oct 24, 2023",
+                "category": "Fiction"
+              },
+              {
+                "id": "2",
+                "name": "Braiding Sweetgrass",
+                "subtitle": "Robin Wall Kimmerer",
+                "status": "pending",
+                "date": "Oct 22, 2023",
+                "category": "Non-Fiction"
+              },
+              {
+                "id": "3",
+                "name": "Circe",
+                "subtitle": "Madeline Miller",
+                "status": "completed",
+                "date": "Returned",
+                "category": "Mythology"
+              }
+            ],
+            "columns": [
+              "Book Title",
+              "Status",
+              "Due Date",
+              "Renewal"
+            ]
+          }
+        },
+        {
+          "id": "new-arrivals",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Curated Collection",
+            "title": "New in the Neighborhood",
+            "subtitle": "Fresh arrivals at the Oak Street branch",
+            "items": [
+              {
+                "id": "b1",
+                "name": "Tomorrow, and Tomorrow, and Tomorrow",
+                "price": "Available",
+                "category": "Fiction",
+                "rating": 4.8,
+                "imageUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "b2",
+                "name": "The Creative Act",
+                "price": "Reserved",
+                "badge": "Waitlist",
+                "category": "Art",
+                "rating": 4.9,
+                "imageUrl": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "b3",
+                "name": "Yellowface",
+                "price": "Available",
+                "category": "Thriller",
+                "rating": 4.5,
+                "imageUrl": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "reading-clubs",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Architecture",
+            "title": "Reading Clubs",
+            "subtitle": "Join a conversation this month",
+            "items": [
+              {
+                "title": "Classic Literature Circle",
+                "subtitle": "Discussing 'Jane Eyre' this Friday at 6 PM.",
+                "tag": "Weekly",
+                "size": "large",
+                "icon": "Users",
+                "imageUrl": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Sci-Fi Saturdays",
+                "subtitle": "Modern space operas.",
+                "tag": "Monthly",
+                "size": "small",
+                "icon": "Rocket"
+              },
+              {
+                "title": "Cookbook Club",
+                "subtitle": "Seasonal recipes & potluck.",
+                "tag": "Community",
+                "size": "medium",
+                "icon": "ChefHat",
+                "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-bottom",
+      "type": "app-sidebar",
+      "variant": "bottom-tabs",
+      "props": {
+        "appName": "Libris",
+        "workspace": "Production Workspace",
+        "items": [
+          {
+            "label": "Home",
+            "icon": "Home",
+            "active": true
+          },
+          {
+            "label": "Catalog",
+            "icon": "Search"
+          },
+          {
+            "label": "My Books",
+            "icon": "BookOpen",
+            "badge": "3"
+          },
+          {
+            "label": "Clubs",
+            "icon": "Users"
+          },
+          {
+            "label": "Profile",
+            "icon": "User"
+          }
+        ],
+        "userName": "Sarah Chen",
+        "userRole": "Lead Architect"
+      }
+    },
+    {
+      "id": "stats-overview",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Welcome back, Elena",
+        "subtitle": "You have 2 books due this week.",
+        "items": [
+          {
+            "title": "Books Out",
+            "value": "3",
+            "icon": "BookOpen"
+          },
+          {
+            "title": "Due Soon",
+            "value": "2",
+            "change": "48h",
+            "isPositive": false,
+            "icon": "Clock"
+          },
+          {
+            "title": "Reservations",
+            "value": "1",
+            "icon": "Bookmark"
+          },
+          {
+            "title": "Read Points",
+            "value": "850",
+            "icon": "Star"
+          }
+        ]
+      }
+    },
+    {
+      "id": "loans-table",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Current Loans",
+        "subtitle": "Manage your borrowed items and renewals",
+        "rows": [
+          {
+            "id": "1",
+            "name": "The Secret History",
+            "subtitle": "Donna Tartt",
+            "status": "active",
+            "date": "Oct 24, 2023",
+            "category": "Fiction"
+          },
+          {
+            "id": "2",
+            "name": "Braiding Sweetgrass",
+            "subtitle": "Robin Wall Kimmerer",
+            "status": "pending",
+            "date": "Oct 22, 2023",
+            "category": "Non-Fiction"
+          },
+          {
+            "id": "3",
+            "name": "Circe",
+            "subtitle": "Madeline Miller",
+            "status": "completed",
+            "date": "Returned",
+            "category": "Mythology"
+          }
+        ],
+        "columns": [
+          "Book Title",
+          "Status",
+          "Due Date",
+          "Renewal"
+        ]
+      }
+    },
+    {
+      "id": "new-arrivals",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Curated Collection",
+        "title": "New in the Neighborhood",
+        "subtitle": "Fresh arrivals at the Oak Street branch",
+        "items": [
+          {
+            "id": "b1",
+            "name": "Tomorrow, and Tomorrow, and Tomorrow",
+            "price": "Available",
+            "category": "Fiction",
+            "rating": 4.8,
+            "imageUrl": "https://images.unsplash.com/photo-1544947950-fa07a98d237f?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "b2",
+            "name": "The Creative Act",
+            "price": "Reserved",
+            "badge": "Waitlist",
+            "category": "Art",
+            "rating": 4.9,
+            "imageUrl": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "b3",
+            "name": "Yellowface",
+            "price": "Available",
+            "category": "Thriller",
+            "rating": 4.5,
+            "imageUrl": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "reading-clubs",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Architecture",
+        "title": "Reading Clubs",
+        "subtitle": "Join a conversation this month",
+        "items": [
+          {
+            "title": "Classic Literature Circle",
+            "subtitle": "Discussing 'Jane Eyre' this Friday at 6 PM.",
+            "tag": "Weekly",
+            "size": "large",
+            "icon": "Users",
+            "imageUrl": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Sci-Fi Saturdays",
+            "subtitle": "Modern space operas.",
+            "tag": "Monthly",
+            "size": "small",
+            "icon": "Rocket"
+          },
+          {
+            "title": "Cookbook Club",
+            "subtitle": "Seasonal recipes & potluck.",
+            "tag": "Community",
+            "size": "medium",
+            "icon": "ChefHat",
+            "imageUrl": "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FCFAF7",
+    "bg1": "#F5F2ED",
+    "bg2": "#EBE7E0",
+    "bg3": "#DFD9D0",
+    "bg4": "#D4CDC1",
+    "bg5": "#C9C1B2",
+    "text0": "#2C2926",
+    "text1": "#4A453F",
+    "text2": "#6B645D",
+    "text3": "#8C837A",
+    "accent": "#718355",
+    "accentDim": "#87986A",
+    "borderDefault": "#D4CDC1",
+    "borderSubtle": "#EBE7E0",
+    "borderHover": "#C9C1B2",
+    "fontSans": "Manrope",
+    "fontDisplay": "Instrument Serif",
+    "fontMono": "Space Mono",
+    "radius": 12,
+    "radiusLg": 18
+  }
+}

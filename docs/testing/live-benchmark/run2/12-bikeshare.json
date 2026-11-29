@@ -1,0 +1,488 @@
+{
+  "name": "VelosCity Admin Console",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "Operations Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "admin-nav",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "VelosCity",
+            "workspace": "Metro Area Central",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "Station Monitor",
+                "icon": "MapPin",
+                "badge": "4 Alert"
+              },
+              {
+                "label": "Fleet Repair",
+                "icon": "Wrench",
+                "badge": "12"
+              },
+              {
+                "label": "Rider Analytics",
+                "icon": "BarChart3"
+              },
+              {
+                "label": "System Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Alex Rivera",
+            "userRole": "Operations Lead"
+          }
+        },
+        {
+          "id": "stats-overview",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "System Status",
+            "subtitle": "Real-time metrics across 142 active stations",
+            "items": [
+              {
+                "title": "Active Rides",
+                "value": "1,284",
+                "change": "+12%",
+                "isPositive": true,
+                "timeframe": "vs last hour",
+                "icon": "Bike"
+              },
+              {
+                "title": "Stations at Capacity",
+                "value": "8",
+                "change": "3",
+                "isPositive": false,
+                "timeframe": "needs rebalancing",
+                "icon": "AlertClock"
+              },
+              {
+                "title": "Bikes in Repair",
+                "value": "42",
+                "change": "-4",
+                "isPositive": true,
+                "timeframe": "since yesterday",
+                "icon": "Wrench"
+              },
+              {
+                "title": "Daily Utilization",
+                "value": "84%",
+                "change": "+2.4%",
+                "isPositive": true,
+                "timeframe": "above average",
+                "icon": "TrendingUp"
+              }
+            ]
+          }
+        },
+        {
+          "id": "ride-volume-chart",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "24h Ride Volume",
+            "subtitle": "Hourly system demand across all zones",
+            "total": "14,822",
+            "change": "+5.2%",
+            "points": [
+              {
+                "label": "00:00",
+                "value": 120
+              },
+              {
+                "label": "04:00",
+                "value": 80
+              },
+              {
+                "label": "08:00",
+                "value": 2400
+              },
+              {
+                "label": "12:00",
+                "value": 1800
+              },
+              {
+                "label": "16:00",
+                "value": 3100
+              },
+              {
+                "label": "20:00",
+                "value": 1500
+              }
+            ]
+          }
+        },
+        {
+          "id": "station-table",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Station Critical Alerts",
+            "subtitle": "Stations requiring immediate rebalancing or maintenance",
+            "rows": [
+              {
+                "id": "ST-001",
+                "name": "Grand Central Terminal",
+                "subtitle": "42nd & Park Ave",
+                "category": "Midtown",
+                "status": "active",
+                "date": "2 mins ago",
+                "amount": "2/45 Bikes"
+              },
+              {
+                "id": "ST-084",
+                "name": "Union Square South",
+                "subtitle": "14th & Broadway",
+                "category": "Downtown",
+                "status": "failed",
+                "date": "Offline",
+                "amount": "N/A"
+              },
+              {
+                "id": "ST-112",
+                "name": "High Line Entrance",
+                "subtitle": "30th St & 10th Ave",
+                "category": "West Side",
+                "status": "pending",
+                "date": "15 mins ago",
+                "amount": "44/45 Bikes"
+              }
+            ],
+            "columns": [
+              "Station Name",
+              "District",
+              "Status",
+              "Last Sync",
+              "Inventory"
+            ]
+          }
+        },
+        {
+          "id": "maintenance-workflow",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Bike Repair Pipeline",
+            "subtitle": "Current maintenance queue for electric and standard fleet",
+            "columns": [
+              {
+                "id": "reported",
+                "title": "Reported",
+                "cards": [
+                  {
+                    "id": "BK-9921",
+                    "title": "Bike #9921 - Brake Failure",
+                    "description": "Rider reported soft brake lever at Station ST-042.",
+                    "priority": "high",
+                    "tag": "Safety",
+                    "assignee": "Unassigned",
+                    "dueDate": "Today"
+                  },
+                  {
+                    "id": "BK-4402",
+                    "title": "Bike #4402 - Flat Tire",
+                    "description": "Automated pressure sensor alert.",
+                    "priority": "low",
+                    "tag": "Standard",
+                    "assignee": "Unassigned",
+                    "dueDate": "Tomorrow"
+                  }
+                ]
+              },
+              {
+                "id": "in-progress",
+                "title": "In Service",
+                "cards": [
+                  {
+                    "id": "BK-1108",
+                    "title": "Bike #1108 - E-Bike Battery",
+                    "description": "Cell replacement for Gen 3 battery pack.",
+                    "priority": "medium",
+                    "tag": "Electric",
+                    "assignee": "Marcus K.",
+                    "dueDate": "Today"
+                  }
+                ]
+              },
+              {
+                "id": "testing",
+                "title": "Quality Check",
+                "cards": [
+                  {
+                    "id": "BK-8872",
+                    "title": "Bike #8872 - Chain Mesh",
+                    "description": "Full drivetrain lubrication and alignment.",
+                    "priority": "low",
+                    "tag": "Standard",
+                    "assignee": "Sarah L.",
+                    "dueDate": "Completed"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "admin-nav",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "VelosCity",
+        "workspace": "Metro Area Central",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "Station Monitor",
+            "icon": "MapPin",
+            "badge": "4 Alert"
+          },
+          {
+            "label": "Fleet Repair",
+            "icon": "Wrench",
+            "badge": "12"
+          },
+          {
+            "label": "Rider Analytics",
+            "icon": "BarChart3"
+          },
+          {
+            "label": "System Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Alex Rivera",
+        "userRole": "Operations Lead"
+      }
+    },
+    {
+      "id": "stats-overview",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "System Status",
+        "subtitle": "Real-time metrics across 142 active stations",
+        "items": [
+          {
+            "title": "Active Rides",
+            "value": "1,284",
+            "change": "+12%",
+            "isPositive": true,
+            "timeframe": "vs last hour",
+            "icon": "Bike"
+          },
+          {
+            "title": "Stations at Capacity",
+            "value": "8",
+            "change": "3",
+            "isPositive": false,
+            "timeframe": "needs rebalancing",
+            "icon": "AlertClock"
+          },
+          {
+            "title": "Bikes in Repair",
+            "value": "42",
+            "change": "-4",
+            "isPositive": true,
+            "timeframe": "since yesterday",
+            "icon": "Wrench"
+          },
+          {
+            "title": "Daily Utilization",
+            "value": "84%",
+            "change": "+2.4%",
+            "isPositive": true,
+            "timeframe": "above average",
+            "icon": "TrendingUp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ride-volume-chart",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "24h Ride Volume",
+        "subtitle": "Hourly system demand across all zones",
+        "total": "14,822",
+        "change": "+5.2%",
+        "points": [
+          {
+            "label": "00:00",
+            "value": 120
+          },
+          {
+            "label": "04:00",
+            "value": 80
+          },
+          {
+            "label": "08:00",
+            "value": 2400
+          },
+          {
+            "label": "12:00",
+            "value": 1800
+          },
+          {
+            "label": "16:00",
+            "value": 3100
+          },
+          {
+            "label": "20:00",
+            "value": 1500
+          }
+        ]
+      }
+    },
+    {
+      "id": "station-table",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Station Critical Alerts",
+        "subtitle": "Stations requiring immediate rebalancing or maintenance",
+        "rows": [
+          {
+            "id": "ST-001",
+            "name": "Grand Central Terminal",
+            "subtitle": "42nd & Park Ave",
+            "category": "Midtown",
+            "status": "active",
+            "date": "2 mins ago",
+            "amount": "2/45 Bikes"
+          },
+          {
+            "id": "ST-084",
+            "name": "Union Square South",
+            "subtitle": "14th & Broadway",
+            "category": "Downtown",
+            "status": "failed",
+            "date": "Offline",
+            "amount": "N/A"
+          },
+          {
+            "id": "ST-112",
+            "name": "High Line Entrance",
+            "subtitle": "30th St & 10th Ave",
+            "category": "West Side",
+            "status": "pending",
+            "date": "15 mins ago",
+            "amount": "44/45 Bikes"
+          }
+        ],
+        "columns": [
+          "Station Name",
+          "District",
+          "Status",
+          "Last Sync",
+          "Inventory"
+        ]
+      }
+    },
+    {
+      "id": "maintenance-workflow",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Bike Repair Pipeline",
+        "subtitle": "Current maintenance queue for electric and standard fleet",
+        "columns": [
+          {
+            "id": "reported",
+            "title": "Reported",
+            "cards": [
+              {
+                "id": "BK-9921",
+                "title": "Bike #9921 - Brake Failure",
+                "description": "Rider reported soft brake lever at Station ST-042.",
+                "priority": "high",
+                "tag": "Safety",
+                "assignee": "Unassigned",
+                "dueDate": "Today"
+              },
+              {
+                "id": "BK-4402",
+                "title": "Bike #4402 - Flat Tire",
+                "description": "Automated pressure sensor alert.",
+                "priority": "low",
+                "tag": "Standard",
+                "assignee": "Unassigned",
+                "dueDate": "Tomorrow"
+              }
+            ]
+          },
+          {
+            "id": "in-progress",
+            "title": "In Service",
+            "cards": [
+              {
+                "id": "BK-1108",
+                "title": "Bike #1108 - E-Bike Battery",
+                "description": "Cell replacement for Gen 3 battery pack.",
+                "priority": "medium",
+                "tag": "Electric",
+                "assignee": "Marcus K.",
+                "dueDate": "Today"
+              }
+            ]
+          },
+          {
+            "id": "testing",
+            "title": "Quality Check",
+            "cards": [
+              {
+                "id": "BK-8872",
+                "title": "Bike #8872 - Chain Mesh",
+                "description": "Full drivetrain lubrication and alignment.",
+                "priority": "low",
+                "tag": "Standard",
+                "assignee": "Sarah L.",
+                "dueDate": "Completed"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#0f172a",
+    "bg1": "#1e293b",
+    "bg2": "#334155",
+    "bg3": "#475569",
+    "bg4": "#64748b",
+    "bg5": "#94a3b8",
+    "text0": "#f8fafc",
+    "text1": "#cbd5e1",
+    "text2": "#94a3b8",
+    "text3": "#64748b",
+    "accent": "#10b981",
+    "accentDim": "#064e3b",
+    "borderDefault": "#1e293b",
+    "borderSubtle": "#334155",
+    "borderHover": "#475569",
+    "fontSans": "Inter",
+    "fontDisplay": "Sora",
+    "fontMono": "JetBrains Mono",
+    "radius": 8,
+    "radiusLg": 12
+  }
+}

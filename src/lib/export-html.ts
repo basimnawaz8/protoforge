@@ -21,7 +21,8 @@ export interface ExportSiteOptions {
 // Helpers
 // ---------------------------------------------------------------------------
 
-function escapeHtml(str: string): string {
+function escapeHtml(input: unknown): string {
+  const str = input === null || input === undefined ? '' : String(input)
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -40,10 +41,10 @@ function renderLink(text: string, url?: string, className?: string): string {
 }
 
 function googleFontUrl(fonts: string[]): string {
+  // Plain families only: a combined request with weights fails entirely if
+  // any one font lacks a listed weight.
   const unique = [...new Set(fonts.filter(Boolean))]
-  const families = unique.map(
-    (f) => `family=${f.replace(/ /g, '+')}:wght@300;400;500;600;700`
-  )
+  const families = unique.map((f) => `family=${f.replace(/ /g, '+')}`)
   return `https://fonts.googleapis.com/css2?${families.join('&')}&display=swap`
 }
 
@@ -1178,6 +1179,113 @@ function renderBlock(block: BlockConfig): string {
       return renderNewsletter(block)
     case 'logocloud':
       return renderLogoCloud(block)
+    case 'dashboard-stats': {
+      const title = escapeHtml(prop(block.props, 'title', 'Key Metrics'))
+      const items = prop<any[]>(block.props, 'items', [])
+      const cards = items.map((it) => `
+        <div class="p-5 rounded-xl bg-bg-2 border border-border-default">
+          <div class="text-[11px] font-medium text-text-3 uppercase">${escapeHtml(it.title || '')}</div>
+          <div class="text-2xl font-bold text-text-0 my-1 font-mono">${escapeHtml(it.value || '')}</div>
+          <div class="text-[11px] font-semibold text-green">${escapeHtml(it.change || '')} <span class="text-text-3">${escapeHtml(it.timeframe || '')}</span></div>
+        </div>`).join('')
+      return `  <section class="px-6 md:px-10 py-8">
+      <h3 class="text-lg font-bold mb-4">${title}</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        ${cards}
+      </div>
+  </section>`
+    }
+    case 'dashboard-chart': {
+      const title = escapeHtml(prop(block.props, 'title', 'Performance Analytics'))
+      const total = escapeHtml(prop(block.props, 'total', '$1,248,920'))
+      const change = escapeHtml(prop(block.props, 'change', '+23.5%'))
+      return `  <section class="px-6 md:px-10 py-8">
+      <div class="p-6 rounded-xl bg-bg-2 border border-border-default">
+        <h3 class="text-base font-bold text-text-0 mb-1">${title}</h3>
+        <div class="text-3xl font-extrabold text-text-0 font-mono mb-4">${total} <span class="text-xs text-green font-sans">${change}</span></div>
+        <div class="h-44 rounded-lg bg-bg-3 border border-dashed border-border-default flex items-center justify-center text-text-3 text-sm">
+          [Analytics Visualizer]
+        </div>
+      </div>
+  </section>`
+    }
+    case 'data-table': {
+      const title = escapeHtml(prop(block.props, 'title', 'Ledger & Transactions'))
+      const rows = prop<any[]>(block.props, 'rows', [])
+      const trs = rows.map((r) => `
+        <tr class="border-b border-border-subtle">
+          <td class="py-3 px-4 font-medium text-text-0">${escapeHtml(r.name || '')}</td>
+          <td class="py-3 px-4 text-text-2">${escapeHtml(r.category || '')}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-green/10 text-green border border-green/20">${escapeHtml(r.status || 'active')}</span></td>
+          <td class="py-3 px-4 text-right font-mono font-semibold">${escapeHtml(r.amount || '')}</td>
+        </tr>`).join('')
+      return `  <section class="px-6 md:px-10 py-8">
+      <div class="rounded-xl bg-bg-2 border border-border-default overflow-hidden">
+        <div class="p-4 border-b border-border-subtle font-bold text-text-0">${title}</div>
+        <table class="w-full text-left text-sm">
+          <thead class="bg-bg-1 text-xs text-text-3 uppercase">
+            <tr>
+              <th class="py-3 px-4">Entity</th>
+              <th class="py-3 px-4">Category</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 text-right">Amount</th>
+            </tr>
+          </thead>
+          <tbody>${trs}</tbody>
+        </table>
+      </div>
+  </section>`
+    }
+    case 'kanban-board': {
+      const title = escapeHtml(prop(block.props, 'title', 'Kanban Board'))
+      const columns = prop<any[]>(block.props, 'columns', [])
+      const cols = columns.map((col) => `
+        <div class="p-4 rounded-xl bg-bg-1 border border-border-default">
+          <div class="font-bold text-sm text-text-0 mb-3">${escapeHtml(col.title || '')} (${(col.cards || []).length})</div>
+          <div class="space-y-2">
+            ${(col.cards || []).map((c: any) => `
+            <div class="p-3 bg-bg-2 rounded-lg border border-border-default">
+              <div class="text-xs font-bold text-text-0">${escapeHtml(c.title || '')}</div>
+              <div class="text-xs text-text-2 mt-1">${escapeHtml(c.description || '')}</div>
+            </div>`).join('')}
+          </div>
+        </div>`).join('')
+      return `  <section class="px-6 md:px-10 py-8">
+      <h3 class="text-xl font-bold mb-6">${title}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">${cols}</div>
+  </section>`
+    }
+    case 'bento-grid': {
+      const title = escapeHtml(prop(block.props, 'title', 'Features'))
+      const items = prop<any[]>(block.props, 'items', [])
+      const cards = items.map((it, i) => `
+        <div class="p-6 rounded-2xl bg-bg-2 border border-border-default ${i === 0 ? 'md:col-span-2' : ''}">
+          <h3 class="text-lg font-bold text-text-0 mb-2">${escapeHtml(it.title || '')}</h3>
+          <p class="text-sm text-text-2">${escapeHtml(it.subtitle || '')}</p>
+        </div>`).join('')
+      return `  <section class="px-6 md:px-10 py-16">
+      <h2 class="text-3xl font-extrabold text-center mb-10">${title}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-6xl mx-auto">${cards}</div>
+  </section>`
+    }
+    case 'product-grid': {
+      const title = escapeHtml(prop(block.props, 'title', 'Curated Collection'))
+      const items = prop<any[]>(block.props, 'items', [])
+      const cards = items.map((it) => `
+        <div class="rounded-xl bg-bg-2 border border-border-default overflow-hidden flex flex-col justify-between">
+          <div class="aspect-[3/4] bg-bg-3 relative">
+            ${it.imageUrl ? `<img src="${escapeHtml(it.imageUrl)}" alt="${escapeHtml(it.name || '')}" class="w-full h-full object-cover" />` : ''}
+          </div>
+          <div class="p-4">
+            <h4 class="font-semibold text-sm text-text-0">${escapeHtml(it.name || '')}</h4>
+            <div class="font-mono font-bold text-text-0 mt-2">${escapeHtml(it.price || '')}</div>
+          </div>
+        </div>`).join('')
+      return `  <section class="px-6 md:px-10 py-16">
+      <h2 class="text-2xl font-bold mb-8">${title}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">${cards}</div>
+  </section>`
+    }
     default:
       return `  <!-- Unknown block type: ${escapeHtml(block.type)} -->`
   }

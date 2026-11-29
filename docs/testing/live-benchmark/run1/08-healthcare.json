@@ -1,0 +1,436 @@
+{
+  "name": "AuraHealth - Accessible Patient & Provider Portal",
+  "pages": [
+    {
+      "id": "page-patient-portal",
+      "name": "Patient Dashboard",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-sidebar-1",
+          "type": "app-sidebar",
+          "variant": "default",
+          "props": {
+            "appName": "AuraHealth Care Portal",
+            "workspace": "Patient Portal • ID #84920",
+            "items": [
+              {
+                "label": "Care Overview",
+                "icon": "home",
+                "active": true
+              },
+              {
+                "label": "Appointments",
+                "icon": "calendar",
+                "badge": "2 Upcoming"
+              },
+              {
+                "label": "Biometric Vitals",
+                "icon": "activity"
+              },
+              {
+                "label": "Medical Records",
+                "icon": "file-text"
+              },
+              {
+                "label": "Messages",
+                "icon": "message-square",
+                "badge": "1 New"
+              },
+              {
+                "label": "Prescriptions",
+                "icon": "pill"
+              },
+              {
+                "label": "Care Team",
+                "icon": "users"
+              }
+            ],
+            "userName": "Eleanor Vance",
+            "userRole": "Primary Care Patient"
+          }
+        },
+        {
+          "id": "block-stats-vitals",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Biometric Telemetry & Vitals",
+            "subtitle": "Synced today at 08:30 AM via CareSync Pulse wearable monitor",
+            "items": [
+              {
+                "title": "Resting Heart Rate",
+                "value": "68 BPM",
+                "change": "-3 BPM",
+                "isPositive": true,
+                "timeframe": "vs 7-day avg",
+                "icon": "heart"
+              },
+              {
+                "title": "Blood Pressure",
+                "value": "118/76 mmHg",
+                "change": "Optimal",
+                "isPositive": true,
+                "timeframe": "Stage 0 Normal",
+                "icon": "activity"
+              },
+              {
+                "title": "Blood Glucose",
+                "value": "94 mg/dL",
+                "change": "-4 mg/dL",
+                "isPositive": true,
+                "timeframe": "Fasting state",
+                "icon": "droplet"
+              },
+              {
+                "title": "Next Appointment",
+                "value": "Oct 24, 10:00 AM",
+                "change": "In 3 Days",
+                "isPositive": true,
+                "timeframe": "Dr. Sarah Chen",
+                "icon": "calendar"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-table-appointments",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Patient Consultation Schedule",
+            "subtitle": "Manage your active clinical appointments, telehealth video consultations, and diagnostic lab visits",
+            "rows": [
+              {
+                "id": "APT-8821",
+                "name": "Dr. Sarah Chen",
+                "subtitle": "Cardiology Follow-Up & ECG Review",
+                "status": "active",
+                "amount": "Virtual Telehealth",
+                "date": "Oct 24, 2024 • 10:00 AM",
+                "category": "Cardiology"
+              },
+              {
+                "id": "APT-7904",
+                "name": "Dr. Marcus Vance",
+                "subtitle": "Annual Comprehensive Wellness Exam",
+                "status": "completed",
+                "amount": "In-Person Clinic",
+                "date": "Sep 12, 2024 • 02:30 PM",
+                "category": "Primary Care"
+              },
+              {
+                "id": "LAB-4019",
+                "name": "Diagnostic Lab Center",
+                "subtitle": "Comprehensive Metabolic & Lipid Panel",
+                "status": "completed",
+                "amount": "Lab Station 3B",
+                "date": "Sep 10, 2024 • 08:00 AM",
+                "category": "Diagnostics"
+              },
+              {
+                "id": "APT-9102",
+                "name": "Dr. Aris Thorne",
+                "subtitle": "Dermatology Consultation & Skin Screening",
+                "status": "pending",
+                "amount": "In-Person Clinic",
+                "date": "Nov 02, 2024 • 11:15 AM",
+                "category": "Dermatology"
+              },
+              {
+                "id": "APT-6531",
+                "name": "Dr. Elena Rostova",
+                "subtitle": "Neurology Initial Assessment",
+                "status": "completed",
+                "amount": "Virtual Telehealth",
+                "date": "Aug 18, 2024 • 09:00 AM",
+                "category": "Neurology"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-bento-specialties",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Specialized Care",
+            "title": "Clinical Departments & Specialist Access",
+            "subtitle": "Direct appointment scheduling with specialized medical centers and multidisciplinary care units",
+            "items": [
+              {
+                "title": "Cardiovascular Health Unit",
+                "subtitle": "State-of-the-art diagnostic imaging, preventative cardiology, and continuous arrhythmia monitoring.",
+                "tag": "Priority Access",
+                "size": "large",
+                "icon": "heart",
+                "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Neurology & Brain Sciences",
+                "subtitle": "Advanced cognitive health assessments, headache clinics, and electroencephalography.",
+                "tag": "Specialized",
+                "size": "medium",
+                "icon": "brain"
+              },
+              {
+                "title": "Preventive Internal Medicine",
+                "subtitle": "Routine diagnostics, metabolic syndrome management, and longevity protocol planning.",
+                "tag": "Primary Care",
+                "size": "medium",
+                "icon": "shield-check"
+              },
+              {
+                "title": "Orthopedics & Joint Rehab",
+                "subtitle": "Musculoskeletal evaluation and post-op physical therapy program coordination.",
+                "tag": "Outpatient",
+                "size": "small",
+                "icon": "activity"
+              },
+              {
+                "title": "Integrative Dermatology",
+                "subtitle": "Skin pathology evaluations, biopsy reviews, and non-invasive outpatient therapies.",
+                "tag": "In-Person",
+                "size": "small",
+                "icon": "sparkles"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-contact-inquiry",
+          "type": "contact",
+          "variant": "form",
+          "props": {
+            "title": "Request Specialist Consultation or Referral",
+            "subtitle": "Need assistance scheduling with a specific provider? Contact our care navigation team for priority booking and insurance verification support."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-sidebar-1",
+      "type": "app-sidebar",
+      "variant": "default",
+      "props": {
+        "appName": "AuraHealth Care Portal",
+        "workspace": "Patient Portal • ID #84920",
+        "items": [
+          {
+            "label": "Care Overview",
+            "icon": "home",
+            "active": true
+          },
+          {
+            "label": "Appointments",
+            "icon": "calendar",
+            "badge": "2 Upcoming"
+          },
+          {
+            "label": "Biometric Vitals",
+            "icon": "activity"
+          },
+          {
+            "label": "Medical Records",
+            "icon": "file-text"
+          },
+          {
+            "label": "Messages",
+            "icon": "message-square",
+            "badge": "1 New"
+          },
+          {
+            "label": "Prescriptions",
+            "icon": "pill"
+          },
+          {
+            "label": "Care Team",
+            "icon": "users"
+          }
+        ],
+        "userName": "Eleanor Vance",
+        "userRole": "Primary Care Patient"
+      }
+    },
+    {
+      "id": "block-stats-vitals",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Biometric Telemetry & Vitals",
+        "subtitle": "Synced today at 08:30 AM via CareSync Pulse wearable monitor",
+        "items": [
+          {
+            "title": "Resting Heart Rate",
+            "value": "68 BPM",
+            "change": "-3 BPM",
+            "isPositive": true,
+            "timeframe": "vs 7-day avg",
+            "icon": "heart"
+          },
+          {
+            "title": "Blood Pressure",
+            "value": "118/76 mmHg",
+            "change": "Optimal",
+            "isPositive": true,
+            "timeframe": "Stage 0 Normal",
+            "icon": "activity"
+          },
+          {
+            "title": "Blood Glucose",
+            "value": "94 mg/dL",
+            "change": "-4 mg/dL",
+            "isPositive": true,
+            "timeframe": "Fasting state",
+            "icon": "droplet"
+          },
+          {
+            "title": "Next Appointment",
+            "value": "Oct 24, 10:00 AM",
+            "change": "In 3 Days",
+            "isPositive": true,
+            "timeframe": "Dr. Sarah Chen",
+            "icon": "calendar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-table-appointments",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Patient Consultation Schedule",
+        "subtitle": "Manage your active clinical appointments, telehealth video consultations, and diagnostic lab visits",
+        "rows": [
+          {
+            "id": "APT-8821",
+            "name": "Dr. Sarah Chen",
+            "subtitle": "Cardiology Follow-Up & ECG Review",
+            "status": "active",
+            "amount": "Virtual Telehealth",
+            "date": "Oct 24, 2024 • 10:00 AM",
+            "category": "Cardiology"
+          },
+          {
+            "id": "APT-7904",
+            "name": "Dr. Marcus Vance",
+            "subtitle": "Annual Comprehensive Wellness Exam",
+            "status": "completed",
+            "amount": "In-Person Clinic",
+            "date": "Sep 12, 2024 • 02:30 PM",
+            "category": "Primary Care"
+          },
+          {
+            "id": "LAB-4019",
+            "name": "Diagnostic Lab Center",
+            "subtitle": "Comprehensive Metabolic & Lipid Panel",
+            "status": "completed",
+            "amount": "Lab Station 3B",
+            "date": "Sep 10, 2024 • 08:00 AM",
+            "category": "Diagnostics"
+          },
+          {
+            "id": "APT-9102",
+            "name": "Dr. Aris Thorne",
+            "subtitle": "Dermatology Consultation & Skin Screening",
+            "status": "pending",
+            "amount": "In-Person Clinic",
+            "date": "Nov 02, 2024 • 11:15 AM",
+            "category": "Dermatology"
+          },
+          {
+            "id": "APT-6531",
+            "name": "Dr. Elena Rostova",
+            "subtitle": "Neurology Initial Assessment",
+            "status": "completed",
+            "amount": "Virtual Telehealth",
+            "date": "Aug 18, 2024 • 09:00 AM",
+            "category": "Neurology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-bento-specialties",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Specialized Care",
+        "title": "Clinical Departments & Specialist Access",
+        "subtitle": "Direct appointment scheduling with specialized medical centers and multidisciplinary care units",
+        "items": [
+          {
+            "title": "Cardiovascular Health Unit",
+            "subtitle": "State-of-the-art diagnostic imaging, preventative cardiology, and continuous arrhythmia monitoring.",
+            "tag": "Priority Access",
+            "size": "large",
+            "icon": "heart",
+            "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Neurology & Brain Sciences",
+            "subtitle": "Advanced cognitive health assessments, headache clinics, and electroencephalography.",
+            "tag": "Specialized",
+            "size": "medium",
+            "icon": "brain"
+          },
+          {
+            "title": "Preventive Internal Medicine",
+            "subtitle": "Routine diagnostics, metabolic syndrome management, and longevity protocol planning.",
+            "tag": "Primary Care",
+            "size": "medium",
+            "icon": "shield-check"
+          },
+          {
+            "title": "Orthopedics & Joint Rehab",
+            "subtitle": "Musculoskeletal evaluation and post-op physical therapy program coordination.",
+            "tag": "Outpatient",
+            "size": "small",
+            "icon": "activity"
+          },
+          {
+            "title": "Integrative Dermatology",
+            "subtitle": "Skin pathology evaluations, biopsy reviews, and non-invasive outpatient therapies.",
+            "tag": "In-Person",
+            "size": "small",
+            "icon": "sparkles"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-contact-inquiry",
+      "type": "contact",
+      "variant": "form",
+      "props": {
+        "title": "Request Specialist Consultation or Referral",
+        "subtitle": "Need assistance scheduling with a specific provider? Contact our care navigation team for priority booking and insurance verification support."
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#07161B",
+    "bg1": "#0C222B",
+    "bg2": "#122D38",
+    "bg3": "#1A3845",
+    "bg4": "#224555",
+    "bg5": "#2C5466",
+    "text0": "#F0F9FF",
+    "text1": "#BAE6FD",
+    "text2": "#7DD3FC",
+    "text3": "#38BDF8",
+    "accent": "#0D9488",
+    "accentDim": "rgba(13, 148, 136, 0.2)",
+    "borderDefault": "#1E4050",
+    "borderSubtle": "#14303D",
+    "borderHover": "#0D9488",
+    "fontSans": "Inter",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 10,
+    "radiusLg": 16
+  }
+}

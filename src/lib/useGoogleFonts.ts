@@ -3,9 +3,15 @@ import { useEffect, useRef } from 'react'
 const DEFAULT_FONTS = new Set(['DM Sans', 'JetBrains Mono', 'Space Grotesk'])
 const loadedFonts = new Set<string>()
 
-function fontToGoogleUrl(fontName: string): string {
+// Google Fonts rejects the whole request if a listed weight does not exist
+// (e.g. "DM Serif Display" has only 400), so load the plain family, which
+// always works, plus a weighted request that may fail harmlessly.
+function fontToGoogleUrls(fontName: string): string[] {
   const family = fontName.replace(/ /g, '+')
-  return `https://fonts.googleapis.com/css2?family=${family}:wght@300;400;500;600;700&display=swap`
+  return [
+    `https://fonts.googleapis.com/css2?family=${family}&display=swap`,
+    `https://fonts.googleapis.com/css2?family=${family}:wght@400;500;600;700&display=swap`,
+  ]
 }
 
 export function useGoogleFonts(fonts: string[]) {
@@ -26,12 +32,14 @@ export function useGoogleFonts(fonts: string[]) {
         continue
       }
 
-      const link = document.createElement('link')
-      link.rel = 'stylesheet'
-      link.href = fontToGoogleUrl(font)
-      link.setAttribute('data-openpage-font', font)
-      document.head.appendChild(link)
-      links.push(link)
+      for (const href of fontToGoogleUrls(font)) {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = href
+        link.setAttribute('data-openpage-font', font)
+        document.head.appendChild(link)
+        links.push(link)
+      }
       loadedFonts.add(font)
 
       // Preload the font to prevent FOUT

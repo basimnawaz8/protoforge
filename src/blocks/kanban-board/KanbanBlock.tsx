@@ -64,7 +64,7 @@ const defaultColumns: KanbanColumn[] = [
 export function KanbanBlock({ block }: { block: BlockConfig }) {
   const props = block.props as KanbanProps
   const title = props.title || 'Sprint Kanban Board'
-  const subtitle = props.subtitle || 'Track cross-functional design and engineering initiatives'
+  const subtitle = props.subtitle
   const columns = Array.isArray(props.columns) && props.columns.length > 0 ? props.columns : defaultColumns
 
   function renderPriorityBadge(priority?: KanbanCard['priority']) {
@@ -74,7 +74,7 @@ export function KanbanBlock({ block }: { block: BlockConfig }) {
       case 'high':
         return <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/25">High</span>
       case 'medium':
-        return <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider bg-indigo-500/15 text-indigo-400 border border-indigo-500/25">Medium</span>
+        return <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider bg-green/15 text-green border border-green/25">Medium</span>
       case 'low':
       default:
         return <span className="px-1.5 py-0.5 rounded text-[9.5px] font-bold uppercase tracking-wider bg-bg-3 text-text-3 border border-border-default">Low</span>
@@ -89,7 +89,7 @@ export function KanbanBlock({ block }: { block: BlockConfig }) {
             <h3 className="text-xl font-bold text-text-0 tracking-tight">{title}</h3>
             {subtitle && <p className="text-sm text-text-2">{subtitle}</p>}
           </div>
-          <button className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[12.5px] font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
+          <button className="px-3.5 py-1.5 rounded-lg bg-green hover:bg-green text-on-accent text-[12.5px] font-semibold flex items-center gap-1.5 transition-colors shadow-sm">
             <Plus className="w-3.5 h-3.5" />
             <span>New Task</span>
           </button>
@@ -117,19 +117,19 @@ export function KanbanBlock({ block }: { block: BlockConfig }) {
                 {col.cards.map((card) => (
                   <div
                     key={card.id}
-                    className="p-3.5 rounded-lg bg-bg-2 border border-border-default hover:border-indigo-500/50 hover:shadow-md transition-all cursor-pointer group flex flex-col gap-2"
+                    className="p-3.5 rounded-lg bg-bg-2 border border-border-default hover:border-green/50 hover:shadow-md transition-all cursor-pointer group flex flex-col gap-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       {card.tag && (
                         <span className="text-[10px] font-medium text-text-2 flex items-center gap-1">
-                          <Tag className="w-2.5 h-2.5 text-indigo-400" />
+                          <Tag className="w-2.5 h-2.5 text-green" />
                           {card.tag}
                         </span>
                       )}
                       {renderPriorityBadge(card.priority)}
                     </div>
 
-                    <h4 className="text-[13px] font-semibold text-text-0 group-hover:text-indigo-400 transition-colors leading-snug">
+                    <h4 className="text-[13px] font-semibold text-text-0 group-hover:text-green transition-colors leading-snug">
                       {card.title}
                     </h4>
 
@@ -147,7 +147,7 @@ export function KanbanBlock({ block }: { block: BlockConfig }) {
                         </span>
                       ) : <span />}
                       {card.assignee && (
-                        <div className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold text-[9px] flex items-center justify-center border border-indigo-500/30">
+                        <div className="w-5 h-5 rounded-full bg-green/20 text-green font-bold text-[9px] flex items-center justify-center border border-green/30">
                           {card.assignee.charAt(0)}
                         </div>
                       )}
@@ -157,7 +157,7 @@ export function KanbanBlock({ block }: { block: BlockConfig }) {
               </div>
 
               {/* Quick Add Card Button */}
-              <button className="mt-auto py-2 rounded-lg border border-dashed border-border-default hover:border-indigo-500/40 hover:bg-bg-2 text-text-3 hover:text-indigo-400 text-[11.5px] font-medium flex items-center justify-center gap-1 transition-all">
+              <button className="mt-auto py-2 rounded-lg border border-dashed border-border-default hover:border-green/40 hover:bg-bg-2 text-text-3 hover:text-green text-[11.5px] font-medium flex items-center justify-center gap-1 transition-all">
                 <Plus className="w-3 h-3" />
                 <span>Add Card</span>
               </button>

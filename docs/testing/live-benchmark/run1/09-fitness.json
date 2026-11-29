@@ -1,0 +1,636 @@
+{
+  "name": "KINETIC Athletic Performance Tracker",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "Mobile Athletic Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "app-sidebar-1",
+          "type": "app-sidebar",
+          "variant": "default",
+          "props": {
+            "appName": "KINETIC Mobile",
+            "workspace": "Phase 3: Hypertrophy & Peak VO2",
+            "items": [
+              {
+                "label": "Today's Telemetry",
+                "icon": "Activity",
+                "active": true,
+                "badge": "LIVE"
+              },
+              {
+                "label": "Training Protocols",
+                "icon": "Dumbbell",
+                "active": false
+              },
+              {
+                "label": "Biometric Recovery",
+                "icon": "Heart",
+                "active": false,
+                "badge": "92%"
+              },
+              {
+                "label": "Weekly Split Planner",
+                "icon": "Calendar",
+                "active": false
+              },
+              {
+                "label": "Performance Analytics",
+                "icon": "TrendingUp",
+                "active": false
+              }
+            ],
+            "userName": "Alex Rivera",
+            "userRole": "Pro Athlete Tier"
+          }
+        },
+        {
+          "id": "dashboard-stats-1",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Daily Telemetry & Strain",
+            "subtitle": "Synced continuous sensor data from KINETIC Band v4",
+            "items": [
+              {
+                "title": "Active Energy Burned",
+                "value": "845 kcal",
+                "change": "+14% vs avg",
+                "isPositive": true,
+                "timeframe": "Goal: 1,000 kcal",
+                "icon": "Zap"
+              },
+              {
+                "title": "Recovery Readiness",
+                "value": "92 / 100",
+                "change": "Optimal Peak",
+                "isPositive": true,
+                "timeframe": "HRV: 78 ms",
+                "icon": "ShieldCheck"
+              },
+              {
+                "title": "Peak Workout Heart Rate",
+                "value": "174 BPM",
+                "change": "Zone 5 Max",
+                "isPositive": true,
+                "timeframe": "14 mins in Zone 5",
+                "icon": "HeartPulse"
+              },
+              {
+                "title": "Resting Heart Rate",
+                "value": "48 BPM",
+                "change": "-3 BPM week",
+                "isPositive": true,
+                "timeframe": "Baseline Stable",
+                "icon": "Activity"
+              }
+            ]
+          }
+        },
+        {
+          "id": "dashboard-chart-1",
+          "type": "dashboard-chart",
+          "variant": "area",
+          "props": {
+            "title": "Heart Rate & Intensity Zones",
+            "subtitle": "Zone 4 (Threshold) and Zone 5 (Anaerobic) telemetry during morning interval session",
+            "total": "174 BPM Peak",
+            "change": "+12 BPM vs baseline",
+            "points": [
+              {
+                "label": "06:00",
+                "value": 64,
+                "secondary": 60
+              },
+              {
+                "label": "06:15",
+                "value": 118,
+                "secondary": 110
+              },
+              {
+                "label": "06:30",
+                "value": 156,
+                "secondary": 145
+              },
+              {
+                "label": "06:45",
+                "value": 174,
+                "secondary": 165
+              },
+              {
+                "label": "07:00",
+                "value": 148,
+                "secondary": 140
+              },
+              {
+                "label": "07:15",
+                "value": 92,
+                "secondary": 85
+              }
+            ]
+          }
+        },
+        {
+          "id": "bento-grid-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Prescribed Conditioning",
+            "title": "Today's Active Protocols",
+            "subtitle": "Tailored AI coaching regimen based on sleep score and HRV baseline",
+            "items": [
+              {
+                "title": "VO2 Max Track Interval Split",
+                "subtitle": "6x 400m sprint intervals at sub-3:15/km pace with 90s active rest",
+                "tag": "High Intensity Cardio",
+                "size": "large",
+                "icon": "Flame",
+                "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Hypertrophy Upper Push",
+                "subtitle": "Barbell incline press, weighted dips, and cable flies with tempo cadence",
+                "tag": "Strength Conditioning",
+                "size": "medium",
+                "icon": "Dumbbell",
+                "imageUrl": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Active Neuromuscular Recovery",
+                "subtitle": "15 min percussive therapy and targeted myofascial hamstring release",
+                "tag": "Mobility & HRV Rest",
+                "size": "medium",
+                "icon": "Zap"
+              }
+            ]
+          }
+        },
+        {
+          "id": "data-table-1",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Completed Exercise Log",
+            "subtitle": "Recorded sets, resistance loads, and heart rate response for current workout",
+            "rows": [
+              {
+                "id": "EX-101",
+                "name": "Barbell Back Squat",
+                "subtitle": "4 Sets x 8 Reps @ 145 kg",
+                "status": "completed",
+                "amount": "145 kg",
+                "date": "06:20 AM",
+                "category": "Lower Body Power"
+              },
+              {
+                "id": "EX-102",
+                "name": "Incline Dumbbell Bench Press",
+                "subtitle": "4 Sets x 10 Reps @ 42 kg per hand",
+                "status": "completed",
+                "amount": "84 kg",
+                "date": "06:40 AM",
+                "category": "Chest & Shoulders"
+              },
+              {
+                "id": "EX-103",
+                "name": "Weighted Neutral Pull-ups",
+                "subtitle": "3 Sets x 10 Reps @ +15 kg vest",
+                "status": "completed",
+                "amount": "+15 kg",
+                "date": "07:00 AM",
+                "category": "Upper Pull"
+              },
+              {
+                "id": "EX-104",
+                "name": "Aero Bike High-Intensity Sprints",
+                "subtitle": "10 Rounds x 30s All-Out / 30s Rest",
+                "status": "active",
+                "amount": "580 W Peak",
+                "date": "07:20 AM",
+                "category": "Conditioning"
+              },
+              {
+                "id": "EX-105",
+                "name": "Thoracic Mobility & Foam Roll",
+                "subtitle": "15 Minutes Guided Flow",
+                "status": "pending",
+                "amount": "15 min",
+                "date": "07:45 AM",
+                "category": "Cooldown"
+              }
+            ]
+          }
+        },
+        {
+          "id": "kanban-board-1",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Weekly Training Microcycle Split",
+            "subtitle": "Current Meso Cycle: Dynamic Hypertrophy & Aerobic Capacity (Week 4)",
+            "columns": [
+              {
+                "id": "col-mon",
+                "title": "Monday (Completed)",
+                "cards": [
+                  {
+                    "id": "task-1",
+                    "title": "Heavy Lower Compound",
+                    "description": "Squat focus, Romanian Deadlifts, Bulgarian split squats",
+                    "priority": "high",
+                    "tag": "Strength",
+                    "assignee": "Coach Marcus",
+                    "dueDate": "Mon, 6:00 AM"
+                  },
+                  {
+                    "id": "task-2",
+                    "title": "Zone 2 Base Aerobic Run",
+                    "description": "45 minutes steady state run under 140 BPM",
+                    "priority": "medium",
+                    "tag": "Cardio",
+                    "assignee": "Alex R.",
+                    "dueDate": "Mon, 5:00 PM"
+                  }
+                ]
+              },
+              {
+                "id": "col-tue",
+                "title": "Tuesday (Today)",
+                "cards": [
+                  {
+                    "id": "task-3",
+                    "title": "VO2 Max Intervals",
+                    "description": "Track sprint intervals + upper body volume circuit",
+                    "priority": "urgent",
+                    "tag": "HIIT",
+                    "assignee": "Alex R.",
+                    "dueDate": "Today, Active"
+                  },
+                  {
+                    "id": "task-4",
+                    "title": "Trunk & Core Rotational Strength",
+                    "description": "Pallof presses, hanging leg raises, cable woodchoppers",
+                    "priority": "medium",
+                    "tag": "Core",
+                    "assignee": "Alex R.",
+                    "dueDate": "Today, 6:00 PM"
+                  }
+                ]
+              },
+              {
+                "id": "col-wed",
+                "title": "Wednesday (Upcoming)",
+                "cards": [
+                  {
+                    "id": "task-5",
+                    "title": "Upper Body Push Heavy",
+                    "description": "Overhead barbell press, weighted dips, lateral raises",
+                    "priority": "high",
+                    "tag": "Hypertrophy",
+                    "assignee": "Coach Marcus",
+                    "dueDate": "Wed, 6:30 AM"
+                  },
+                  {
+                    "id": "task-6",
+                    "title": "Contrast Hydrotherapy",
+                    "description": "Cold plunge (3 min @ 8°C) + sauna (15 min @ 90°C) 3 cycles",
+                    "priority": "low",
+                    "tag": "Recovery",
+                    "assignee": "Alex R.",
+                    "dueDate": "Wed, 7:00 PM"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "app-sidebar-1",
+      "type": "app-sidebar",
+      "variant": "default",
+      "props": {
+        "appName": "KINETIC Mobile",
+        "workspace": "Phase 3: Hypertrophy & Peak VO2",
+        "items": [
+          {
+            "label": "Today's Telemetry",
+            "icon": "Activity",
+            "active": true,
+            "badge": "LIVE"
+          },
+          {
+            "label": "Training Protocols",
+            "icon": "Dumbbell",
+            "active": false
+          },
+          {
+            "label": "Biometric Recovery",
+            "icon": "Heart",
+            "active": false,
+            "badge": "92%"
+          },
+          {
+            "label": "Weekly Split Planner",
+            "icon": "Calendar",
+            "active": false
+          },
+          {
+            "label": "Performance Analytics",
+            "icon": "TrendingUp",
+            "active": false
+          }
+        ],
+        "userName": "Alex Rivera",
+        "userRole": "Pro Athlete Tier"
+      }
+    },
+    {
+      "id": "dashboard-stats-1",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Daily Telemetry & Strain",
+        "subtitle": "Synced continuous sensor data from KINETIC Band v4",
+        "items": [
+          {
+            "title": "Active Energy Burned",
+            "value": "845 kcal",
+            "change": "+14% vs avg",
+            "isPositive": true,
+            "timeframe": "Goal: 1,000 kcal",
+            "icon": "Zap"
+          },
+          {
+            "title": "Recovery Readiness",
+            "value": "92 / 100",
+            "change": "Optimal Peak",
+            "isPositive": true,
+            "timeframe": "HRV: 78 ms",
+            "icon": "ShieldCheck"
+          },
+          {
+            "title": "Peak Workout Heart Rate",
+            "value": "174 BPM",
+            "change": "Zone 5 Max",
+            "isPositive": true,
+            "timeframe": "14 mins in Zone 5",
+            "icon": "HeartPulse"
+          },
+          {
+            "title": "Resting Heart Rate",
+            "value": "48 BPM",
+            "change": "-3 BPM week",
+            "isPositive": true,
+            "timeframe": "Baseline Stable",
+            "icon": "Activity"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dashboard-chart-1",
+      "type": "dashboard-chart",
+      "variant": "area",
+      "props": {
+        "title": "Heart Rate & Intensity Zones",
+        "subtitle": "Zone 4 (Threshold) and Zone 5 (Anaerobic) telemetry during morning interval session",
+        "total": "174 BPM Peak",
+        "change": "+12 BPM vs baseline",
+        "points": [
+          {
+            "label": "06:00",
+            "value": 64,
+            "secondary": 60
+          },
+          {
+            "label": "06:15",
+            "value": 118,
+            "secondary": 110
+          },
+          {
+            "label": "06:30",
+            "value": 156,
+            "secondary": 145
+          },
+          {
+            "label": "06:45",
+            "value": 174,
+            "secondary": 165
+          },
+          {
+            "label": "07:00",
+            "value": 148,
+            "secondary": 140
+          },
+          {
+            "label": "07:15",
+            "value": 92,
+            "secondary": 85
+          }
+        ]
+      }
+    },
+    {
+      "id": "bento-grid-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Prescribed Conditioning",
+        "title": "Today's Active Protocols",
+        "subtitle": "Tailored AI coaching regimen based on sleep score and HRV baseline",
+        "items": [
+          {
+            "title": "VO2 Max Track Interval Split",
+            "subtitle": "6x 400m sprint intervals at sub-3:15/km pace with 90s active rest",
+            "tag": "High Intensity Cardio",
+            "size": "large",
+            "icon": "Flame",
+            "imageUrl": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Hypertrophy Upper Push",
+            "subtitle": "Barbell incline press, weighted dips, and cable flies with tempo cadence",
+            "tag": "Strength Conditioning",
+            "size": "medium",
+            "icon": "Dumbbell",
+            "imageUrl": "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Active Neuromuscular Recovery",
+            "subtitle": "15 min percussive therapy and targeted myofascial hamstring release",
+            "tag": "Mobility & HRV Rest",
+            "size": "medium",
+            "icon": "Zap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "data-table-1",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Completed Exercise Log",
+        "subtitle": "Recorded sets, resistance loads, and heart rate response for current workout",
+        "rows": [
+          {
+            "id": "EX-101",
+            "name": "Barbell Back Squat",
+            "subtitle": "4 Sets x 8 Reps @ 145 kg",
+            "status": "completed",
+            "amount": "145 kg",
+            "date": "06:20 AM",
+            "category": "Lower Body Power"
+          },
+          {
+            "id": "EX-102",
+            "name": "Incline Dumbbell Bench Press",
+            "subtitle": "4 Sets x 10 Reps @ 42 kg per hand",
+            "status": "completed",
+            "amount": "84 kg",
+            "date": "06:40 AM",
+            "category": "Chest & Shoulders"
+          },
+          {
+            "id": "EX-103",
+            "name": "Weighted Neutral Pull-ups",
+            "subtitle": "3 Sets x 10 Reps @ +15 kg vest",
+            "status": "completed",
+            "amount": "+15 kg",
+            "date": "07:00 AM",
+            "category": "Upper Pull"
+          },
+          {
+            "id": "EX-104",
+            "name": "Aero Bike High-Intensity Sprints",
+            "subtitle": "10 Rounds x 30s All-Out / 30s Rest",
+            "status": "active",
+            "amount": "580 W Peak",
+            "date": "07:20 AM",
+            "category": "Conditioning"
+          },
+          {
+            "id": "EX-105",
+            "name": "Thoracic Mobility & Foam Roll",
+            "subtitle": "15 Minutes Guided Flow",
+            "status": "pending",
+            "amount": "15 min",
+            "date": "07:45 AM",
+            "category": "Cooldown"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kanban-board-1",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Weekly Training Microcycle Split",
+        "subtitle": "Current Meso Cycle: Dynamic Hypertrophy & Aerobic Capacity (Week 4)",
+        "columns": [
+          {
+            "id": "col-mon",
+            "title": "Monday (Completed)",
+            "cards": [
+              {
+                "id": "task-1",
+                "title": "Heavy Lower Compound",
+                "description": "Squat focus, Romanian Deadlifts, Bulgarian split squats",
+                "priority": "high",
+                "tag": "Strength",
+                "assignee": "Coach Marcus",
+                "dueDate": "Mon, 6:00 AM"
+              },
+              {
+                "id": "task-2",
+                "title": "Zone 2 Base Aerobic Run",
+                "description": "45 minutes steady state run under 140 BPM",
+                "priority": "medium",
+                "tag": "Cardio",
+                "assignee": "Alex R.",
+                "dueDate": "Mon, 5:00 PM"
+              }
+            ]
+          },
+          {
+            "id": "col-tue",
+            "title": "Tuesday (Today)",
+            "cards": [
+              {
+                "id": "task-3",
+                "title": "VO2 Max Intervals",
+                "description": "Track sprint intervals + upper body volume circuit",
+                "priority": "urgent",
+                "tag": "HIIT",
+                "assignee": "Alex R.",
+                "dueDate": "Today, Active"
+              },
+              {
+                "id": "task-4",
+                "title": "Trunk & Core Rotational Strength",
+                "description": "Pallof presses, hanging leg raises, cable woodchoppers",
+                "priority": "medium",
+                "tag": "Core",
+                "assignee": "Alex R.",
+                "dueDate": "Today, 6:00 PM"
+              }
+            ]
+          },
+          {
+            "id": "col-wed",
+            "title": "Wednesday (Upcoming)",
+            "cards": [
+              {
+                "id": "task-5",
+                "title": "Upper Body Push Heavy",
+                "description": "Overhead barbell press, weighted dips, lateral raises",
+                "priority": "high",
+                "tag": "Hypertrophy",
+                "assignee": "Coach Marcus",
+                "dueDate": "Wed, 6:30 AM"
+              },
+              {
+                "id": "task-6",
+                "title": "Contrast Hydrotherapy",
+                "description": "Cold plunge (3 min @ 8°C) + sauna (15 min @ 90°C) 3 cycles",
+                "priority": "low",
+                "tag": "Recovery",
+                "assignee": "Alex R.",
+                "dueDate": "Wed, 7:00 PM"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#080B08",
+    "bg1": "#101510",
+    "bg2": "#171F17",
+    "bg3": "#202A20",
+    "bg4": "#2A372A",
+    "bg5": "#344534",
+    "text0": "#F4FDF4",
+    "text1": "#D1E2D1",
+    "text2": "#8EA68E",
+    "text3": "#586E58",
+    "accent": "#84CC16",
+    "accentDim": "#65A30D",
+    "borderDefault": "#233023",
+    "borderSubtle": "#192419",
+    "borderHover": "#364A36",
+    "fontSans": "Plus Jakarta Sans",
+    "fontDisplay": "Plus Jakarta Sans",
+    "fontMono": "JetBrains Mono",
+    "radius": 10,
+    "radiusLg": 16
+  }
+}
