@@ -1,9 +1,12 @@
-# ProtoForge Phase 4 — Live AI Generation Quality Benchmark Report
+# ProtoForge Phase 4 — Offline Synthesizer Benchmark Report (not live AI)
 
 **Project:** ProtoForge (HCI Project 20: Prompt-to-UI Prototype Generator with Editable Output)  
 **Repository:** [https://github.com/basimnawaz8/protoforge](https://github.com/basimnawaz8/protoforge)  
 **Date:** November 28, 2026  
-**Status:** **Completed & Verified**  
+**Status:** Offline synthesizer only. No live Gemini generations were run.  
+
+> **Correction (2026-11-29).** An earlier version of this report was titled "Live AI Generation Quality Benchmark". That was inaccurate. Every result below came from the offline, rule-based `synthesizeTailoredLayout()` path in `src/lib/ai-design-engine.ts`, exercised by `tests/ai-generation-benchmark.test.ts` without a Gemini key. Live Gemini generation could not have worked at the time in any case: the app called `gemini-2.0-flash`, which Google retired on 2026-06-01, and failures fell back to the synthesizer silently. The model is now configurable (default `gemini-3.8-flash`, see `src/lib/gemini.ts`) and fallbacks are shown to the user. A live benchmark will be documented separately in `docs/testing/AI_GENERATION_BENCHMARK_LIVE.md`. Claims below about "live" connectivity describe the code path, not observed live results.
+
 **Automated Test Suite:** `tests/ai-generation-benchmark.test.ts` (100% Pass Rate, 23/23 Vitest Tests)  
 
 ---

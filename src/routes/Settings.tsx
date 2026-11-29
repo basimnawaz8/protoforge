@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { DEFAULT_GEMINI_MODEL, GEMINI_MODEL_STORAGE } from '@/lib/gemini'
 import {
   Settings2, Search as SearchIcon, Key, Check,
 } from 'lucide-react'
@@ -128,6 +129,13 @@ function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
   )
   const [showKey, setShowKey] = useState(false)
   const [testing, setTesting] = useState(false)
+  const [model, setModel] = useState(localStorage.getItem(GEMINI_MODEL_STORAGE) || '')
+
+  function handleModelChange(value: string) {
+    setModel(value)
+    if (value.trim()) localStorage.setItem(GEMINI_MODEL_STORAGE, value.trim())
+    else localStorage.removeItem(GEMINI_MODEL_STORAGE)
+  }
 
   function handleKeyChange(value: string) {
     setGeminiKey(value)
@@ -144,13 +152,17 @@ function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
     if (!geminiKey) return
     setTesting(true)
     try {
+      const activeModel = model.trim() || DEFAULT_GEMINI_MODEL
       const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models?key=${geminiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}`,
+        { headers: { 'x-goog-api-key': geminiKey } },
       )
       if (res.ok) {
-        toast.success('API key is valid')
+        toast.success(`Key works and ${activeModel} is available`)
+      } else if (res.status === 404) {
+        toast.error(`Key works, but model "${activeModel}" was not found`)
       } else {
-        toast.error(`Invalid key: ${res.status}`)
+        toast.error(`Key rejected by Gemini: ${res.status}`)
       }
     } catch {
       toast.error('Connection failed')
@@ -200,6 +212,19 @@ function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
         <p className="text-[11px] text-text-3 mt-1.5">
           Used for client-side AI generation. Get one at{' '}
           <span className="text-text-2">aistudio.google.com</span>
+        </p>
+      </FieldGroup>
+
+      <FieldGroup label="Gemini Model">
+        <input
+          type="text"
+          value={model}
+          placeholder={DEFAULT_GEMINI_MODEL}
+          onChange={(e) => handleModelChange(e.target.value)}
+          className="w-full px-3 py-2 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3 transition-colors font-mono"
+        />
+        <p className="text-[11px] text-text-3 mt-1.5">
+          Leave empty to use {DEFAULT_GEMINI_MODEL}. Test checks the key against this model.
         </p>
       </FieldGroup>
 

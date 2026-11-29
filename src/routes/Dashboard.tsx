@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
+import { getGeminiModel } from '@/lib/gemini'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Search, Sparkles, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from 'lucide-react'
@@ -222,11 +223,11 @@ function PromptSection() {
           {hasGeminiKey ? (
             <span className="text-indigo-400 font-mono text-[11px] flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              Gemini 2.0 Flash Reasoning Active
+              Gemini key set · {getGeminiModel()}
             </span>
           ) : (
             <p className="text-text-3 text-[11px] text-center">
-              Powered by ProtoForge AI Design Engine.{' '}
+              No Gemini key: prototypes will use the offline rule-based synthesizer.{' '}
               <NavLink to="/settings" className="text-indigo-400 hover:text-indigo-300 font-medium underline transition-colors">
                 Add a Gemini API key
               </NavLink>
