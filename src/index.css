@@ -53,6 +53,12 @@ html {
   font-size: 14px;
 }
 
+/* Generated designs use their theme's fonts: body text in --font-sans
+   (set inline on the canvas), headings in --font-display, as in HTML export. */
+.themed-canvas :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--font-display);
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--color-bg-0);
