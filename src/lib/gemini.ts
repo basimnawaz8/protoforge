@@ -86,7 +86,7 @@ export async function callGeminiJsonWithFallback<T = unknown>(
     const attempt = new AbortController()
     const onAbort = () => attempt.abort()
     opts.signal?.addEventListener('abort', onAbort)
-    const timer = setTimeout(() => attempt.abort(), PER_MODEL_TIMEOUT_MS)
+    const timer = setTimeout(() => attempt.abort(), opts.perModelTimeoutMs ?? PER_MODEL_TIMEOUT_MS)
     try {
       const data = await callGeminiJson<T>({ ...opts, model, signal: attempt.signal })
       return { data, model }
@@ -113,6 +113,8 @@ interface GeminiJsonOptions {
   systemText?: string
   temperature?: number
   signal?: AbortSignal
+  /** Fallback chain only: time limit per model (default 30s). */
+  perModelTimeoutMs?: number
 }
 
 /**

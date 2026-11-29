@@ -1498,9 +1498,11 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
       const contentType = res.headers.get('content-type') || ''
       if (contentType.includes('application/json')) {
         const raw = await res.json()
-        if (res.ok) {
+        // Streamed server responses are always 200 and carry errors in the body
+        if (res.ok && !raw?.error) {
+          const model = typeof raw?._model === 'string' ? raw._model : res.headers.get('x-gemini-model') || undefined
           const validated = validateAndRepairSiteConfig(raw, prompt).config
-          return { config: validated, source: 'gemini', model: res.headers.get('x-gemini-model') || undefined }
+          return { config: validated, source: 'gemini', model }
         }
         fallbackReason = raw?.error ? String(raw.error) : `Server generation failed (${res.status})`
       } else {
