@@ -3,6 +3,7 @@ import {
   Blocks, Code, Bot, Zap, Shield, Globe,
   Layers, Palette, Rocket, Star, Lock, Settings,
 } from 'lucide-react'
+import { resolveIcon } from '../icons'
 import type { LucideIcon } from 'lucide-react'
 
 interface FeatureItem {
@@ -25,7 +26,7 @@ const iconMap: Record<string, LucideIcon> = {
 
 function getIcon(name?: string): LucideIcon {
   if (!name) return Zap
-  return iconMap[name] || Zap
+  return iconMap[name] || resolveIcon(name, Zap)
 }
 
 function FeaturesGrid({ props }: { props: FeaturesProps }) {

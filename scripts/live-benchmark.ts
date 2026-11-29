@@ -17,6 +17,13 @@ export const BENCHMARK_PROMPTS: { id: string; prompt: string }[] = [
   { id: '08-healthcare', prompt: 'A healthcare appointment interface with appointments, provider cards, patient navigation and a clear accessible design.' },
   { id: '09-fitness', prompt: 'A mobile-first fitness application screen with workout activity, progress, charts and navigation.' },
   { id: '10-saas', prompt: 'A high-conversion SaaS marketing page with hero demo, feature bento grid, metrics, transparent pricing and CTA.' },
+  // Held-out prompts: not mentioned anywhere in the generation prompt, used to
+  // check that variety is not just the prompt's own examples played back.
+  { id: '11-library', prompt: 'A neighbourhood library app where members reserve books, see due dates and join reading clubs.' },
+  { id: '12-bikeshare', prompt: 'An admin console for a city bike-share operator monitoring stations, bikes needing repair and daily rides.' },
+  { id: '13-vinyl', prompt: 'A landing page for an independent vinyl record shop that also hosts weekend listening sessions.' },
+  { id: '14-plantcare', prompt: 'A mobile app screen for a plant-care companion that reminds you to water plants and diagnoses leaf problems.' },
+  { id: '15-wedding', prompt: "A wedding planner's client portal with budget, guest list, vendor bookings and a timeline." },
 ]
 
 const outDir = process.argv[2] || 'benchmark-out'

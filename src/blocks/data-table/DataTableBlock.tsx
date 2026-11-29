@@ -68,6 +68,12 @@ export function DataTableBlock({ block }: { block: BlockConfig }) {
     }
   }
 
+  // Optional header labels from the AI: [name, category, status, date, amount]
+  const cols = Array.isArray(props.columns) ? props.columns : []
+  const label = (i: number, fallback: string) => (typeof cols[i] === 'string' && cols[i] ? cols[i] : fallback)
+  const showAmount = rows.some((r) => r.amount && r.amount.trim())
+  const showCategory = rows.some((r) => r.category && r.category.trim())
+
   return (
     <section className="px-6 @md:px-10 py-8 bg-bg-0">
       <div className="max-w-7xl mx-auto rounded-xl bg-bg-2 border border-border-default overflow-hidden shadow-xl">
@@ -85,8 +91,8 @@ export function DataTableBlock({ block }: { block: BlockConfig }) {
                 type="text"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
-                placeholder="Search transactions..."
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-bg-3 border border-border-default text-[12px] text-text-0 placeholder:text-text-3 outline-none focus:border-indigo-500 transition-colors"
+                placeholder={`Search ${title.toLowerCase()}...`}
+                className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-bg-3 border border-border-default text-[12px] text-text-0 placeholder:text-text-3 outline-none focus:border-green transition-colors"
               />
             </div>
             <button className="px-3 py-1.5 rounded-lg bg-bg-3 border border-border-default hover:bg-bg-4 text-text-1 text-[12px] font-medium flex items-center gap-1.5 transition-colors">
@@ -101,15 +107,17 @@ export function DataTableBlock({ block }: { block: BlockConfig }) {
           <table className="w-full text-left border-collapse text-[12.5px]">
             <thead>
               <tr className="border-b border-border-subtle bg-bg-1 text-text-3 text-[11px] font-medium uppercase tracking-wider">
-                <th className="py-3 px-5">Transaction / Entity</th>
-                <th className="py-3 px-4">Category</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4">Date & Time</th>
-                <th className="py-3 px-5 text-right">
-                  <span className="inline-flex items-center gap-1">
-                    Amount <ArrowUpDown className="w-3 h-3 text-text-3" />
-                  </span>
-                </th>
+                <th className="py-3 px-5">{label(0, 'Name')}</th>
+                {showCategory && <th className="py-3 px-4">{label(1, 'Category')}</th>}
+                <th className="py-3 px-4">{label(2, 'Status')}</th>
+                <th className="py-3 px-4">{label(3, 'Date')}</th>
+                {showAmount && (
+                  <th className="py-3 px-5 text-right">
+                    <span className="inline-flex items-center gap-1">
+                      {label(4, 'Amount')} <ArrowUpDown className="w-3 h-3 text-text-3" />
+                    </span>
+                  </th>
+                )}
                 <th className="py-3 px-3 text-center"></th>
               </tr>
             </thead>
@@ -120,16 +128,20 @@ export function DataTableBlock({ block }: { block: BlockConfig }) {
                     <div className="font-semibold text-text-0">{row.name}</div>
                     {row.subtitle && <div className="text-[11px] text-text-3">{row.subtitle}</div>}
                   </td>
-                  <td className="py-3.5 px-4 text-text-2">
-                    <span className="px-2 py-0.5 rounded bg-bg-3 border border-border-default text-[10.5px] font-mono text-text-2">
-                      {row.category || 'General'}
-                    </span>
-                  </td>
+                  {showCategory && (
+                    <td className="py-3.5 px-4 text-text-2">
+                      <span className="px-2 py-0.5 rounded bg-bg-3 border border-border-default text-[10.5px] font-mono text-text-2">
+                        {row.category || '—'}
+                      </span>
+                    </td>
+                  )}
                   <td className="py-3.5 px-4">{renderStatusPill(row.status)}</td>
                   <td className="py-3.5 px-4 text-text-2 font-mono text-[11.5px]">{row.date}</td>
-                  <td className="py-3.5 px-5 text-right font-mono font-semibold text-text-0 text-[13px]">
-                    {row.amount || '$0.00'}
-                  </td>
+                  {showAmount && (
+                    <td className="py-3.5 px-5 text-right font-mono font-semibold text-text-0 text-[13px]">
+                      {row.amount || '—'}
+                    </td>
+                  )}
                   <td className="py-3.5 px-3 text-center text-text-3 group-hover:text-text-1">
                     <button className="p-1 rounded hover:bg-bg-4 transition-colors">
                       <MoreHorizontal className="w-4 h-4" />

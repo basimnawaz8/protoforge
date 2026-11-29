@@ -41,10 +41,10 @@ function renderLink(text: string, url?: string, className?: string): string {
 }
 
 function googleFontUrl(fonts: string[]): string {
+  // Plain families only: a combined request with weights fails entirely if
+  // any one font lacks a listed weight.
   const unique = [...new Set(fonts.filter(Boolean))]
-  const families = unique.map(
-    (f) => `family=${f.replace(/ /g, '+')}:wght@300;400;500;600;700`
-  )
+  const families = unique.map((f) => `family=${f.replace(/ /g, '+')}`)
   return `https://fonts.googleapis.com/css2?${families.join('&')}&display=swap`
 }
 

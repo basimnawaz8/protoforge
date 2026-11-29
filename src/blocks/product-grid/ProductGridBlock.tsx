@@ -77,7 +77,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
         <div className="flex flex-col @md:flex-row items-start @md:items-end justify-between gap-4 mb-10 pb-4 border-b border-border-subtle">
           <div>
             {label && (
-              <span className="text-[11px] font-bold text-indigo-400 uppercase tracking-widest block mb-2 font-mono">
+              <span className="text-[11px] font-bold text-green uppercase tracking-widest block mb-2 font-mono">
                 {label}
               </span>
             )}
@@ -85,7 +85,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
             {subtitle && <p className="text-sm text-text-2 mt-1 max-w-xl">{subtitle}</p>}
           </div>
 
-          <button className="text-sm font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1.5 transition-colors">
+          <button className="text-sm font-semibold text-green hover:text-green flex items-center gap-1.5 transition-colors">
             <span>View All Products</span>
             <span>&rarr;</span>
           </button>
@@ -96,7 +96,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
           {items.map((prod) => (
             <div
               key={prod.id}
-              className="group flex flex-col rounded-xl overflow-hidden bg-bg-2 border border-border-default hover:border-indigo-500/40 transition-all hover:shadow-xl hover:shadow-black/30"
+              className="group flex flex-col rounded-xl overflow-hidden bg-bg-2 border border-border-default hover:border-green/40 transition-all hover:shadow-xl hover:shadow-black/30"
             >
               {/* Product Image Stage */}
               <div className="aspect-[3/4] w-full bg-bg-3 relative overflow-hidden">
@@ -133,7 +133,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
                       {prod.category}
                     </span>
                   )}
-                  <h3 className="text-sm font-semibold text-text-0 line-clamp-1 group-hover:text-indigo-400 transition-colors">
+                  <h3 className="text-sm font-semibold text-text-0 line-clamp-1 group-hover:text-green transition-colors">
                     {prod.name}
                   </h3>
                 </div>
@@ -146,7 +146,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
                     )}
                   </div>
 
-                  <button className="p-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm">
+                  <button className="p-2 rounded-lg bg-green hover:bg-green text-on-accent transition-colors shadow-sm">
                     <ShoppingBag className="w-3.5 h-3.5" />
                   </button>
                 </div>

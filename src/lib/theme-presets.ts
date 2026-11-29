@@ -269,9 +269,51 @@ export const themePresets: ThemePreset[] = [
   },
 ]
 
+const HEX = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
+
+/** "'Playfair Display', serif" -> "Playfair Display" (Google Fonts wants one family). */
+export function cleanFontFamily(value: unknown, fallback: string): string {
+  if (typeof value !== 'string') return fallback
+  const first = value.split(',')[0].replace(/["']/g, '').trim()
+  return first && !/^(serif|sans-serif|monospace|system-ui)$/i.test(first) ? first : fallback
+}
+
+function expandHex(hex: string): string {
+  const h = hex.replace('#', '')
+  return h.length === 3 ? `#${h.split('').map((c) => c + c).join('')}` : `#${h}`
+}
+
+/** Relative luminance (0 = black, 1 = white). */
+export function luminance(hex: string): number {
+  const h = expandHex(hex).slice(1)
+  const [r, g, b] = [0, 2, 4].map((i) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/**
+ * Merges an AI/user theme over the default, dropping invalid colours and
+ * cleaning font names so a bad value cannot break rendering.
+ */
 export function resolveTheme(partial?: Partial<ThemeConfig>): ThemeConfig {
   if (!partial) return defaultTheme
-  return { ...defaultTheme, ...partial }
+  const merged: ThemeConfig = { ...defaultTheme }
+  for (const [k, v] of Object.entries(partial) as [keyof ThemeConfig, unknown][]) {
+    const def = defaultTheme[k]
+    if (k === 'fontSans' || k === 'fontDisplay' || k === 'fontMono') {
+      ;(merged as unknown as Record<string, unknown>)[k] = cleanFontFamily(v, def as string)
+    } else if (typeof def === 'string' && String(def).startsWith('#')) {
+      if (typeof v === 'string' && HEX.test(v.trim())) (merged as unknown as Record<string, unknown>)[k] = expandHex(v.trim())
+    } else if (typeof def === 'number') {
+      const n = typeof v === 'number' ? v : parseFloat(String(v))
+      if (Number.isFinite(n)) (merged as unknown as Record<string, unknown>)[k] = n
+    } else if (v !== undefined) {
+      ;(merged as unknown as Record<string, unknown>)[k] = v
+    }
+  }
+  return merged
 }
 
 export function hexToRgb(hex: string): string {
@@ -303,6 +345,8 @@ export function themeToCSS(theme: ThemeConfig): Record<string, string> {
     '--color-border-subtle': theme.borderSubtle,
     '--color-border-hover': theme.borderHover,
     '--color-accent-rgb': rgb,
+    // readable text on solid accent buttons (light accents get dark text)
+    '--color-on-accent': luminance(theme.accent) > 0.45 ? '#0b0b0f' : '#ffffff',
     '--font-sans': `"${theme.fontSans}", -apple-system, system-ui, sans-serif`,
     '--font-display': `"${theme.fontDisplay}", system-ui, sans-serif`,
     '--font-mono': `"${theme.fontMono}", ui-monospace, monospace`,

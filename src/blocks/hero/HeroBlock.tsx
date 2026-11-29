@@ -32,7 +32,7 @@ function HeroCentered({ props }: { props: HeroProps }) {
 
       {/* CTAs */}
       <div className="reveal-fade-up reveal-d4 flex flex-wrap items-center justify-center gap-3">
-        <button className="px-6 py-3 rounded-lg bg-green text-black text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2">
+        <button className="px-6 py-3 rounded-lg bg-green text-on-accent text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2">
           {props.primaryCta}
           <ArrowRight size={16} />
         </button>
@@ -64,7 +64,7 @@ function HeroSplit({ props }: { props: HeroProps }) {
           {props.subheadline}
         </p>
         <div className="reveal-fade-up reveal-d4 flex flex-wrap items-center gap-3">
-          <button className="px-6 py-3 rounded-lg bg-green text-black text-sm font-semibold hover:bg-green-dim transition-all flex items-center gap-2">
+          <button className="px-6 py-3 rounded-lg bg-green text-on-accent text-sm font-semibold hover:bg-green-dim transition-all flex items-center gap-2">
             {props.primaryCta}
             <ArrowRight size={16} />
           </button>
@@ -113,7 +113,7 @@ function HeroGradient({ props }: { props: HeroProps }) {
         </p>
 
         <div className="reveal-fade-up reveal-d4 flex flex-wrap items-center justify-center gap-3">
-          <button className="px-6 py-3 rounded-lg bg-green text-black text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2">
+          <button className="px-6 py-3 rounded-lg bg-green text-on-accent text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2">
             {props.primaryCta}
             <ArrowRight size={16} />
           </button>
@@ -138,7 +138,7 @@ function HeroMinimal({ props }: { props: HeroProps }) {
         {props.subheadline}
       </p>
       <div className="reveal-fade-up reveal-d3">
-        <button className="px-8 py-4 rounded-lg bg-green text-black text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2 mx-auto">
+        <button className="px-8 py-4 rounded-lg bg-green text-on-accent text-sm font-semibold hover:bg-green-dim transition-all hover:accent-glow-xl flex items-center gap-2 mx-auto">
           {props.primaryCta}
           <ArrowRight size={16} />
         </button>

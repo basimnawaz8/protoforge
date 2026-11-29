@@ -265,7 +265,7 @@ export const blockMetadata: BlockMeta[] = [
     label: 'App Navigation Bar',
     description: 'Application shell toolbar with workspace selector and profile',
     category: 'Application',
-    variants: ['default'],
+    variants: ['default', 'sidebar', 'bottom-tabs'],
     defaultProps: {
       appName: 'ProtoForge Studio',
       workspace: 'Production Workspace',

@@ -1531,14 +1531,13 @@ async function callGeminiDirect(
   model: string,
   signal?: AbortSignal,
 ): Promise<{ config: SiteConfig; model: string }> {
-  const inference = analyzePromptDomain(prompt)
-  const userContent = `Synthesize a tailored, bespoke UI prototype configuration for: "${prompt}"
-Inferred Modality: ${inference.modality}
-Inferred Brand Name: ${inference.brandName}
-Design Goal: ${inference.summary}
+  // The rule-based domain guess is deliberately NOT passed to Gemini: it
+  // pushed every prompt towards one of ten fixed recipes.
+  const userContent = `Design a UI prototype for this request:
 
-Create a complete, custom UI layout with appropriate blocks (Dashboards, Tables, Charts, Kanban, Product Grids, Bento, etc.).
-Output ONLY valid JSON.`
+"${prompt}"
+
+Follow the design reasoning steps. Return ONLY the JSON object.`
 
   const { data, model: usedModel } = await callGeminiJsonWithFallback({
     apiKey,
