@@ -53,3 +53,60 @@ Configs and screenshots: [`live-benchmark/run1/`](live-benchmark/run1/).
 
 ### Next steps
 Fix 2–11 in order of visual impact, then repeat this benchmark (Run 2) with the same prompts plus five prompts that are **not** in the system prompt's recipe list, to check that diversity is not just memorised from the prompt.
+
+---
+
+## Run 2 — after fixes (2026-11-29)
+
+**What changed between runs** (commit "prompt-driven design reasoning, real app shells, theme fixes"):
+- Generation prompt: the ten per-domain block recipes and palettes were replaced by design principles (decide the surface first: app screen, mobile screen, marketing site or catalogue; justify each block; derive palette and type from audience and tone). The rule-based domain guess is no longer sent to Gemini.
+- `app-sidebar` got `sidebar` and `bottom-tabs` variants, and the canvas renders them as an app shell.
+- Blocks use the theme accent, bento grids fill their rows, icon names resolve, data tables drop empty columns, theme values are validated.
+
+**Setup:** same harness, same 10 prompts, plus 5 **held-out** prompts (11–15) that appear nowhere in the generation prompt. Same free-tier key; answering models were `gemini-3-flash-preview` (11) and `gemini-3.6-flash` (4). Same image/font limitation as run 1.
+
+**Result:** 15 of 15 answered live by Gemini. Time per prompt 9–45 s (median 23 s; demand on the API varied, so this is not a code speed-up).
+
+Configs and screenshots: [`live-benchmark/run2/`](live-benchmark/run2/).
+
+| # | Prompt (short) | Blocks returned | Light/dark | Accent | Display font | Radius |
+|---|---|---|---|---|---|---|
+| 1 | Fintech dashboard | **sidebar**, stats (compact), chart (area), chart (bar), table | dark | #10B981 | Outfit | 6 |
+| 2 | Fashion ecommerce | navbar, hero (minimal), bento, product-grid, features (list), newsletter, footer | light | #9E896A | Cormorant Garamond | 2 |
+| 3 | Ramen restaurant | navbar, hero (minimal), stats (bar), content, product-grid, gallery, contact, footer | dark | #E31837 | Shippori Mincho | 4 |
+| 4 | Kanban PM app | **sidebar**, stats (compact), kanban, table | light | #0D9488 | Sora | 8 |
+| 5 | Architecture portfolio | navbar, hero (minimal), gallery, content (columns), image, stats, footer | light | #8C7851 | Cormorant Garamond | 0 |
+| 6 | Travel booking | navbar, hero (split), product-grid, bento, stats, features, testimonials, cta, footer | light | #0D9488 | Fraunces | 12 |
+| 7 | Learning dashboard | **sidebar**, stats, chart (bar), table, product-grid | light | #0D9488 | Outfit | 12 |
+| 8 | Healthcare appointments | **sidebar**, stats (compact), table, team, bento | light | #0284C7 | Outfit | 12 |
+| 9 | Mobile fitness | **bottom-tabs**, stats (compact), chart (area), bento, table | dark | #A3E635 | Sora | 16 |
+| 10 | SaaS marketing | navbar, hero, logocloud, stats, bento, features, testimonials, pricing (comparison), faq, cta, footer | dark | #7C3AED | Bricolage Grotesque | 12 |
+| 11 | Library app *(held out)* | **bottom-tabs**, stats (compact), table, product-grid, bento | light | #718355 | Instrument Serif | 12 |
+| 12 | Bike-share admin *(held out)* | **sidebar**, stats, chart (area), table, kanban | dark | #10B981 | Sora | 8 |
+| 13 | Vinyl shop landing *(held out)* | navbar, hero (minimal), product-grid, bento, gallery, newsletter, footer | dark | #F97316 | Bricolage Grotesque | 4 |
+| 14 | Plant-care mobile *(held out)* | **bottom-tabs**, stats (compact), bento, kanban | light | #2D4F1E | Fraunces | 16 |
+| 15 | Wedding planner portal *(held out)* | **sidebar**, stats, chart (bar), kanban, table, bento | light | #B86B53 | Cormorant Garamond | 12 |
+
+### Run 1 vs run 2 (same 10 prompts)
+
+| Measure | Run 1 | Run 2 |
+|---|---|---|
+| Layouts that crashed a block | 4 / 10 | 0 / 10 |
+| App prompts rendered as app shells (sidebar or tab bar beside content) | 0 / 6 | 6 / 6 |
+| Mobile prompt rendered as a phone screen with bottom tabs | no | yes |
+| Distinct display fonts | 3 | 7 |
+| Body font = Plus Jakarta Sans | 9 / 10 | 0 / 10 |
+| Accent = default indigo #6366F1 | 3 / 10 | 0 / 10 |
+| Light themes | 1 / 10 | 6 / 10 |
+| Distinct radius values | 2 | 6 |
+| Distinct block sequences | 10 | 10 |
+
+These counts come straight from the saved JSON in `run1/` and `run2/`. They measure variety, not whether a human finds the designs better; that needs the planned usability study.
+
+### Still open after run 2
+- **App screens still share a core of stats → chart → table.** The model now varies variants, order and the extra panels, but the block library has only seven application blocks, so dashboards draw from a small set. More application blocks (calendar, list/detail, form, map, timeline, chat) would do more for diversity than further prompt changes.
+- **`bento-grid` still appears in 11 of 15 layouts,** often as filler, despite the prompt asking otherwise.
+- **Default sample copy leaked into some run 2 layouts** (e.g. the plant-care bento showed "Architecture" and "Discover modular components…"). Cause: the validator merged block sample props into AI output. Fixed after run 2 (optional decorative copy is no longer back-filled); a re-generation of prompt 14 confirmed the filler is gone. The run 2 screenshots predate that fix.
+- **Phone and tablet previews collapsed to ~50 px wide** in the editor (a pre-existing canvas bug, found while screenshotting). Fixed after run 2; the mobile screenshots above were retaken after the fix.
+- **Images and fonts were not evaluated** because the sandbox blocks external hosts. Hero images often fall back to an empty "Preview" box when the model omits an image URL.
+- **HTML export of application blocks is basic** (e.g. charts export as a placeholder box). React/TSX export and the editor render them fully.

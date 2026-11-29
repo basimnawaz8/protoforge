@@ -66,9 +66,9 @@ const defaultProducts: ProductItem[] = [
 
 export function ProductGridBlock({ block }: { block: BlockConfig }) {
   const props = block.props as ProductGridProps
-  const label = props.label || 'Curated Collection'
+  const label = props.label
   const title = props.title || 'Exceptional Craftsmanship'
-  const subtitle = props.subtitle || 'Timeless silhouettes crafted from ethically sourced premium materials.'
+  const subtitle = props.subtitle
   const items = Array.isArray(props.items) && props.items.length > 0 ? props.items : defaultProducts
 
   return (

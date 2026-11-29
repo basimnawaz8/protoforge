@@ -1,0 +1,272 @@
+{
+  "name": "Studio Void Architecture Portfolio",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Portfolio",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "centered",
+          "props": {
+            "logo": "STUDIO VOID",
+            "links": [
+              "Projects",
+              "Practice",
+              "Monograph",
+              "Contact"
+            ],
+            "ctaText": "Inquire"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "minimal",
+          "props": {
+            "headline": "The Poetry of Permanent Structures.",
+            "subheadline": "A spatial practice dedicated to the intersection of light, mass, and the human experience. We build for the next century, not the next season.",
+            "primaryCta": "View Selected Works",
+            "secondaryCta": "Our Philosophy",
+            "badge": "EST. 2014 — COPENHAGEN"
+          }
+        },
+        {
+          "id": "gallery-1",
+          "type": "gallery",
+          "variant": "masonry",
+          "props": {
+            "title": "Selected Works",
+            "images": [
+              {
+                "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Minimalist Concrete Residence",
+                "caption": "Project 01: The Monolith House, Jutland"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+                "alt": "Modernist interior with light play",
+                "caption": "Project 02: Atrium Study in White"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80",
+                "alt": "Japanese inspired pavilion",
+                "caption": "Project 03: Kyoto Pavilion Restructure"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1518005020251-58296b8a76ff?auto=format&fit=crop&w=800&q=80",
+                "alt": "Brutalist facade detail",
+                "caption": "Project 04: Brutalist Archive Extension"
+              }
+            ]
+          }
+        },
+        {
+          "id": "content-1",
+          "type": "content",
+          "variant": "columns",
+          "props": {
+            "body": "## The Void is Not Empty\n\nArchitecture is the art of defining space. At Studio Void, we believe that the most powerful moments in a building occur in the silence between walls. Our approach is reductive, stripping away the superfluous to reveal the essential character of site and material.\n\n### Materiality\nWe work primarily with raw concrete, reclaimed timber, and local stone. These materials age with grace, recording the passage of time on their surfaces.\n\n### Light as Program\nNatural light is our primary building material. We design apertures that track the sun's path, creating a dynamic choreography of shadow throughout the day."
+          }
+        },
+        {
+          "id": "image-detail",
+          "type": "image",
+          "variant": "side-by-side",
+          "props": {
+            "title": "Tactile Precision",
+            "subtitle": "Detail shot of the floating travertine staircase in the Oresund Villa.",
+            "imageSide": "left",
+            "src": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+            "alt": "Architectural detail of stairs"
+          }
+        },
+        {
+          "id": "stats-1",
+          "type": "stats",
+          "variant": "grid",
+          "props": {
+            "title": "Practice by Numbers",
+            "items": [
+              {
+                "value": "12",
+                "label": "International Awards"
+              },
+              {
+                "value": "45",
+                "label": "Completed Projects"
+              },
+              {
+                "value": "03",
+                "label": "Continents"
+              },
+              {
+                "value": "100+",
+                "label": "Years of Intended Durability"
+              }
+            ]
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "minimal",
+          "props": {
+            "logo": "STUDIO VOID",
+            "copyright": "© 2024 Studio Void Architectural Practice. All rights preserved.",
+            "links": [
+              "Instagram",
+              "LinkedIn",
+              "Journal",
+              "Privacy"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "centered",
+      "props": {
+        "logo": "STUDIO VOID",
+        "links": [
+          "Projects",
+          "Practice",
+          "Monograph",
+          "Contact"
+        ],
+        "ctaText": "Inquire"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "minimal",
+      "props": {
+        "headline": "The Poetry of Permanent Structures.",
+        "subheadline": "A spatial practice dedicated to the intersection of light, mass, and the human experience. We build for the next century, not the next season.",
+        "primaryCta": "View Selected Works",
+        "secondaryCta": "Our Philosophy",
+        "badge": "EST. 2014 — COPENHAGEN"
+      }
+    },
+    {
+      "id": "gallery-1",
+      "type": "gallery",
+      "variant": "masonry",
+      "props": {
+        "title": "Selected Works",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Minimalist Concrete Residence",
+            "caption": "Project 01: The Monolith House, Jutland"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+            "alt": "Modernist interior with light play",
+            "caption": "Project 02: Atrium Study in White"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=80",
+            "alt": "Japanese inspired pavilion",
+            "caption": "Project 03: Kyoto Pavilion Restructure"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1518005020251-58296b8a76ff?auto=format&fit=crop&w=800&q=80",
+            "alt": "Brutalist facade detail",
+            "caption": "Project 04: Brutalist Archive Extension"
+          }
+        ]
+      }
+    },
+    {
+      "id": "content-1",
+      "type": "content",
+      "variant": "columns",
+      "props": {
+        "body": "## The Void is Not Empty\n\nArchitecture is the art of defining space. At Studio Void, we believe that the most powerful moments in a building occur in the silence between walls. Our approach is reductive, stripping away the superfluous to reveal the essential character of site and material.\n\n### Materiality\nWe work primarily with raw concrete, reclaimed timber, and local stone. These materials age with grace, recording the passage of time on their surfaces.\n\n### Light as Program\nNatural light is our primary building material. We design apertures that track the sun's path, creating a dynamic choreography of shadow throughout the day."
+      }
+    },
+    {
+      "id": "image-detail",
+      "type": "image",
+      "variant": "side-by-side",
+      "props": {
+        "title": "Tactile Precision",
+        "subtitle": "Detail shot of the floating travertine staircase in the Oresund Villa.",
+        "imageSide": "left",
+        "src": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80",
+        "alt": "Architectural detail of stairs"
+      }
+    },
+    {
+      "id": "stats-1",
+      "type": "stats",
+      "variant": "grid",
+      "props": {
+        "title": "Practice by Numbers",
+        "items": [
+          {
+            "value": "12",
+            "label": "International Awards"
+          },
+          {
+            "value": "45",
+            "label": "Completed Projects"
+          },
+          {
+            "value": "03",
+            "label": "Continents"
+          },
+          {
+            "value": "100+",
+            "label": "Years of Intended Durability"
+          }
+        ]
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "minimal",
+      "props": {
+        "logo": "STUDIO VOID",
+        "copyright": "© 2024 Studio Void Architectural Practice. All rights preserved.",
+        "links": [
+          "Instagram",
+          "LinkedIn",
+          "Journal",
+          "Privacy"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FFFFFF",
+    "bg1": "#FDFDFD",
+    "bg2": "#F5F5F5",
+    "bg3": "#EEEEEE",
+    "bg4": "#E0E0E0",
+    "bg5": "#D1D1D1",
+    "text0": "#111111",
+    "text1": "#333333",
+    "text2": "#666666",
+    "text3": "#999999",
+    "accent": "#8C7851",
+    "accentDim": "#B5A68A",
+    "borderDefault": "#E5E5E5",
+    "borderSubtle": "#F0F0F0",
+    "borderHover": "#111111",
+    "fontSans": "Inter",
+    "fontDisplay": "Cormorant Garamond",
+    "fontMono": "Space Mono",
+    "radius": 0,
+    "radiusLg": 0
+  }
+}

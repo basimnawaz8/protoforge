@@ -1,0 +1,424 @@
+{
+  "name": "CarePoint Patient Portal",
+  "pages": [
+    {
+      "id": "page-dashboard",
+      "name": "Patient Dashboard",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "app-nav",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "CarePoint",
+            "workspace": "Patient Portal",
+            "items": [
+              {
+                "label": "Dashboard",
+                "icon": "LayoutDashboard",
+                "active": true
+              },
+              {
+                "label": "Appointments",
+                "icon": "Calendar",
+                "badge": "2"
+              },
+              {
+                "label": "Care Team",
+                "icon": "Users"
+              },
+              {
+                "label": "Health Records",
+                "icon": "FileText"
+              },
+              {
+                "label": "Messages",
+                "icon": "MessageSquare"
+              },
+              {
+                "label": "Settings",
+                "icon": "Settings"
+              }
+            ],
+            "userName": "Sarah Jenkins",
+            "userRole": "Patient ID: #88291"
+          }
+        },
+        {
+          "id": "health-overview",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Health Overview",
+            "subtitle": "Your latest health metrics and upcoming events",
+            "items": [
+              {
+                "title": "Next Appointment",
+                "value": "Oct 24, 10:30 AM",
+                "change": "In 3 days",
+                "isPositive": true,
+                "icon": "Clock"
+              },
+              {
+                "title": "Pending Results",
+                "value": "3 Updates",
+                "change": "Bloodwork ready",
+                "isPositive": true,
+                "icon": "Activity"
+              },
+              {
+                "title": "Prescriptions",
+                "value": "2 Active",
+                "change": "1 refill due",
+                "isPositive": false,
+                "icon": "Pill"
+              },
+              {
+                "title": "Health Score",
+                "value": "94/100",
+                "change": "+2% vs last month",
+                "isPositive": true,
+                "icon": "HeartPulse"
+              }
+            ]
+          }
+        },
+        {
+          "id": "upcoming-appointments",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Upcoming Appointments",
+            "subtitle": "Manage your scheduled visits and follow-ups.",
+            "rows": [
+              {
+                "id": "apt-1",
+                "name": "Dr. Elena Rodriguez",
+                "subtitle": "City General West",
+                "category": "Cardiology",
+                "status": "active",
+                "date": "Oct 24, 2023 - 10:30 AM",
+                "amount": "In-Person"
+              },
+              {
+                "id": "apt-2",
+                "name": "Dr. Marcus Chen",
+                "subtitle": "Virtual Clinic",
+                "category": "General Practice",
+                "status": "pending",
+                "date": "Nov 02, 2023 - 02:15 PM",
+                "amount": "Telehealth"
+              },
+              {
+                "id": "apt-3",
+                "name": "Sarah Miller, NP",
+                "subtitle": "Main Street Wellness",
+                "category": "Dermatology",
+                "status": "completed",
+                "date": "Sep 15, 2023 - 09:00 AM",
+                "amount": "In-Person"
+              }
+            ],
+            "columns": [
+              "Provider",
+              "Specialty",
+              "Status",
+              "Date & Time",
+              "Type"
+            ]
+          }
+        },
+        {
+          "id": "care-team-grid",
+          "type": "team",
+          "variant": "grid",
+          "props": {
+            "title": "Your Care Team",
+            "subtitle": "Specialists and primary providers managing your health.",
+            "members": [
+              {
+                "name": "Dr. Elena Rodriguez",
+                "role": "Chief of Cardiology",
+                "avatar": "https://images.unsplash.com/photo-1559839734-2b71f1536783?auto=format&fit=crop&w=300&q=80"
+              },
+              {
+                "name": "Dr. Marcus Chen",
+                "role": "Internal Medicine",
+                "avatar": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80"
+              },
+              {
+                "name": "Sarah Miller, NP",
+                "role": "Nurse Practitioner",
+                "avatar": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80"
+              },
+              {
+                "name": "Dr. James Wilson",
+                "role": "Physical Therapist",
+                "avatar": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "quick-actions",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Architecture",
+            "title": "Quick Actions",
+            "subtitle": "Discover modular components crafted for peak performance.",
+            "items": [
+              {
+                "title": "Book New Visit",
+                "subtitle": "Schedule a time with your providers",
+                "icon": "Calendar",
+                "size": "medium",
+                "tag": "Instant"
+              },
+              {
+                "title": "Request Refill",
+                "subtitle": "Standard 24h processing",
+                "icon": "Pill",
+                "size": "small",
+                "tag": "Pharmacy"
+              },
+              {
+                "title": "Message Center",
+                "subtitle": "Direct chat with your care team",
+                "icon": "MessageSquare",
+                "size": "small",
+                "tag": "Secure"
+              },
+              {
+                "title": "Health Records",
+                "subtitle": "Download lab results and imaging",
+                "icon": "FileText",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "app-nav",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "CarePoint",
+        "workspace": "Patient Portal",
+        "items": [
+          {
+            "label": "Dashboard",
+            "icon": "LayoutDashboard",
+            "active": true
+          },
+          {
+            "label": "Appointments",
+            "icon": "Calendar",
+            "badge": "2"
+          },
+          {
+            "label": "Care Team",
+            "icon": "Users"
+          },
+          {
+            "label": "Health Records",
+            "icon": "FileText"
+          },
+          {
+            "label": "Messages",
+            "icon": "MessageSquare"
+          },
+          {
+            "label": "Settings",
+            "icon": "Settings"
+          }
+        ],
+        "userName": "Sarah Jenkins",
+        "userRole": "Patient ID: #88291"
+      }
+    },
+    {
+      "id": "health-overview",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Health Overview",
+        "subtitle": "Your latest health metrics and upcoming events",
+        "items": [
+          {
+            "title": "Next Appointment",
+            "value": "Oct 24, 10:30 AM",
+            "change": "In 3 days",
+            "isPositive": true,
+            "icon": "Clock"
+          },
+          {
+            "title": "Pending Results",
+            "value": "3 Updates",
+            "change": "Bloodwork ready",
+            "isPositive": true,
+            "icon": "Activity"
+          },
+          {
+            "title": "Prescriptions",
+            "value": "2 Active",
+            "change": "1 refill due",
+            "isPositive": false,
+            "icon": "Pill"
+          },
+          {
+            "title": "Health Score",
+            "value": "94/100",
+            "change": "+2% vs last month",
+            "isPositive": true,
+            "icon": "HeartPulse"
+          }
+        ]
+      }
+    },
+    {
+      "id": "upcoming-appointments",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Upcoming Appointments",
+        "subtitle": "Manage your scheduled visits and follow-ups.",
+        "rows": [
+          {
+            "id": "apt-1",
+            "name": "Dr. Elena Rodriguez",
+            "subtitle": "City General West",
+            "category": "Cardiology",
+            "status": "active",
+            "date": "Oct 24, 2023 - 10:30 AM",
+            "amount": "In-Person"
+          },
+          {
+            "id": "apt-2",
+            "name": "Dr. Marcus Chen",
+            "subtitle": "Virtual Clinic",
+            "category": "General Practice",
+            "status": "pending",
+            "date": "Nov 02, 2023 - 02:15 PM",
+            "amount": "Telehealth"
+          },
+          {
+            "id": "apt-3",
+            "name": "Sarah Miller, NP",
+            "subtitle": "Main Street Wellness",
+            "category": "Dermatology",
+            "status": "completed",
+            "date": "Sep 15, 2023 - 09:00 AM",
+            "amount": "In-Person"
+          }
+        ],
+        "columns": [
+          "Provider",
+          "Specialty",
+          "Status",
+          "Date & Time",
+          "Type"
+        ]
+      }
+    },
+    {
+      "id": "care-team-grid",
+      "type": "team",
+      "variant": "grid",
+      "props": {
+        "title": "Your Care Team",
+        "subtitle": "Specialists and primary providers managing your health.",
+        "members": [
+          {
+            "name": "Dr. Elena Rodriguez",
+            "role": "Chief of Cardiology",
+            "avatar": "https://images.unsplash.com/photo-1559839734-2b71f1536783?auto=format&fit=crop&w=300&q=80"
+          },
+          {
+            "name": "Dr. Marcus Chen",
+            "role": "Internal Medicine",
+            "avatar": "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=300&q=80"
+          },
+          {
+            "name": "Sarah Miller, NP",
+            "role": "Nurse Practitioner",
+            "avatar": "https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=300&q=80"
+          },
+          {
+            "name": "Dr. James Wilson",
+            "role": "Physical Therapist",
+            "avatar": "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "quick-actions",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Architecture",
+        "title": "Quick Actions",
+        "subtitle": "Discover modular components crafted for peak performance.",
+        "items": [
+          {
+            "title": "Book New Visit",
+            "subtitle": "Schedule a time with your providers",
+            "icon": "Calendar",
+            "size": "medium",
+            "tag": "Instant"
+          },
+          {
+            "title": "Request Refill",
+            "subtitle": "Standard 24h processing",
+            "icon": "Pill",
+            "size": "small",
+            "tag": "Pharmacy"
+          },
+          {
+            "title": "Message Center",
+            "subtitle": "Direct chat with your care team",
+            "icon": "MessageSquare",
+            "size": "small",
+            "tag": "Secure"
+          },
+          {
+            "title": "Health Records",
+            "subtitle": "Download lab results and imaging",
+            "icon": "FileText",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#F8FAFC",
+    "bg1": "#FFFFFF",
+    "bg2": "#F1F5F9",
+    "bg3": "#E2E8F0",
+    "bg4": "#CBD5E1",
+    "bg5": "#94A3B8",
+    "text0": "#0F172A",
+    "text1": "#334155",
+    "text2": "#64748B",
+    "text3": "#94A3B8",
+    "accent": "#0284C7",
+    "accentDim": "#E0F2FE",
+    "borderDefault": "#E2E8F0",
+    "borderSubtle": "#F1F5F9",
+    "borderHover": "#CBD5E1",
+    "fontSans": "Inter",
+    "fontDisplay": "Outfit",
+    "fontMono": "JetBrains Mono",
+    "radius": 12,
+    "radiusLg": 16
+  }
+}

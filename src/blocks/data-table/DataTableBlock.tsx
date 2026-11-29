@@ -30,7 +30,7 @@ const defaultRows: TableRow[] = [
 export function DataTableBlock({ block }: { block: BlockConfig }) {
   const props = block.props as DataTableProps
   const title = props.title || 'Recent Activity & Ledger'
-  const subtitle = props.subtitle || 'Real-time transaction events and audit history'
+  const subtitle = props.subtitle
   const rows = Array.isArray(props.rows) && props.rows.length > 0 ? props.rows : defaultRows
   const [filterQuery, setFilterQuery] = useState('')
 
@@ -81,7 +81,7 @@ export function DataTableBlock({ block }: { block: BlockConfig }) {
         <div className="p-5 flex flex-col @md:flex-row items-start @md:items-center justify-between gap-4 border-b border-border-subtle bg-bg-2">
           <div>
             <h3 className="text-base font-bold text-text-0 tracking-tight">{title}</h3>
-            <p className="text-[12px] text-text-2">{subtitle}</p>
+            {subtitle && <p className="text-[12px] text-text-2">{subtitle}</p>}
           </div>
 
           <div className="flex items-center gap-2 w-full @md:w-auto">

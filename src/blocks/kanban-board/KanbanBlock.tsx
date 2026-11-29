@@ -64,7 +64,7 @@ const defaultColumns: KanbanColumn[] = [
 export function KanbanBlock({ block }: { block: BlockConfig }) {
   const props = block.props as KanbanProps
   const title = props.title || 'Sprint Kanban Board'
-  const subtitle = props.subtitle || 'Track cross-functional design and engineering initiatives'
+  const subtitle = props.subtitle
   const columns = Array.isArray(props.columns) && props.columns.length > 0 ? props.columns : defaultColumns
 
   function renderPriorityBadge(priority?: KanbanCard['priority']) {

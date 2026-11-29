@@ -38,7 +38,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
   const [timeframe, setTimeframe] = useState<'30D' | '90D' | '1Y'>('30D')
 
   const title = props.title || 'Analytics & Performance'
-  const subtitle = props.subtitle || 'Real-time throughput and system event frequency'
+  const subtitle = props.subtitle
   const total = props.total || '$1,248,920'
   const change = props.change || '+23.5% this quarter'
 
@@ -80,7 +80,7 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
               </span>
               <h3 className="text-base font-bold text-text-0 tracking-tight">{title}</h3>
             </div>
-            <p className="text-[12.5px] text-text-2">{subtitle}</p>
+            {subtitle && <p className="text-[12.5px] text-text-2">{subtitle}</p>}
           </div>
 
           <div className="flex items-center gap-2 self-end @md:self-auto">

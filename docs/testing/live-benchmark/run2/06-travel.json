@@ -1,0 +1,536 @@
+{
+  "name": "Vesper Luxury Travel & Stays",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Explore Destinations",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-navbar",
+          "type": "navbar",
+          "variant": "default",
+          "props": {
+            "logo": "VESPER",
+            "links": [
+              "Destinations",
+              "Boutique Stays",
+              "Experiences",
+              "Private Charters",
+              "Journal"
+            ],
+            "ctaText": "Book Consultation"
+          }
+        },
+        {
+          "id": "block-hero",
+          "type": "hero",
+          "variant": "split",
+          "props": {
+            "headline": "Unforgettable Stays & Curated Journeys",
+            "subheadline": "Discover handpicked boutique villas, coastal sanctuaries, and alpine retreats across 48 countries with 24/7 personal concierge support.",
+            "primaryCta": "Explore Sanctuaries",
+            "secondaryCta": "Watch Travelogue",
+            "badge": "2025 Summer Collection Out Now",
+            "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+          }
+        },
+        {
+          "id": "block-destinations-grid",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Curated Stays",
+            "title": "Top Destinations for You",
+            "subtitle": "Filter by region, vibe, or amenities to find your ideal private sanctuary.",
+            "items": [
+              {
+                "id": "dest-1",
+                "name": "Villa Mediterranean Crest",
+                "price": "$1,450 / night",
+                "originalPrice": "$1,800",
+                "badge": "Trending",
+                "rating": 4.98,
+                "category": "Amalfi Coast, Italy",
+                "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-2",
+                "name": "Arashiyama Bamboo Pavilion",
+                "price": "$920 / night",
+                "originalPrice": "$1,100",
+                "badge": "Rare Find",
+                "rating": 4.95,
+                "category": "Kyoto, Japan",
+                "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-3",
+                "name": "Matterhorn Peak Chalet",
+                "price": "$2,200 / night",
+                "badge": "Luxury Partner",
+                "rating": 5,
+                "category": "Zermatt, Switzerland",
+                "imageUrl": "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-4",
+                "name": "Kallisto Sunset Estate",
+                "price": "$1,750 / night",
+                "originalPrice": "$2,000",
+                "badge": "Featured",
+                "rating": 4.92,
+                "category": "Santorini, Greece",
+                "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-5",
+                "name": "Casa Selva Eco Sanctuary",
+                "price": "$680 / night",
+                "rating": 4.89,
+                "category": "Tulum, Mexico",
+                "imageUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "dest-6",
+                "name": "Gion Heritage Ryokan",
+                "price": "$850 / night",
+                "badge": "Michelin Dining",
+                "rating": 4.97,
+                "category": "Kyoto, Japan",
+                "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-bento-collections",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Curated Collections",
+            "title": "Travel Tailored to Your Vibe",
+            "subtitle": "Explore stays categorized by aesthetic, landscape, and personal state of mind.",
+            "items": [
+              {
+                "title": "Cliffside Sea Sanctuaries",
+                "subtitle": "Unobstructed horizon views over azure coastlines in Southern Europe and the Caribbean.",
+                "tag": "Coastal",
+                "size": "large",
+                "icon": "Sun",
+                "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Minimalist Forest Cabins",
+                "subtitle": "Architect-designed timber retreats in quiet Scandinavian & Japanese woodlands.",
+                "tag": "Seclusion",
+                "size": "medium",
+                "icon": "Leaf",
+                "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Alpine Ski-In Chalets",
+                "subtitle": "Warm fireplace suites with private sauna facilities and immediate slope access.",
+                "tag": "Mountain",
+                "size": "small",
+                "icon": "Mountain"
+              },
+              {
+                "title": "Historic Vineyard Manors",
+                "subtitle": "Private wine tasting, estate-grown dinners, and centuries of architecture in Tuscany & Bordeaux.",
+                "tag": "Culinary",
+                "size": "medium",
+                "icon": "Wine",
+                "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-stats",
+          "type": "stats",
+          "variant": "grid",
+          "props": {
+            "title": "Why Discerning Travelers Choose Vesper",
+            "items": [
+              {
+                "value": "48",
+                "label": "Hand-picked countries"
+              },
+              {
+                "value": "100%",
+                "label": "Verified property inspections"
+              },
+              {
+                "value": "24/7",
+                "label": "Dedicated travel concierge"
+              },
+              {
+                "value": "4.96 ★",
+                "label": "Average guest satisfaction rating"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-features",
+          "type": "features",
+          "variant": "grid",
+          "props": {
+            "title": "Seamless Journeys from Planning to Departure",
+            "subtitle": "We elevate every detail so you can immerse yourself in the experience.",
+            "items": [
+              {
+                "icon": "Shield",
+                "title": "100% Inspected Properties",
+                "description": "Every villa and suite is personally visited by our curators to ensure privacy, cleanliness, and premium amenities."
+              },
+              {
+                "icon": "Compass",
+                "title": "Local Experience Design",
+                "description": "Gain access to private chefs, off-hours museum tours, and hidden local guides not listed anywhere online."
+              },
+              {
+                "icon": "Calendar",
+                "title": "Flexible Cancellation",
+                "description": "Life changes. Enjoy hassle-free date alterations and full refunds up to 14 days prior to check-in on most stays."
+              },
+              {
+                "icon": "Sparkles",
+                "title": "Private Aviation & Transfers",
+                "description": "Door-to-door luxury transport, including yacht charters and helicopter airport connections."
+              }
+            ],
+            "label": "The Vesper Difference"
+          }
+        },
+        {
+          "id": "block-testimonials",
+          "type": "testimonials",
+          "variant": "cards",
+          "props": {
+            "title": "Stories from Our Guests",
+            "subtitle": "Read firsthand accounts from members who spent their holidays with us.",
+            "items": [
+              {
+                "name": "Elena Rostova",
+                "role": "Architect & Travel Writer",
+                "quote": "Vesper found us a cliffside villa in Ravello that was completely hidden from tourists. The private chef they arranged was the highlight of our summer.",
+                "rating": 5,
+                "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "name": "Marcus & Sarah Vance",
+                "role": "San Francisco, CA",
+                "quote": "The Kyoto Ryokan recommendation was breathtaking. From the private thermal bath to the morning tea ceremony, everything was flawlessly orchestrated.",
+                "rating": 5,
+                "avatar": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-cta",
+          "type": "cta",
+          "variant": "split",
+          "props": {
+            "headline": "Ready to design your bespoke getaway?",
+            "subheadline": "Speak with a Vesper Travel Specialist today or request a custom itinerary tailored to your preferred dates.",
+            "buttonText": "Request Custom Itinerary"
+          }
+        },
+        {
+          "id": "block-footer",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "VESPER",
+            "copyright": "© 2025 Vesper Escape Technologies Inc. All rights reserved.",
+            "links": [
+              "About Us",
+              "Private Villa Network",
+              "Concierge Portal",
+              "Sustainability Charter",
+              "Press & Media",
+              "Privacy Policy"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-navbar",
+      "type": "navbar",
+      "variant": "default",
+      "props": {
+        "logo": "VESPER",
+        "links": [
+          "Destinations",
+          "Boutique Stays",
+          "Experiences",
+          "Private Charters",
+          "Journal"
+        ],
+        "ctaText": "Book Consultation"
+      }
+    },
+    {
+      "id": "block-hero",
+      "type": "hero",
+      "variant": "split",
+      "props": {
+        "headline": "Unforgettable Stays & Curated Journeys",
+        "subheadline": "Discover handpicked boutique villas, coastal sanctuaries, and alpine retreats across 48 countries with 24/7 personal concierge support.",
+        "primaryCta": "Explore Sanctuaries",
+        "secondaryCta": "Watch Travelogue",
+        "badge": "2025 Summer Collection Out Now",
+        "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+      }
+    },
+    {
+      "id": "block-destinations-grid",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Curated Stays",
+        "title": "Top Destinations for You",
+        "subtitle": "Filter by region, vibe, or amenities to find your ideal private sanctuary.",
+        "items": [
+          {
+            "id": "dest-1",
+            "name": "Villa Mediterranean Crest",
+            "price": "$1,450 / night",
+            "originalPrice": "$1,800",
+            "badge": "Trending",
+            "rating": 4.98,
+            "category": "Amalfi Coast, Italy",
+            "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-2",
+            "name": "Arashiyama Bamboo Pavilion",
+            "price": "$920 / night",
+            "originalPrice": "$1,100",
+            "badge": "Rare Find",
+            "rating": 4.95,
+            "category": "Kyoto, Japan",
+            "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-3",
+            "name": "Matterhorn Peak Chalet",
+            "price": "$2,200 / night",
+            "badge": "Luxury Partner",
+            "rating": 5,
+            "category": "Zermatt, Switzerland",
+            "imageUrl": "https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-4",
+            "name": "Kallisto Sunset Estate",
+            "price": "$1,750 / night",
+            "originalPrice": "$2,000",
+            "badge": "Featured",
+            "rating": 4.92,
+            "category": "Santorini, Greece",
+            "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-5",
+            "name": "Casa Selva Eco Sanctuary",
+            "price": "$680 / night",
+            "rating": 4.89,
+            "category": "Tulum, Mexico",
+            "imageUrl": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "dest-6",
+            "name": "Gion Heritage Ryokan",
+            "price": "$850 / night",
+            "badge": "Michelin Dining",
+            "rating": 4.97,
+            "category": "Kyoto, Japan",
+            "imageUrl": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-bento-collections",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Curated Collections",
+        "title": "Travel Tailored to Your Vibe",
+        "subtitle": "Explore stays categorized by aesthetic, landscape, and personal state of mind.",
+        "items": [
+          {
+            "title": "Cliffside Sea Sanctuaries",
+            "subtitle": "Unobstructed horizon views over azure coastlines in Southern Europe and the Caribbean.",
+            "tag": "Coastal",
+            "size": "large",
+            "icon": "Sun",
+            "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Minimalist Forest Cabins",
+            "subtitle": "Architect-designed timber retreats in quiet Scandinavian & Japanese woodlands.",
+            "tag": "Seclusion",
+            "size": "medium",
+            "icon": "Leaf",
+            "imageUrl": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Alpine Ski-In Chalets",
+            "subtitle": "Warm fireplace suites with private sauna facilities and immediate slope access.",
+            "tag": "Mountain",
+            "size": "small",
+            "icon": "Mountain"
+          },
+          {
+            "title": "Historic Vineyard Manors",
+            "subtitle": "Private wine tasting, estate-grown dinners, and centuries of architecture in Tuscany & Bordeaux.",
+            "tag": "Culinary",
+            "size": "medium",
+            "icon": "Wine",
+            "imageUrl": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-stats",
+      "type": "stats",
+      "variant": "grid",
+      "props": {
+        "title": "Why Discerning Travelers Choose Vesper",
+        "items": [
+          {
+            "value": "48",
+            "label": "Hand-picked countries"
+          },
+          {
+            "value": "100%",
+            "label": "Verified property inspections"
+          },
+          {
+            "value": "24/7",
+            "label": "Dedicated travel concierge"
+          },
+          {
+            "value": "4.96 ★",
+            "label": "Average guest satisfaction rating"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-features",
+      "type": "features",
+      "variant": "grid",
+      "props": {
+        "title": "Seamless Journeys from Planning to Departure",
+        "subtitle": "We elevate every detail so you can immerse yourself in the experience.",
+        "items": [
+          {
+            "icon": "Shield",
+            "title": "100% Inspected Properties",
+            "description": "Every villa and suite is personally visited by our curators to ensure privacy, cleanliness, and premium amenities."
+          },
+          {
+            "icon": "Compass",
+            "title": "Local Experience Design",
+            "description": "Gain access to private chefs, off-hours museum tours, and hidden local guides not listed anywhere online."
+          },
+          {
+            "icon": "Calendar",
+            "title": "Flexible Cancellation",
+            "description": "Life changes. Enjoy hassle-free date alterations and full refunds up to 14 days prior to check-in on most stays."
+          },
+          {
+            "icon": "Sparkles",
+            "title": "Private Aviation & Transfers",
+            "description": "Door-to-door luxury transport, including yacht charters and helicopter airport connections."
+          }
+        ],
+        "label": "The Vesper Difference"
+      }
+    },
+    {
+      "id": "block-testimonials",
+      "type": "testimonials",
+      "variant": "cards",
+      "props": {
+        "title": "Stories from Our Guests",
+        "subtitle": "Read firsthand accounts from members who spent their holidays with us.",
+        "items": [
+          {
+            "name": "Elena Rostova",
+            "role": "Architect & Travel Writer",
+            "quote": "Vesper found us a cliffside villa in Ravello that was completely hidden from tourists. The private chef they arranged was the highlight of our summer.",
+            "rating": 5,
+            "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "name": "Marcus & Sarah Vance",
+            "role": "San Francisco, CA",
+            "quote": "The Kyoto Ryokan recommendation was breathtaking. From the private thermal bath to the morning tea ceremony, everything was flawlessly orchestrated.",
+            "rating": 5,
+            "avatar": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-cta",
+      "type": "cta",
+      "variant": "split",
+      "props": {
+        "headline": "Ready to design your bespoke getaway?",
+        "subheadline": "Speak with a Vesper Travel Specialist today or request a custom itinerary tailored to your preferred dates.",
+        "buttonText": "Request Custom Itinerary"
+      }
+    },
+    {
+      "id": "block-footer",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "VESPER",
+        "copyright": "© 2025 Vesper Escape Technologies Inc. All rights reserved.",
+        "links": [
+          "About Us",
+          "Private Villa Network",
+          "Concierge Portal",
+          "Sustainability Charter",
+          "Press & Media",
+          "Privacy Policy"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FDFBF7",
+    "bg1": "#F6F1E9",
+    "bg2": "#EFE6D8",
+    "bg3": "#E4D6C1",
+    "bg4": "#D4C2A7",
+    "bg5": "#C3AF90",
+    "text0": "#1C1917",
+    "text1": "#44403C",
+    "text2": "#78716C",
+    "text3": "#A8A29E",
+    "accent": "#0D9488",
+    "accentDim": "#0D94881F",
+    "borderDefault": "#E7DFD3",
+    "borderSubtle": "#F0E9DD",
+    "borderHover": "#D6C8B4",
+    "fontSans": "Manrope",
+    "fontDisplay": "Fraunces",
+    "fontMono": "Space Mono",
+    "radius": 12,
+    "radiusLg": 20
+  }
+}

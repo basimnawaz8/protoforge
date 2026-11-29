@@ -1,0 +1,656 @@
+{
+  "name": "Aethel & Co. - Client Portal",
+  "pages": [
+    {
+      "id": "page-client-dashboard",
+      "name": "Wedding Overview",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "block-sidebar",
+          "type": "app-sidebar",
+          "variant": "sidebar",
+          "props": {
+            "appName": "Aethel & Co.",
+            "workspace": "Elena & Julian's Wedding",
+            "items": [
+              {
+                "label": "Overview Dashboard",
+                "icon": "Heart",
+                "active": true
+              },
+              {
+                "label": "Planning Timeline",
+                "icon": "Calendar"
+              },
+              {
+                "label": "Budget Tracker",
+                "icon": "DollarSign"
+              },
+              {
+                "label": "Guest List & RSVPs",
+                "icon": "Users",
+                "badge": "142/180"
+              },
+              {
+                "label": "Vendor Bookings",
+                "icon": "Briefcase"
+              },
+              {
+                "label": "Design & Moodboard",
+                "icon": "Palette"
+              }
+            ],
+            "userName": "Elena Rostova",
+            "userRole": "Bride • Oct 24, 2025"
+          }
+        },
+        {
+          "id": "block-overview-stats",
+          "type": "dashboard-stats",
+          "variant": "cards",
+          "props": {
+            "title": "Elena & Julian's Wedding Portal",
+            "subtitle": "Villa d'Este, Lake Como • Saturday, October 24, 2025",
+            "items": [
+              {
+                "title": "Countdown",
+                "value": "184 Days",
+                "change": "6 months to go",
+                "isPositive": true,
+                "icon": "Clock"
+              },
+              {
+                "title": "Allocated Budget",
+                "value": "$64,200",
+                "change": "75.5% of $85k cap",
+                "isPositive": true,
+                "icon": "Wallet"
+              },
+              {
+                "title": "Guest RSVPs",
+                "value": "142 Confirmed",
+                "change": "82% response rate",
+                "isPositive": true,
+                "icon": "Users"
+              },
+              {
+                "title": "Vendors Booked",
+                "value": "9 of 11",
+                "change": "2 pending contracts",
+                "isPositive": true,
+                "icon": "CheckCircle2"
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-budget-chart",
+          "type": "dashboard-chart",
+          "variant": "bar",
+          "props": {
+            "title": "Budget Breakdown & Expenditure",
+            "subtitle": "Comparing committed allocations against actual payments made",
+            "total": "$64,200 Allocated",
+            "change": "$42,500 Paid to Date",
+            "points": [
+              {
+                "label": "Venue & Catering",
+                "value": 32000,
+                "secondary": 28000
+              },
+              {
+                "label": "Floral & Decor",
+                "value": 12000,
+                "secondary": 5000
+              },
+              {
+                "label": "Photo & Cinema",
+                "value": 9500,
+                "secondary": 9500
+              },
+              {
+                "label": "Music & Live Band",
+                "value": 8500,
+                "secondary": 3500
+              },
+              {
+                "label": "Attire & Beauty",
+                "value": 7500,
+                "secondary": 4000
+              },
+              {
+                "label": "Stationery & Favors",
+                "value": 3500,
+                "secondary": 2000
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-planning-kanban",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Planning Timeline & Action Items",
+            "subtitle": "Milestone checklist curated by lead planner Claire Beauchamp",
+            "columns": [
+              {
+                "id": "col-completed",
+                "title": "Completed Milestones",
+                "cards": [
+                  {
+                    "id": "k-1",
+                    "title": "Secure Villa d'Este Main Terrace & Ballroom",
+                    "description": "Signed rental contract and submitted initial deposit.",
+                    "priority": "urgent",
+                    "tag": "Venue",
+                    "assignee": "Claire B.",
+                    "dueDate": "Jan 15"
+                  },
+                  {
+                    "id": "k-2",
+                    "title": "Retain Lead Photographer (Studio Lumos)",
+                    "description": "Selected 10-hour documentary photo package + Super 8 reel.",
+                    "priority": "high",
+                    "tag": "Media",
+                    "assignee": "Elena",
+                    "dueDate": "Feb 02"
+                  }
+                ]
+              },
+              {
+                "id": "col-in-progress",
+                "title": "Active This Month (May)",
+                "cards": [
+                  {
+                    "id": "k-3",
+                    "title": "Finalize Floral Palette & Table Setup",
+                    "description": "Review garden rose and olive branch arrangements with Fiori di Como.",
+                    "priority": "high",
+                    "tag": "Design",
+                    "assignee": "Claire B.",
+                    "dueDate": "May 10"
+                  },
+                  {
+                    "id": "k-4",
+                    "title": "Tasting Menu & Wine Pairing",
+                    "description": "Private four-course tasting with Executive Chef Giancarlo.",
+                    "priority": "medium",
+                    "tag": "Catering",
+                    "assignee": "Elena & Julian",
+                    "dueDate": "May 22"
+                  },
+                  {
+                    "id": "k-5",
+                    "title": "Mail Letterpress Foil Invitations",
+                    "description": "Custom wax seal stationery suite ready for international dispatch.",
+                    "priority": "urgent",
+                    "tag": "Stationery",
+                    "assignee": "Elena",
+                    "dueDate": "Jun 01"
+                  }
+                ]
+              },
+              {
+                "id": "col-upcoming",
+                "title": "Upcoming (Jun - Aug)",
+                "cards": [
+                  {
+                    "id": "k-6",
+                    "title": "Draft Seating Chart & Place Cards",
+                    "description": "Assign guest tables once final RSVP deadline passes.",
+                    "priority": "medium",
+                    "tag": "Logistics",
+                    "assignee": "Claire B.",
+                    "dueDate": "Aug 15"
+                  },
+                  {
+                    "id": "k-7",
+                    "title": "Bridal Hair & Makeup Trial",
+                    "description": "On-location trial run with Milan Beauty Team.",
+                    "priority": "low",
+                    "tag": "Beauty",
+                    "assignee": "Elena",
+                    "dueDate": "Sep 05"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "block-vendor-table",
+          "type": "data-table",
+          "variant": "default",
+          "props": {
+            "title": "Contracted Vendors & Retainer Schedule",
+            "subtitle": "Overview of payment commitments, balances, and direct contacts",
+            "rows": [
+              {
+                "id": "v-1",
+                "name": "Villa d'Este Event Grounds",
+                "subtitle": "Venue Hire & Catering Base",
+                "category": "Venue",
+                "status": "completed",
+                "date": "Jan 15, 2025",
+                "amount": "$32,000"
+              },
+              {
+                "id": "v-2",
+                "name": "Studio Lumos Photography",
+                "subtitle": "Full Day & Drone Coverage",
+                "category": "Photography",
+                "status": "completed",
+                "date": "Feb 02, 2025",
+                "amount": "$9,500"
+              },
+              {
+                "id": "v-3",
+                "name": "Fiori di Como Floral Art",
+                "subtitle": "Ceremony Arch & Tablescapes",
+                "category": "Floral",
+                "status": "active",
+                "date": "Jun 15, 2025",
+                "amount": "$12,000"
+              },
+              {
+                "id": "v-4",
+                "name": "Milano String Quartet & Jazz Band",
+                "subtitle": "Ceremony & Reception Music",
+                "category": "Music",
+                "status": "pending",
+                "date": "Jul 01, 2025",
+                "amount": "$8,500"
+              },
+              {
+                "id": "v-5",
+                "name": "Dolce Italia Patisserie",
+                "subtitle": "4-Tiered Wedding Cake & Gelato Bar",
+                "category": "Catering",
+                "status": "pending",
+                "date": "Aug 10, 2025",
+                "amount": "$3,500"
+              }
+            ],
+            "columns": [
+              "Vendor Name",
+              "Category",
+              "Status",
+              "Next Due Date",
+              "Total Contract"
+            ]
+          }
+        },
+        {
+          "id": "block-bento-quick-info",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Quick Reference",
+            "title": "Key Event Details & Concierge",
+            "subtitle": "Essential Information at a Glance for Elena & Julian",
+            "items": [
+              {
+                "title": "Villa d'Este, Lake Como",
+                "subtitle": "Via Regina 40, 22012 Cernobbio CO, Italy • Ceremony starts 4:00 PM CET",
+                "tag": "Venue Location",
+                "size": "large",
+                "icon": "MapPin",
+                "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Lead Planner Concierge",
+                "subtitle": "Claire Beauchamp • claire@aethelweddings.com • +39 031 200 491",
+                "tag": "Direct Line",
+                "size": "medium",
+                "icon": "Phone"
+              },
+              {
+                "title": "RSVP Countdown",
+                "subtitle": "142 Attending • 18 Declined • 20 Pending (Cutoff: Aug 1)",
+                "tag": "Guest Status",
+                "size": "small",
+                "icon": "Users"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "block-sidebar",
+      "type": "app-sidebar",
+      "variant": "sidebar",
+      "props": {
+        "appName": "Aethel & Co.",
+        "workspace": "Elena & Julian's Wedding",
+        "items": [
+          {
+            "label": "Overview Dashboard",
+            "icon": "Heart",
+            "active": true
+          },
+          {
+            "label": "Planning Timeline",
+            "icon": "Calendar"
+          },
+          {
+            "label": "Budget Tracker",
+            "icon": "DollarSign"
+          },
+          {
+            "label": "Guest List & RSVPs",
+            "icon": "Users",
+            "badge": "142/180"
+          },
+          {
+            "label": "Vendor Bookings",
+            "icon": "Briefcase"
+          },
+          {
+            "label": "Design & Moodboard",
+            "icon": "Palette"
+          }
+        ],
+        "userName": "Elena Rostova",
+        "userRole": "Bride • Oct 24, 2025"
+      }
+    },
+    {
+      "id": "block-overview-stats",
+      "type": "dashboard-stats",
+      "variant": "cards",
+      "props": {
+        "title": "Elena & Julian's Wedding Portal",
+        "subtitle": "Villa d'Este, Lake Como • Saturday, October 24, 2025",
+        "items": [
+          {
+            "title": "Countdown",
+            "value": "184 Days",
+            "change": "6 months to go",
+            "isPositive": true,
+            "icon": "Clock"
+          },
+          {
+            "title": "Allocated Budget",
+            "value": "$64,200",
+            "change": "75.5% of $85k cap",
+            "isPositive": true,
+            "icon": "Wallet"
+          },
+          {
+            "title": "Guest RSVPs",
+            "value": "142 Confirmed",
+            "change": "82% response rate",
+            "isPositive": true,
+            "icon": "Users"
+          },
+          {
+            "title": "Vendors Booked",
+            "value": "9 of 11",
+            "change": "2 pending contracts",
+            "isPositive": true,
+            "icon": "CheckCircle2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-budget-chart",
+      "type": "dashboard-chart",
+      "variant": "bar",
+      "props": {
+        "title": "Budget Breakdown & Expenditure",
+        "subtitle": "Comparing committed allocations against actual payments made",
+        "total": "$64,200 Allocated",
+        "change": "$42,500 Paid to Date",
+        "points": [
+          {
+            "label": "Venue & Catering",
+            "value": 32000,
+            "secondary": 28000
+          },
+          {
+            "label": "Floral & Decor",
+            "value": 12000,
+            "secondary": 5000
+          },
+          {
+            "label": "Photo & Cinema",
+            "value": 9500,
+            "secondary": 9500
+          },
+          {
+            "label": "Music & Live Band",
+            "value": 8500,
+            "secondary": 3500
+          },
+          {
+            "label": "Attire & Beauty",
+            "value": 7500,
+            "secondary": 4000
+          },
+          {
+            "label": "Stationery & Favors",
+            "value": 3500,
+            "secondary": 2000
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-planning-kanban",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Planning Timeline & Action Items",
+        "subtitle": "Milestone checklist curated by lead planner Claire Beauchamp",
+        "columns": [
+          {
+            "id": "col-completed",
+            "title": "Completed Milestones",
+            "cards": [
+              {
+                "id": "k-1",
+                "title": "Secure Villa d'Este Main Terrace & Ballroom",
+                "description": "Signed rental contract and submitted initial deposit.",
+                "priority": "urgent",
+                "tag": "Venue",
+                "assignee": "Claire B.",
+                "dueDate": "Jan 15"
+              },
+              {
+                "id": "k-2",
+                "title": "Retain Lead Photographer (Studio Lumos)",
+                "description": "Selected 10-hour documentary photo package + Super 8 reel.",
+                "priority": "high",
+                "tag": "Media",
+                "assignee": "Elena",
+                "dueDate": "Feb 02"
+              }
+            ]
+          },
+          {
+            "id": "col-in-progress",
+            "title": "Active This Month (May)",
+            "cards": [
+              {
+                "id": "k-3",
+                "title": "Finalize Floral Palette & Table Setup",
+                "description": "Review garden rose and olive branch arrangements with Fiori di Como.",
+                "priority": "high",
+                "tag": "Design",
+                "assignee": "Claire B.",
+                "dueDate": "May 10"
+              },
+              {
+                "id": "k-4",
+                "title": "Tasting Menu & Wine Pairing",
+                "description": "Private four-course tasting with Executive Chef Giancarlo.",
+                "priority": "medium",
+                "tag": "Catering",
+                "assignee": "Elena & Julian",
+                "dueDate": "May 22"
+              },
+              {
+                "id": "k-5",
+                "title": "Mail Letterpress Foil Invitations",
+                "description": "Custom wax seal stationery suite ready for international dispatch.",
+                "priority": "urgent",
+                "tag": "Stationery",
+                "assignee": "Elena",
+                "dueDate": "Jun 01"
+              }
+            ]
+          },
+          {
+            "id": "col-upcoming",
+            "title": "Upcoming (Jun - Aug)",
+            "cards": [
+              {
+                "id": "k-6",
+                "title": "Draft Seating Chart & Place Cards",
+                "description": "Assign guest tables once final RSVP deadline passes.",
+                "priority": "medium",
+                "tag": "Logistics",
+                "assignee": "Claire B.",
+                "dueDate": "Aug 15"
+              },
+              {
+                "id": "k-7",
+                "title": "Bridal Hair & Makeup Trial",
+                "description": "On-location trial run with Milan Beauty Team.",
+                "priority": "low",
+                "tag": "Beauty",
+                "assignee": "Elena",
+                "dueDate": "Sep 05"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "block-vendor-table",
+      "type": "data-table",
+      "variant": "default",
+      "props": {
+        "title": "Contracted Vendors & Retainer Schedule",
+        "subtitle": "Overview of payment commitments, balances, and direct contacts",
+        "rows": [
+          {
+            "id": "v-1",
+            "name": "Villa d'Este Event Grounds",
+            "subtitle": "Venue Hire & Catering Base",
+            "category": "Venue",
+            "status": "completed",
+            "date": "Jan 15, 2025",
+            "amount": "$32,000"
+          },
+          {
+            "id": "v-2",
+            "name": "Studio Lumos Photography",
+            "subtitle": "Full Day & Drone Coverage",
+            "category": "Photography",
+            "status": "completed",
+            "date": "Feb 02, 2025",
+            "amount": "$9,500"
+          },
+          {
+            "id": "v-3",
+            "name": "Fiori di Como Floral Art",
+            "subtitle": "Ceremony Arch & Tablescapes",
+            "category": "Floral",
+            "status": "active",
+            "date": "Jun 15, 2025",
+            "amount": "$12,000"
+          },
+          {
+            "id": "v-4",
+            "name": "Milano String Quartet & Jazz Band",
+            "subtitle": "Ceremony & Reception Music",
+            "category": "Music",
+            "status": "pending",
+            "date": "Jul 01, 2025",
+            "amount": "$8,500"
+          },
+          {
+            "id": "v-5",
+            "name": "Dolce Italia Patisserie",
+            "subtitle": "4-Tiered Wedding Cake & Gelato Bar",
+            "category": "Catering",
+            "status": "pending",
+            "date": "Aug 10, 2025",
+            "amount": "$3,500"
+          }
+        ],
+        "columns": [
+          "Vendor Name",
+          "Category",
+          "Status",
+          "Next Due Date",
+          "Total Contract"
+        ]
+      }
+    },
+    {
+      "id": "block-bento-quick-info",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Quick Reference",
+        "title": "Key Event Details & Concierge",
+        "subtitle": "Essential Information at a Glance for Elena & Julian",
+        "items": [
+          {
+            "title": "Villa d'Este, Lake Como",
+            "subtitle": "Via Regina 40, 22012 Cernobbio CO, Italy • Ceremony starts 4:00 PM CET",
+            "tag": "Venue Location",
+            "size": "large",
+            "icon": "MapPin",
+            "imageUrl": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Lead Planner Concierge",
+            "subtitle": "Claire Beauchamp • claire@aethelweddings.com • +39 031 200 491",
+            "tag": "Direct Line",
+            "size": "medium",
+            "icon": "Phone"
+          },
+          {
+            "title": "RSVP Countdown",
+            "subtitle": "142 Attending • 18 Declined • 20 Pending (Cutoff: Aug 1)",
+            "tag": "Guest Status",
+            "size": "small",
+            "icon": "Users"
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FAF7F2",
+    "bg1": "#F4EFEA",
+    "bg2": "#FFFFFF",
+    "bg3": "#EFE6DE",
+    "bg4": "#E5D9CE",
+    "bg5": "#D9C7B8",
+    "text0": "#2C2523",
+    "text1": "#544944",
+    "text2": "#7D7069",
+    "text3": "#A3958D",
+    "accent": "#B86B53",
+    "accentDim": "#F2E3DF",
+    "borderDefault": "#E8DEC",
+    "borderSubtle": "#F0E7DF",
+    "borderHover": "#D6C7B9",
+    "fontSans": "Outfit",
+    "fontDisplay": "Cormorant Garamond",
+    "fontMono": "Space Mono",
+    "radius": 12,
+    "radiusLg": 16
+  }
+}

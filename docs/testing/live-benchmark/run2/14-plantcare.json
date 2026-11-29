@@ -1,0 +1,322 @@
+{
+  "name": "Verdant - Plant Care Companion",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "My Garden",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-tabs",
+          "type": "app-sidebar",
+          "variant": "bottom-tabs",
+          "props": {
+            "appName": "Verdant",
+            "workspace": "Production Workspace",
+            "items": [
+              {
+                "label": "Garden",
+                "icon": "Leaf",
+                "active": true
+              },
+              {
+                "label": "Diagnose",
+                "icon": "Camera"
+              },
+              {
+                "label": "Tasks",
+                "icon": "ListTodo",
+                "badge": "3"
+              },
+              {
+                "label": "Explore",
+                "icon": "Search"
+              },
+              {
+                "label": "Profile",
+                "icon": "User"
+              }
+            ],
+            "userName": "Sarah Chen",
+            "userRole": "Lead Architect"
+          }
+        },
+        {
+          "id": "garden-overview",
+          "type": "dashboard-stats",
+          "variant": "compact",
+          "props": {
+            "title": "Garden Health",
+            "subtitle": "Real-time performance indicators",
+            "items": [
+              {
+                "title": "Plants",
+                "value": "14",
+                "icon": "Leaf"
+              },
+              {
+                "title": "Alerts",
+                "value": "2",
+                "icon": "Bell",
+                "isPositive": false
+              },
+              {
+                "title": "Growth",
+                "value": "84%",
+                "change": "+4%",
+                "isPositive": true,
+                "icon": "TrendingUp"
+              }
+            ]
+          }
+        },
+        {
+          "id": "diagnostic-cta",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Architecture",
+            "title": "Quick Actions",
+            "subtitle": "Discover modular components crafted for peak performance.",
+            "items": [
+              {
+                "title": "AI Leaf Diagnosis",
+                "subtitle": "Scan yellow or brown leaves to identify pests or nutrient deficiencies instantly.",
+                "tag": "New Feature",
+                "size": "large",
+                "icon": "Sparkles",
+                "imageUrl": "https://images.unsplash.com/photo-1545239351-ef35f43d514b?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Light Meter",
+                "subtitle": "Measure LUX levels",
+                "size": "small",
+                "icon": "Sun"
+              },
+              {
+                "title": "Watering Log",
+                "subtitle": "Check history",
+                "size": "small",
+                "icon": "Calendar"
+              }
+            ]
+          }
+        },
+        {
+          "id": "care-tasks",
+          "type": "kanban-board",
+          "variant": "default",
+          "props": {
+            "title": "Today's Routine",
+            "subtitle": "3 tasks remaining for optimal hydration",
+            "columns": [
+              {
+                "id": "todo",
+                "title": "Pending",
+                "cards": [
+                  {
+                    "id": "task-1",
+                    "title": "Water Monstera Deliciosa",
+                    "description": "Top soil is dry. Use 500ml filtered water.",
+                    "priority": "high",
+                    "tag": "Hydration",
+                    "dueDate": "Before 11:00 AM"
+                  },
+                  {
+                    "id": "task-2",
+                    "title": "Mist Boston Fern",
+                    "description": "Maintain 60% humidity.",
+                    "priority": "medium",
+                    "tag": "Mist",
+                    "dueDate": "Morning"
+                  }
+                ]
+              },
+              {
+                "id": "done",
+                "title": "Completed",
+                "cards": [
+                  {
+                    "id": "task-3",
+                    "title": "Fertilize Fiddle Leaf Fig",
+                    "description": "Applied organic NPK 10-10-10.",
+                    "priority": "low",
+                    "tag": "Nutrition",
+                    "dueDate": "Done"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-tabs",
+      "type": "app-sidebar",
+      "variant": "bottom-tabs",
+      "props": {
+        "appName": "Verdant",
+        "workspace": "Production Workspace",
+        "items": [
+          {
+            "label": "Garden",
+            "icon": "Leaf",
+            "active": true
+          },
+          {
+            "label": "Diagnose",
+            "icon": "Camera"
+          },
+          {
+            "label": "Tasks",
+            "icon": "ListTodo",
+            "badge": "3"
+          },
+          {
+            "label": "Explore",
+            "icon": "Search"
+          },
+          {
+            "label": "Profile",
+            "icon": "User"
+          }
+        ],
+        "userName": "Sarah Chen",
+        "userRole": "Lead Architect"
+      }
+    },
+    {
+      "id": "garden-overview",
+      "type": "dashboard-stats",
+      "variant": "compact",
+      "props": {
+        "title": "Garden Health",
+        "subtitle": "Real-time performance indicators",
+        "items": [
+          {
+            "title": "Plants",
+            "value": "14",
+            "icon": "Leaf"
+          },
+          {
+            "title": "Alerts",
+            "value": "2",
+            "icon": "Bell",
+            "isPositive": false
+          },
+          {
+            "title": "Growth",
+            "value": "84%",
+            "change": "+4%",
+            "isPositive": true,
+            "icon": "TrendingUp"
+          }
+        ]
+      }
+    },
+    {
+      "id": "diagnostic-cta",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Architecture",
+        "title": "Quick Actions",
+        "subtitle": "Discover modular components crafted for peak performance.",
+        "items": [
+          {
+            "title": "AI Leaf Diagnosis",
+            "subtitle": "Scan yellow or brown leaves to identify pests or nutrient deficiencies instantly.",
+            "tag": "New Feature",
+            "size": "large",
+            "icon": "Sparkles",
+            "imageUrl": "https://images.unsplash.com/photo-1545239351-ef35f43d514b?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Light Meter",
+            "subtitle": "Measure LUX levels",
+            "size": "small",
+            "icon": "Sun"
+          },
+          {
+            "title": "Watering Log",
+            "subtitle": "Check history",
+            "size": "small",
+            "icon": "Calendar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "care-tasks",
+      "type": "kanban-board",
+      "variant": "default",
+      "props": {
+        "title": "Today's Routine",
+        "subtitle": "3 tasks remaining for optimal hydration",
+        "columns": [
+          {
+            "id": "todo",
+            "title": "Pending",
+            "cards": [
+              {
+                "id": "task-1",
+                "title": "Water Monstera Deliciosa",
+                "description": "Top soil is dry. Use 500ml filtered water.",
+                "priority": "high",
+                "tag": "Hydration",
+                "dueDate": "Before 11:00 AM"
+              },
+              {
+                "id": "task-2",
+                "title": "Mist Boston Fern",
+                "description": "Maintain 60% humidity.",
+                "priority": "medium",
+                "tag": "Mist",
+                "dueDate": "Morning"
+              }
+            ]
+          },
+          {
+            "id": "done",
+            "title": "Completed",
+            "cards": [
+              {
+                "id": "task-3",
+                "title": "Fertilize Fiddle Leaf Fig",
+                "description": "Applied organic NPK 10-10-10.",
+                "priority": "low",
+                "tag": "Nutrition",
+                "dueDate": "Done"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FDFCFB",
+    "bg1": "#F7F5F2",
+    "bg2": "#EFEDE8",
+    "bg3": "#E5E2DB",
+    "bg4": "#DBD7CE",
+    "bg5": "#D1CDC1",
+    "text0": "#1A1C19",
+    "text1": "#3D413B",
+    "text2": "#5E635A",
+    "text3": "#8F9489",
+    "accent": "#2D4F1E",
+    "accentDim": "#E9F2E6",
+    "borderDefault": "#E2E4E0",
+    "borderSubtle": "#EEEFEF",
+    "borderHover": "#C5C9C1",
+    "fontSans": "Outfit",
+    "fontDisplay": "Fraunces",
+    "fontMono": "Space Mono",
+    "radius": 16,
+    "radiusLg": 24
+  }
+}

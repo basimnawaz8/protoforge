@@ -3,6 +3,7 @@ import { blockMetadata } from '@/lib/block-metadata'
 
 const VALID_BLOCK_TYPES = new Set<string>(blockMetadata.map((b) => b.type))
 const VARIANT_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, new Set(b.variants)]))
+const OPTIONAL_COPY_KEYS = ['label', 'subtitle', 'subheadline', 'badge', 'socialProof', 'secondaryCta', 'tag']
 const DEFAULT_PROPS_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, b.defaultProps]))
 
 export interface ValidationReport {
@@ -164,7 +165,17 @@ function sanitizeBlock(rawBlock: unknown, index: number): { block: BlockConfig; 
   const defaultProps = DEFAULT_PROPS_MAP[type] || {}
   const rawProps = b.props && typeof b.props === 'object' ? (b.props as Record<string, unknown>) : {}
 
+  // When the AI supplied its own content, do not fill optional decorative
+  // copy (eyebrow labels, subtitles, badges) from the block's sample defaults;
+  // that leaked generic filler like "Discover modular components..." into
+  // unrelated designs.
+  const aiProvided = Object.keys(rawProps).length > 0
   const mergedProps: Record<string, unknown> = { ...defaultProps }
+  if (aiProvided) {
+    for (const k of OPTIONAL_COPY_KEYS) {
+      if (!(k in rawProps) && typeof mergedProps[k] === 'string') delete mergedProps[k]
+    }
+  }
   for (const [key, value] of Object.entries(rawProps)) {
     const coerced = key in defaultProps ? coerceToShape(defaultProps[key], value) : { value, changed: false }
     mergedProps[key] = coerced.value

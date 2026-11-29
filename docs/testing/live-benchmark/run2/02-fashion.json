@@ -1,0 +1,348 @@
+{
+  "name": "Aurelia Atelier - Premium Fashion",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "Editorial Home",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "centered",
+          "props": {
+            "logo": "AURELIA",
+            "links": [
+              "Collections",
+              "The Atelier",
+              "Journal",
+              "Bespoke"
+            ],
+            "ctaText": "Shop Now"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "minimal",
+          "props": {
+            "headline": "The Poetry of Form",
+            "subheadline": "A curated collection of architectural silhouettes and hand-woven silks designed for the modern woman.",
+            "primaryCta": "Explore Collection",
+            "secondaryCta": "View Lookbook",
+            "badge": "Spring/Summer 2024",
+            "heroImage": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "editorial-bento",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "The Narrative",
+            "title": "Crafted with Intention",
+            "subtitle": "Discover the intersection of traditional craftsmanship and avant-garde design.",
+            "items": [
+              {
+                "title": "The Silk Room",
+                "subtitle": "Raw materials sourced from heritage mills.",
+                "tag": "Process",
+                "size": "large",
+                "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "title": "Sartorial Precision",
+                "tag": "Design",
+                "size": "small",
+                "icon": "Ruler"
+              },
+              {
+                "title": "Atelier Portraits",
+                "tag": "Heritage",
+                "size": "medium",
+                "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "catalog-1",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Curated Essentials",
+            "title": "Selected Pieces",
+            "subtitle": "Timeless silhouettes crafted from ethically sourced premium materials.",
+            "items": [
+              {
+                "id": "p1",
+                "name": "Draped Organza Blouse",
+                "price": "$480",
+                "category": "Tops",
+                "imageUrl": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+                "rating": 5
+              },
+              {
+                "id": "p2",
+                "name": "Sculpted Wool Trousers",
+                "price": "$620",
+                "category": "Bottoms",
+                "imageUrl": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80",
+                "badge": "Limited Edition"
+              },
+              {
+                "id": "p3",
+                "name": "The Aurelia Heel",
+                "price": "$850",
+                "category": "Footwear",
+                "imageUrl": "https://images.unsplash.com/photo-1512374382149-4332c6c02151?auto=format&fit=crop&w=600&q=80"
+              },
+              {
+                "id": "p4",
+                "name": "Hand-stitched Silk Scarf",
+                "price": "$210",
+                "category": "Accessories",
+                "imageUrl": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "atelier-features",
+          "type": "features",
+          "variant": "list",
+          "props": {
+            "title": "The Aurelia Experience",
+            "subtitle": "Everything you need",
+            "items": [
+              {
+                "icon": "Gem",
+                "title": "Bespoke Tailoring",
+                "description": "Customized fittings available at our London and Paris ateliers."
+              },
+              {
+                "icon": "Truck",
+                "title": "White Glove Delivery",
+                "description": "Complimentary carbon-neutral shipping on all international orders."
+              },
+              {
+                "icon": "Shield",
+                "title": "Lifetime Care",
+                "description": "Our archival restoration service ensures your pieces last generations."
+              }
+            ],
+            "label": "Service"
+          }
+        },
+        {
+          "id": "newsletter-1",
+          "type": "newsletter",
+          "variant": "simple",
+          "props": {
+            "title": "The Journal",
+            "subtitle": "Subscribe for early access to seasonal collections and atelier stories.",
+            "buttonText": "Join the Circle",
+            "socialProof": "Join 15,000 global collectors."
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "AURELIA",
+            "copyright": "© 2024 Aurelia Atelier. All rights reserved.",
+            "links": [
+              "Sustainability",
+              "Privacy Policy",
+              "Store Locator",
+              "Contact",
+              "Instagram",
+              "Pinterest"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "centered",
+      "props": {
+        "logo": "AURELIA",
+        "links": [
+          "Collections",
+          "The Atelier",
+          "Journal",
+          "Bespoke"
+        ],
+        "ctaText": "Shop Now"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "minimal",
+      "props": {
+        "headline": "The Poetry of Form",
+        "subheadline": "A curated collection of architectural silhouettes and hand-woven silks designed for the modern woman.",
+        "primaryCta": "Explore Collection",
+        "secondaryCta": "View Lookbook",
+        "badge": "Spring/Summer 2024",
+        "heroImage": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "editorial-bento",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "The Narrative",
+        "title": "Crafted with Intention",
+        "subtitle": "Discover the intersection of traditional craftsmanship and avant-garde design.",
+        "items": [
+          {
+            "title": "The Silk Room",
+            "subtitle": "Raw materials sourced from heritage mills.",
+            "tag": "Process",
+            "size": "large",
+            "imageUrl": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "title": "Sartorial Precision",
+            "tag": "Design",
+            "size": "small",
+            "icon": "Ruler"
+          },
+          {
+            "title": "Atelier Portraits",
+            "tag": "Heritage",
+            "size": "medium",
+            "imageUrl": "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "catalog-1",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Curated Essentials",
+        "title": "Selected Pieces",
+        "subtitle": "Timeless silhouettes crafted from ethically sourced premium materials.",
+        "items": [
+          {
+            "id": "p1",
+            "name": "Draped Organza Blouse",
+            "price": "$480",
+            "category": "Tops",
+            "imageUrl": "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=600&q=80",
+            "rating": 5
+          },
+          {
+            "id": "p2",
+            "name": "Sculpted Wool Trousers",
+            "price": "$620",
+            "category": "Bottoms",
+            "imageUrl": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=600&q=80",
+            "badge": "Limited Edition"
+          },
+          {
+            "id": "p3",
+            "name": "The Aurelia Heel",
+            "price": "$850",
+            "category": "Footwear",
+            "imageUrl": "https://images.unsplash.com/photo-1512374382149-4332c6c02151?auto=format&fit=crop&w=600&q=80"
+          },
+          {
+            "id": "p4",
+            "name": "Hand-stitched Silk Scarf",
+            "price": "$210",
+            "category": "Accessories",
+            "imageUrl": "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=600&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "atelier-features",
+      "type": "features",
+      "variant": "list",
+      "props": {
+        "title": "The Aurelia Experience",
+        "subtitle": "Everything you need",
+        "items": [
+          {
+            "icon": "Gem",
+            "title": "Bespoke Tailoring",
+            "description": "Customized fittings available at our London and Paris ateliers."
+          },
+          {
+            "icon": "Truck",
+            "title": "White Glove Delivery",
+            "description": "Complimentary carbon-neutral shipping on all international orders."
+          },
+          {
+            "icon": "Shield",
+            "title": "Lifetime Care",
+            "description": "Our archival restoration service ensures your pieces last generations."
+          }
+        ],
+        "label": "Service"
+      }
+    },
+    {
+      "id": "newsletter-1",
+      "type": "newsletter",
+      "variant": "simple",
+      "props": {
+        "title": "The Journal",
+        "subtitle": "Subscribe for early access to seasonal collections and atelier stories.",
+        "buttonText": "Join the Circle",
+        "socialProof": "Join 15,000 global collectors."
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "AURELIA",
+        "copyright": "© 2024 Aurelia Atelier. All rights reserved.",
+        "links": [
+          "Sustainability",
+          "Privacy Policy",
+          "Store Locator",
+          "Contact",
+          "Instagram",
+          "Pinterest"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#FDFCFB",
+    "bg1": "#F7F3EF",
+    "bg2": "#F0EBE5",
+    "bg3": "#E9E3DB",
+    "bg4": "#E2DBD1",
+    "bg5": "#DBD3C7",
+    "text0": "#1C1917",
+    "text1": "#44403C",
+    "text2": "#78716C",
+    "text3": "#A8A29E",
+    "accent": "#9E896A",
+    "accentDim": "#C4B59E",
+    "borderDefault": "#E7E5E4",
+    "borderSubtle": "#F5F5F4",
+    "borderHover": "#D6D3D1",
+    "fontSans": "Outfit",
+    "fontDisplay": "Cormorant Garamond",
+    "fontMono": "Space Mono",
+    "radius": 2,
+    "radiusLg": 4
+  }
+}
