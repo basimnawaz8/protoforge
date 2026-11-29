@@ -13,7 +13,8 @@ interface FieldDef {
 const blockFields: Partial<Record<BlockType, { sections: { title: string; fields: FieldDef[] }[] }>> = {
   navbar: {
     sections: [
-      {\n        title: 'Content',
+      {
+        title: 'Content',
         fields: [
           { key: 'logo', label: 'Logo Text', type: 'text' },
           { key: 'logoImage', label: 'Logo Image URL', type: 'text' },

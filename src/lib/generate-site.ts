@@ -1,4 +1,4 @@
-import type { BlockConfig } from '@/blocks/types'
+import type { SiteConfig } from '@/blocks/types'
 import { generateSiteConfig as generateFromEngine, type GenerationOutcome, analyzePromptDomain } from '@/lib/ai-design-engine'
 export { analyzePromptDomain }
 
