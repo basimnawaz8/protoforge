@@ -117,3 +117,16 @@ test('AI edit of a selected block applies the server response', async ({ page })
   await ask.press('Enter')
   await expect(region.getByText('Late-Night Listening Sessions')).toBeVisible({ timeout: 20_000 })
 })
+
+test('canvas uses the theme fonts: display font for headings, body font for text', async ({ page }) => {
+  await mockApi(page, { generate: fixture('vinyl-landing') })
+  await generate(page, 'A landing page for a vinyl record shop')
+  const region = canvas(page)
+  const heading = region.getByText('Analog Soul in a Digital World')
+  await expect(heading).toBeVisible({ timeout: 20_000 })
+
+  const headingFont = await heading.evaluate((el) => getComputedStyle(el).fontFamily)
+  const bodyFont = await region.locator('p').first().evaluate((el) => getComputedStyle(el).fontFamily)
+  expect(headingFont).toContain('Bricolage Grotesque')
+  expect(bodyFont).toContain('Inter')
+})

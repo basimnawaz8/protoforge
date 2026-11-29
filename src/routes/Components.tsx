@@ -132,8 +132,8 @@ export function Components() {
               {/* Mini preview */}
               <div className="h-[140px] bg-bg-2 overflow-hidden relative">
                 <div
-                  className="origin-top-left pointer-events-none"
-                  style={{ transform: 'scale(0.3)', width: '333%', height: '333%', ...cssVars, color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)' } as React.CSSProperties}
+                  className="themed-canvas origin-top-left pointer-events-none"
+                  style={{ transform: 'scale(0.3)', width: '333%', height: '333%', ...cssVars, fontFamily: 'var(--font-sans)', color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)' } as React.CSSProperties}
                 >
                   <RenderBlock block={previewBlock} />
                 </div>
