@@ -359,6 +359,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
           <label className="block text-[11.5px] text-text-2 mb-1 font-medium">{field.label}</label>
           <input
             type="text"
+            aria-label={field.label}
             value={String(value || '')}
             onChange={(e) => onChange(e.target.value)}
             className="w-full px-2 py-1.5 rounded border border-border-default bg-bg-2 text-text-0 text-xs outline-none focus:border-indigo-500"
@@ -371,6 +372,7 @@ function PropertyField({ field, block }: { field: FieldDef; block: BlockConfig }
         <div className="mb-2.5">
           <label className="block text-[11.5px] text-text-2 mb-1 font-medium">{field.label}</label>
           <textarea
+            aria-label={field.label}
             value={String(value || '')}
             onChange={(e) => onChange(e.target.value)}
             rows={3}

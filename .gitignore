@@ -31,3 +31,6 @@ WORKPLAN-*.md
 .env
 .env.local
 .env.*.local
+
+# Playwright
+playwright-report/

@@ -1,0 +1,360 @@
+{
+  "name": "Groove & Needle Vinyl Shop",
+  "pages": [
+    {
+      "id": "page-home",
+      "name": "The Shop",
+      "path": "/",
+      "blocks": [
+        {
+          "id": "nav-1",
+          "type": "navbar",
+          "variant": "default",
+          "props": {
+            "logo": "Groove & Needle",
+            "links": [
+              "New Arrivals",
+              "Listening Sessions",
+              "Crates",
+              "Our Story"
+            ],
+            "ctaText": "Shop Online"
+          }
+        },
+        {
+          "id": "hero-1",
+          "type": "hero",
+          "variant": "minimal",
+          "props": {
+            "headline": "Analog Soul in a Digital World",
+            "subheadline": "A sanctuary for crate diggers and audiophiles. Hand-picked vinyl, rare pressings, and weekend listening sessions that bring the community together.",
+            "primaryCta": "Browse Collection",
+            "secondaryCta": "View Sessions",
+            "badge": "Est. 2014 • Austin, TX",
+            "heroImage": "https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=80"
+          }
+        },
+        {
+          "id": "products-1",
+          "type": "product-grid",
+          "variant": "default",
+          "props": {
+            "label": "Staff Picks",
+            "title": "Fresh on the Shelves",
+            "subtitle": "Our curators' favorite new releases and essential reissues.",
+            "items": [
+              {
+                "id": "lp-1",
+                "name": "Kind of Blue (Legacy Edition)",
+                "price": "$34.00",
+                "category": "Jazz",
+                "rating": 5,
+                "imageUrl": "https://images.unsplash.com/photo-1539375665275-f9ad415ef9ac?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "lp-2",
+                "name": "Discovery (Daft Punk Tribute)",
+                "price": "$28.00",
+                "badge": "Restock",
+                "category": "Electronic",
+                "rating": 4.8,
+                "imageUrl": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "lp-3",
+                "name": "A Love Supreme",
+                "price": "$42.00",
+                "category": "Jazz",
+                "rating": 5,
+                "imageUrl": "https://images.unsplash.com/photo-1542204172-55bb33e27765?auto=format&fit=crop&w=800&q=80"
+              },
+              {
+                "id": "lp-4",
+                "name": "London Calling",
+                "price": "$31.00",
+                "category": "Punk Rock",
+                "rating": 4.9,
+                "imageUrl": "https://images.unsplash.com/photo-1514890547357-a9ee2887ad85?auto=format&fit=crop&w=800&q=80"
+              }
+            ]
+          }
+        },
+        {
+          "id": "sessions-1",
+          "type": "bento-grid",
+          "variant": "default",
+          "props": {
+            "label": "Community",
+            "title": "The Listening Sessions",
+            "subtitle": "Join us every Saturday and Sunday for immersive high-fidelity playback of classic albums.",
+            "items": [
+              {
+                "title": "Pure Analog Sound",
+                "subtitle": "Experience music through our custom-built tube amplifiers and Klipschorn speakers.",
+                "tag": "The Gear",
+                "size": "large",
+                "icon": "Music"
+              },
+              {
+                "title": "Local Roasts",
+                "subtitle": "Complement your listening with pour-over coffee from our neighbors at Merit.",
+                "tag": "Hospitality",
+                "size": "small",
+                "icon": "Coffee"
+              },
+              {
+                "title": "Deep Cuts Only",
+                "subtitle": "Guest curators dive into B-sides and rare live bootlegs.",
+                "tag": "Curation",
+                "size": "medium",
+                "icon": "Disc"
+              },
+              {
+                "title": "Member Pre-sales",
+                "subtitle": "Get early access to session tickets and rare crate drops.",
+                "tag": "Loyalty",
+                "size": "small",
+                "icon": "Ticket"
+              }
+            ]
+          }
+        },
+        {
+          "id": "gallery-1",
+          "type": "gallery",
+          "variant": "masonry",
+          "props": {
+            "title": "Inside the Shop",
+            "images": [
+              {
+                "src": "https://images.unsplash.com/photo-1552528701-f1118ed3659a?auto=format&fit=crop&w=800&q=80",
+                "caption": "The main floor stacks"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1560008511-11c63416e52d?auto=format&fit=crop&w=800&q=80",
+                "caption": "Testing station 01"
+              },
+              {
+                "src": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80",
+                "caption": "Saturday session crowd"
+              }
+            ]
+          }
+        },
+        {
+          "id": "newsletter-1",
+          "type": "newsletter",
+          "variant": "simple",
+          "props": {
+            "title": "Join the Inner Circle",
+            "subtitle": "Weekly updates on new stock, session schedules, and exclusive member discounts.",
+            "buttonText": "Subscribe",
+            "socialProof": "Join 2,400+ Austin audiophiles."
+          }
+        },
+        {
+          "id": "footer-1",
+          "type": "footer",
+          "variant": "multi-column",
+          "props": {
+            "logo": "Groove & Needle",
+            "copyright": "© 2024 Groove & Needle Records. All Rights Reserved.",
+            "links": [
+              "Instagram",
+              "Spotify",
+              "Discogs",
+              "Shipping Policy",
+              "Privacy"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "nav-1",
+      "type": "navbar",
+      "variant": "default",
+      "props": {
+        "logo": "Groove & Needle",
+        "links": [
+          "New Arrivals",
+          "Listening Sessions",
+          "Crates",
+          "Our Story"
+        ],
+        "ctaText": "Shop Online"
+      }
+    },
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "variant": "minimal",
+      "props": {
+        "headline": "Analog Soul in a Digital World",
+        "subheadline": "A sanctuary for crate diggers and audiophiles. Hand-picked vinyl, rare pressings, and weekend listening sessions that bring the community together.",
+        "primaryCta": "Browse Collection",
+        "secondaryCta": "View Sessions",
+        "badge": "Est. 2014 • Austin, TX",
+        "heroImage": "https://images.unsplash.com/photo-1603048588665-791ca8aea617?auto=format&fit=crop&w=1200&q=80"
+      }
+    },
+    {
+      "id": "products-1",
+      "type": "product-grid",
+      "variant": "default",
+      "props": {
+        "label": "Staff Picks",
+        "title": "Fresh on the Shelves",
+        "subtitle": "Our curators' favorite new releases and essential reissues.",
+        "items": [
+          {
+            "id": "lp-1",
+            "name": "Kind of Blue (Legacy Edition)",
+            "price": "$34.00",
+            "category": "Jazz",
+            "rating": 5,
+            "imageUrl": "https://images.unsplash.com/photo-1539375665275-f9ad415ef9ac?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "lp-2",
+            "name": "Discovery (Daft Punk Tribute)",
+            "price": "$28.00",
+            "badge": "Restock",
+            "category": "Electronic",
+            "rating": 4.8,
+            "imageUrl": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "lp-3",
+            "name": "A Love Supreme",
+            "price": "$42.00",
+            "category": "Jazz",
+            "rating": 5,
+            "imageUrl": "https://images.unsplash.com/photo-1542204172-55bb33e27765?auto=format&fit=crop&w=800&q=80"
+          },
+          {
+            "id": "lp-4",
+            "name": "London Calling",
+            "price": "$31.00",
+            "category": "Punk Rock",
+            "rating": 4.9,
+            "imageUrl": "https://images.unsplash.com/photo-1514890547357-a9ee2887ad85?auto=format&fit=crop&w=800&q=80"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sessions-1",
+      "type": "bento-grid",
+      "variant": "default",
+      "props": {
+        "label": "Community",
+        "title": "The Listening Sessions",
+        "subtitle": "Join us every Saturday and Sunday for immersive high-fidelity playback of classic albums.",
+        "items": [
+          {
+            "title": "Pure Analog Sound",
+            "subtitle": "Experience music through our custom-built tube amplifiers and Klipschorn speakers.",
+            "tag": "The Gear",
+            "size": "large",
+            "icon": "Music"
+          },
+          {
+            "title": "Local Roasts",
+            "subtitle": "Complement your listening with pour-over coffee from our neighbors at Merit.",
+            "tag": "Hospitality",
+            "size": "small",
+            "icon": "Coffee"
+          },
+          {
+            "title": "Deep Cuts Only",
+            "subtitle": "Guest curators dive into B-sides and rare live bootlegs.",
+            "tag": "Curation",
+            "size": "medium",
+            "icon": "Disc"
+          },
+          {
+            "title": "Member Pre-sales",
+            "subtitle": "Get early access to session tickets and rare crate drops.",
+            "tag": "Loyalty",
+            "size": "small",
+            "icon": "Ticket"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gallery-1",
+      "type": "gallery",
+      "variant": "masonry",
+      "props": {
+        "title": "Inside the Shop",
+        "images": [
+          {
+            "src": "https://images.unsplash.com/photo-1552528701-f1118ed3659a?auto=format&fit=crop&w=800&q=80",
+            "caption": "The main floor stacks"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1560008511-11c63416e52d?auto=format&fit=crop&w=800&q=80",
+            "caption": "Testing station 01"
+          },
+          {
+            "src": "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80",
+            "caption": "Saturday session crowd"
+          }
+        ]
+      }
+    },
+    {
+      "id": "newsletter-1",
+      "type": "newsletter",
+      "variant": "simple",
+      "props": {
+        "title": "Join the Inner Circle",
+        "subtitle": "Weekly updates on new stock, session schedules, and exclusive member discounts.",
+        "buttonText": "Subscribe",
+        "socialProof": "Join 2,400+ Austin audiophiles."
+      }
+    },
+    {
+      "id": "footer-1",
+      "type": "footer",
+      "variant": "multi-column",
+      "props": {
+        "logo": "Groove & Needle",
+        "copyright": "© 2024 Groove & Needle Records. All Rights Reserved.",
+        "links": [
+          "Instagram",
+          "Spotify",
+          "Discogs",
+          "Shipping Policy",
+          "Privacy"
+        ]
+      }
+    }
+  ],
+  "theme": {
+    "bg0": "#121212",
+    "bg1": "#1a1a1a",
+    "bg2": "#262626",
+    "bg3": "#333333",
+    "bg4": "#404040",
+    "bg5": "#4d4d4d",
+    "text0": "#f5f5f1",
+    "text1": "#d1d1cc",
+    "text2": "#a3a39f",
+    "text3": "#737370",
+    "accent": "#f97316",
+    "accentDim": "#c2410c",
+    "borderDefault": "#333333",
+    "borderSubtle": "#262626",
+    "borderHover": "#404040",
+    "fontSans": "Inter",
+    "fontDisplay": "Bricolage Grotesque",
+    "fontMono": "Space Mono",
+    "radius": 4,
+    "radiusLg": 8
+  }
+}

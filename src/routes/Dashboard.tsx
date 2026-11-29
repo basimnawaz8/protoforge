@@ -120,6 +120,7 @@ function PromptSection() {
                 }
               }}
               rows={3}
+              aria-label="Describe the app or website you want to prototype"
               placeholder="A landing page for a modern fitness app with dark theme..."
               className="w-full px-5 pt-5 pb-3 bg-transparent text-text-0 text-[14px] placeholder:text-text-3 resize-none leading-relaxed"
             />

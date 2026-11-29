@@ -4,8 +4,9 @@ import { useEditorStore } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'
 import { PropertiesPanel } from './PropertiesPanel'
 import { DesignPanel } from './DesignPanel'
+import { AgentPanel } from './AgentPanel'
 
-type Tab = 'properties' | 'design'
+type Tab = 'properties' | 'design' | 'ai'
 
 export function RightSidebar() {
   const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
@@ -18,9 +19,10 @@ export function RightSidebar() {
   const selectedBlock = blocks.find((b) => b.id === selectedBlockId)
   const [tab, setTab] = useState<Tab>('properties')
 
-  // Auto-switch to Properties when a block is selected
+  // Auto-switch to Properties when a block is selected (but stay in the AI
+  // tab, where selecting a block sets the target of the next AI edit)
   useEffect(() => {
-    if (selectedBlock) setTab('properties')
+    if (selectedBlock) setTab((t) => (t === 'ai' ? t : 'properties'))
   }, [selectedBlock?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeTab = tab
@@ -49,11 +51,23 @@ export function RightSidebar() {
         >
           Design
         </button>
+        <button
+          onClick={() => setTab('ai')}
+          className={`flex-1 py-2 text-[11px] font-medium transition-colors ${
+            activeTab === 'ai'
+              ? 'text-text-0 border-b border-indigo-500 font-semibold'
+              : 'text-text-3 hover:text-text-1'
+          }`}
+        >
+          AI
+        </button>
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto">
-        {activeTab === 'design' ? (
+      <div className={`flex-1 ${activeTab === 'ai' ? 'flex flex-col min-h-0' : 'overflow-y-auto'}`}>
+        {activeTab === 'ai' ? (
+          <AgentPanel />
+        ) : activeTab === 'design' ? (
           <DesignPanel />
         ) : selectedBlock ? (
           <>

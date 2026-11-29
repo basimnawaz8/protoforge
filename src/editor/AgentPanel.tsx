@@ -427,6 +427,7 @@ export function AgentPanel() {
         <div className="flex gap-1.5">
           <input
             type="text"
+            aria-label="Ask AI to change the design"
             placeholder={selectedBlock ? `Ask AI to modify this ${selectedBlock.type}...` : "Ask AI or describe change..."}
             value={input}
             onChange={(e) => setInput(e.target.value)}
