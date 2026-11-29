@@ -1,5 +1,6 @@
 import type { Config } from '@netlify/functions'
 import { buildBlockRefinePrompt } from '../../src/lib/block-refine-prompt'
+import { streamJson } from './_stream'
 import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
 
 // Server-side targeted AI edit of one block (used when the browser has no key).
@@ -27,25 +28,26 @@ export default async (req: Request) => {
   )
   if (userText.length > 30000) return Response.json({ error: 'block is too large' }, { status: 400 })
 
-  const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 55000)
-  try {
-    const { data, model } = await callGeminiJsonWithFallback({
-      apiKey,
-      model: Netlify.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
-      userText,
-      temperature: 0.7,
-      signal: controller.signal,
-    })
-    return Response.json(data, { headers: { 'x-gemini-model': model } })
-  } catch (err) {
-    if (err instanceof Error && err.name === 'AbortError') {
-      return Response.json({ error: 'AI edit timed out' }, { status: 504 })
+  return streamJson(async () => {
+    const controller = new AbortController()
+    const timer = setTimeout(() => controller.abort(), 55000)
+    try {
+      const { data, model } = await callGeminiJsonWithFallback({
+        apiKey,
+        model: Netlify.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
+        userText,
+        temperature: 0.7,
+        signal: controller.signal,
+        perModelTimeoutMs: 25000,
+      })
+      return { ...(data as object), _model: model }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') throw new Error('AI edit timed out')
+      throw new Error(err instanceof GeminiError ? err.message : 'AI edit failed')
+    } finally {
+      clearTimeout(timer)
     }
-    return Response.json({ error: err instanceof GeminiError ? err.message : 'AI edit failed' }, { status: 502 })
-  } finally {
-    clearTimeout(timer)
-  }
+  })
 }
 
 export const config: Config = {

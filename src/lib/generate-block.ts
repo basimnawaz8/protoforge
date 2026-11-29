@@ -44,7 +44,7 @@ export async function regenerateBlockWithAI(
     const isJson = (res.headers.get('content-type') || '').includes('application/json')
     if (!isJson) throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
     const body = await res.json()
-    if (!res.ok) throw new Error(body?.error || `AI edit failed (${res.status})`)
+    if (!res.ok || body?.error) throw new Error(body?.error || `AI edit failed (${res.status})`)
     parsed = body
   }
 
