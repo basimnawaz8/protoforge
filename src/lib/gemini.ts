@@ -5,11 +5,18 @@
  * that used it failed and the app silently fell back to the offline
  * synthesizer. The model is now configurable and defaults to a current
  * stable Flash model.
+ *
+ * Order (checked live on the free tier, 2026-11-30): gemini-3.8-flash stalled
+ * past 25 s on almost every call for two days, so it is no longer the default.
+ * gemini-3.6-flash answers a full design in about 10-25 s. The Flash-Lite
+ * models answer in about 5 s with simpler designs, and the full Flash models
+ * appear to share one small daily quota, so the fallbacks are Lite models and
+ * Gemma rather than more Flash models.
  */
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash'
-/** Tried in order after the chosen model when it is overloaded or unavailable. */
-export const FALLBACK_GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3-flash-preview', 'gemini-3.1-flash-lite']
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash'
+/** Tried in order after the chosen model when it is overloaded, rate-limited or too slow. */
+export const FALLBACK_GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-31b-it']
 /** Per-model time limit inside the fallback chain, so one stuck model does not use up the whole budget. */
 const PER_MODEL_TIMEOUT_MS = 30000
 export const GEMINI_KEY_STORAGE = ['protoforge-gemini-key', 'openpage-gemini-key']
