@@ -130,3 +130,15 @@ test('canvas uses the theme fonts: display font for headings, body font for text
   expect(headingFont).toContain('Bricolage Grotesque')
   expect(bodyFont).toContain('Inter')
 })
+
+test('images that fail to load are replaced with a placeholder, not a broken icon', async ({ page }) => {
+  // mockApi blocks every external host, so all photo URLs in the fixture fail
+  await mockApi(page, { generate: fixture('vinyl-landing') })
+  await generate(page, 'A landing page for a vinyl record shop')
+  const images = canvas(page).locator('img')
+  await expect(images.first()).toBeAttached({ timeout: 20_000 })
+  await expect
+    .poll(() => images.evaluateAll((imgs) => (imgs as HTMLImageElement[]).filter((i) => !(i.complete && i.naturalWidth > 0)).length))
+    .toBe(0)
+  await expect(images.first()).toHaveAttribute('data-fallback-applied', 'true')
+})

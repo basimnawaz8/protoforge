@@ -7,6 +7,7 @@ import { RenderBlock } from '@/blocks/registry'
 import { resolveTheme, themeToCSS } from '@/lib/theme-presets'
 import { useGoogleFonts } from '@/lib/useGoogleFonts'
 import { splitAppShell } from '@/lib/app-shell'
+import { attachImageFallback } from '@/lib/image-fallback'
 import type { BlockConfig } from '@/blocks/types'
 
 export function Canvas() {
@@ -43,6 +44,7 @@ export function Canvas() {
 
   const canvasContent = (
     <div
+      ref={attachImageFallback}
       className="themed-canvas @container border rounded-xl min-h-[400px] relative z-[1] overflow-hidden transition-all duration-300"
       style={{ width: viewport === 'desktop' ? '100%' : maxWidth, maxWidth, ...cssVars, fontFamily: 'var(--font-sans)', color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)', borderColor: 'var(--color-border-default)' } as React.CSSProperties}
       onClick={(e) => {
