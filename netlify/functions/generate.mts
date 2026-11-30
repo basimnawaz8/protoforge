@@ -31,7 +31,7 @@ export default async (req: Request) => {
         systemText: GENERATION_PROMPT,
         temperature: 0.75,
         signal: controller.signal,
-        perModelTimeoutMs: 25000,
+        perModelTimeoutMs: 20000,
       })
       return { ...(data as object), _model: model }
     } catch (err) {
