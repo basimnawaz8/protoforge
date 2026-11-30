@@ -31,9 +31,12 @@ for (const prompt of PROMPTS) {
 
     // Images: every <img> on the canvas should have loaded
     const images = await region.locator('img').evaluateAll((imgs) =>
-      (imgs as HTMLImageElement[]).map((i) => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0 })),
+      (imgs as HTMLImageElement[]).map((i) => ({ src: i.dataset.originalSrc || i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, placeholder: !!i.dataset.fallbackApplied })),
     )
     const broken = images.filter((i) => !i.ok)
+    // Invented URLs are swapped for a placeholder; report them, but they are not broken.
+    const placeholders = images.filter((i) => i.placeholder)
+    if (placeholders.length) console.log(`placeholder images (URL did not load): ${placeholders.map((p) => p.src).join(', ')}`)
     await info.attach('images.json', { body: JSON.stringify(images, null, 2), contentType: 'application/json' })
 
     // Fonts: the theme's display and body fonts should actually be loaded.
