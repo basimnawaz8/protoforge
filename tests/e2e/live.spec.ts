@@ -44,6 +44,12 @@ for (const prompt of PROMPTS) {
       const families = ['--font-display', '--font-sans'].map((v) => style.getPropertyValue(v).split(',')[0].replace(/["']/g, '').trim())
       return families.map((f) => ({ family: f, loaded: document.fonts.check(`16px "${f}"`) && [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded') }))
     })
+    const fontDebug = await page.evaluate((fams) => ({
+      links: [...document.querySelectorAll('link[href*="fonts.googleapis"]')].map((l) => (l as HTMLLinkElement).href),
+      faces: [...document.fonts].filter((ff) => fams.includes(ff.family.replace(/["']/g, ''))).map((ff) => `${ff.family} ${ff.weight} ${ff.style} ${ff.status}`),
+      headings: [...document.querySelectorAll('[aria-label*="Site preview"] h1, [aria-label*="Site preview"] h2')].slice(0, 3).map((h) => getComputedStyle(h).fontFamily),
+    }), fonts.map((f) => f.family))
+    console.log('FONT DEBUG', JSON.stringify({ fonts, ...fontDebug }))
     await info.attach('fonts.json', { body: JSON.stringify(fonts, null, 2), contentType: 'application/json' })
     await info.attach('screenshot.png', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })
 
