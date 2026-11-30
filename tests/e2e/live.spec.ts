@@ -36,7 +36,9 @@ for (const prompt of PROMPTS) {
     const broken = images.filter((i) => !i.ok)
     await info.attach('images.json', { body: JSON.stringify(images, null, 2), contentType: 'application/json' })
 
-    // Fonts: the theme's display and body fonts should actually be loaded
+    // Fonts: the theme's display and body fonts should actually be loaded.
+    // Faces load lazily once text uses them, so wait for pending loads first.
+    await page.evaluate(async () => { await document.fonts.ready })
     const fonts = await region.evaluate((el) => {
       const style = getComputedStyle(el)
       const families = ['--font-display', '--font-sans'].map((v) => style.getPropertyValue(v).split(',')[0].replace(/["']/g, '').trim())
