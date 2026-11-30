@@ -31,16 +31,23 @@ for (const prompt of PROMPTS) {
 
     // Images: every <img> on the canvas should have loaded
     const images = await region.locator('img').evaluateAll((imgs) =>
-      (imgs as HTMLImageElement[]).map((i) => ({ src: i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0 })),
+      (imgs as HTMLImageElement[]).map((i) => ({ src: i.dataset.originalSrc || i.currentSrc || i.src, ok: i.complete && i.naturalWidth > 0, placeholder: !!i.dataset.fallbackApplied })),
     )
     const broken = images.filter((i) => !i.ok)
+    // Invented URLs are swapped for a placeholder; report them, but they are not broken.
+    const placeholders = images.filter((i) => i.placeholder)
+    if (placeholders.length) console.log(`placeholder images (URL did not load): ${placeholders.map((p) => p.src).join(', ')}`)
     await info.attach('images.json', { body: JSON.stringify(images, null, 2), contentType: 'application/json' })
 
-    // Fonts: the theme's display and body fonts should actually be loaded
+    // Fonts: the theme's display and body fonts should actually be loaded.
+    // Faces load lazily once text uses them, so wait for pending loads first.
+    // (document.fonts.check() is not used: it stays false while unused
+    // unicode-range subsets such as Cyrillic are unloaded.)
+    await page.evaluate(async () => { await document.fonts.ready })
     const fonts = await region.evaluate((el) => {
       const style = getComputedStyle(el)
       const families = ['--font-display', '--font-sans'].map((v) => style.getPropertyValue(v).split(',')[0].replace(/["']/g, '').trim())
-      return families.map((f) => ({ family: f, loaded: document.fonts.check(`16px "${f}"`) && [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded') }))
+      return families.map((f) => ({ family: f, loaded: [...document.fonts].some((ff) => ff.family.replace(/["']/g, '') === f && ff.status === 'loaded') }))
     })
     await info.attach('fonts.json', { body: JSON.stringify(fonts, null, 2), contentType: 'application/json' })
     await info.attach('screenshot.png', { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' })

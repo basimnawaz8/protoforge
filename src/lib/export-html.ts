@@ -1,5 +1,6 @@
 import type { SiteConfig, BlockConfig } from '@/blocks/types'
 import { resolveTheme } from '@/lib/theme-presets'
+import { IMAGE_PLACEHOLDER } from '@/lib/image-fallback'
 
 export interface ExportSiteSettings {
   siteName?: string
@@ -1485,6 +1486,16 @@ ${ogDescriptionMeta}${ogImageMeta}${faviconLink}
   </style>
 ${gaScript}
 ${posthogScript}
+  <script>
+    // Replace images that fail to load (for example invented URLs) with a placeholder.
+    document.addEventListener('error', function (e) {
+      var img = e.target;
+      if (!img || img.tagName !== 'IMG' || img.dataset.fallbackApplied) return;
+      img.dataset.fallbackApplied = 'true';
+      img.removeAttribute('srcset');
+      img.src = ${JSON.stringify(IMAGE_PLACEHOLDER)};
+    }, true);
+  </script>
 </head>
 <body>
 
