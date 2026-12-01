@@ -1,5 +1,4 @@
 import { useState, useRef, useEffect } from 'react'
-import { getGeminiModel } from '@/lib/gemini'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from '@/lib/ui-icons'
@@ -10,6 +9,7 @@ import { useEditorStore } from '@/store/editorStore'
 import { hexToRgb } from '@/lib/theme-presets'
 import { templateMeta, buildTemplate } from '@/lib/templates'
 import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
+import { resolveClientProviders, providerLabel } from '@/lib/ai-settings'
 
 const templateIcons: Record<string, typeof Briefcase> = {
   Briefcase, UtensilsCrossed, Building2, BookOpen,
@@ -91,7 +91,8 @@ function PromptSection() {
     navigate('/editor')
   }
 
-  const hasGeminiKey = !!(localStorage.getItem('protoforge-gemini-key') || localStorage.getItem('openpage-gemini-key'))
+  const activeProviders = resolveClientProviders()
+  const primaryProvider = activeProviders[0]
   const isFocused = prompt.length > 0
 
   return (
@@ -229,16 +230,17 @@ function PromptSection() {
 
         {/* Engine Status / API Key Hint */}
         <div className="mt-4 flex flex-col items-center gap-1 text-[11px] text-text-3">
-          {hasGeminiKey ? (
+          {primaryProvider ? (
             <span className="text-indigo-400 font-mono text-[11px] flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              Gemini key set · {getGeminiModel()}
+              {providerLabel(primaryProvider.id)} · {primaryProvider.model}
+              {activeProviders.length > 1 ? ` (+${activeProviders.length - 1} fallback${activeProviders.length > 2 ? 's' : ''})` : ''}
             </span>
           ) : (
             <p className="text-text-3 text-[11px] text-center">
-              No Gemini key: prototypes will use the offline rule-based synthesizer.{' '}
+              No AI key configured: prototypes will use the offline rule-based synthesizer.{' '}
               <NavLink to="/settings" className="text-indigo-400 hover:text-indigo-300 font-medium underline transition-colors">
-                Add a Gemini API key
+                Add an AI provider key
               </NavLink>
               {' '}for live cloud LLM generation.
             </p>

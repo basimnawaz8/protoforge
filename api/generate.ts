@@ -1,47 +1,59 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { GENERATION_PROMPT } from '../src/lib/generation-prompt'
-import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../src/lib/gemini'
+import { GENERATION_PROMPT, buildGenerationUserText } from '../src/lib/generation-prompt'
+import { resolveProvidersFromEnv, runProviderChain } from '../src/lib/ai-providers'
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY
-const GEMINI_MODEL = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL
+// vercel.json gives this function 60s; leave headroom to send the response.
+const DEADLINE_MS = 55_000
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' })
   }
 
-  if (!GEMINI_API_KEY) {
-    return res.status(500).json({ error: 'GEMINI_API_KEY not configured' })
+  const providers = resolveProvidersFromEnv(process.env)
+  if (providers.length === 0) {
+    return res.status(500).json({
+      error: 'No AI provider configured. Set GEMINI_API_KEY, GROQ_API_KEY, CEREBRAS_API_KEY, OPENROUTER_API_KEY or MISTRAL_API_KEY.',
+    })
   }
 
-  const { prompt } = req.body
+  const { prompt, direction, seed } = req.body ?? {}
   if (!prompt || typeof prompt !== 'string') {
     return res.status(400).json({ error: 'prompt is required' })
   }
 
-  const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 58000)
+  const { text: userText, pick } = buildGenerationUserText({
+    prompt,
+    direction: typeof direction === 'string' ? direction.slice(0, 40) : undefined,
+    seed: typeof seed === 'number' && Number.isFinite(seed) ? seed : undefined,
+  })
 
   try {
-    const { data: parsed, model: usedModel } = await callGeminiJsonWithFallback({
-      apiKey: GEMINI_API_KEY,
-      model: GEMINI_MODEL,
-      userText: `Generate a bespoke ProtoForge UI prototype configuration for: ${prompt}`,
-      systemText: GENERATION_PROMPT,
-      temperature: 0.75,
-      signal: controller.signal,
+    const result = await runProviderChain(providers, {
+      system: GENERATION_PROMPT,
+      user: userText,
+      temperature: 0.9,
+      maxOutputTokens: 20000,
+      deadlineMs: DEADLINE_MS,
     })
-    clearTimeout(timeout)
-    res.setHeader('x-gemini-model', usedModel)
-    return res.status(200).json(parsed)
+    res.setHeader('x-gemini-model', result.model)
+    res.setHeader('x-ai-provider', result.provider)
+    return res.status(200).json({
+      ...(JSON.parse(result.text) as object),
+      _provider: result.provider,
+      _model: result.model,
+      _ms: result.ms,
+      _direction: {
+        id: pick.direction.id,
+        name: pick.direction.name,
+        source: pick.source,
+        moves: pick.moves,
+      },
+    })
   } catch (err: unknown) {
-    clearTimeout(timeout)
-    if (err instanceof Error && err.name === 'AbortError') {
-      return res.status(504).json({ error: 'Generation timed out after 55 seconds' })
-    }
-    if (err instanceof GeminiError) {
-      return res.status(502).json({ error: err.message })
-    }
-    return res.status(500).json({ error: 'Generation failed', details: String(err) })
+    return res.status(502).json({
+      error: 'Generation failed',
+      details: err instanceof Error ? err.message : String(err),
+    })
   }
 }

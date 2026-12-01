@@ -1,6 +1,8 @@
 import type { BlockConfig, ThemeConfig } from '@/blocks/types'
 import type { DesignNode } from '@/lib/composition/types'
 import { callGeminiJsonWithFallback, getGeminiKey } from '@/lib/gemini'
+import { resolveClientProviders } from '@/lib/ai-settings'
+import { runProviderChain, type ProviderId } from '@/lib/ai-providers'
 import { buildRefinePrompt, type RefineRequest } from '@/lib/block-refine-prompt'
 import { sanitizeNodeTree } from '@/lib/composition/validate'
 import { findNode, updateNode } from '@/lib/composition/tree'
@@ -10,15 +12,28 @@ import { lintDesign } from '@/lib/design-lint'
 type Raw = Record<string, unknown>
 
 /**
- * Sends one AI edit request, with the browser's own key when one is set in
- * Settings, otherwise through the deployed server endpoint. There is no
- * offline fallback: failures surface to the user instead of canned edits.
+ * Sends one AI edit request:
+ * 1. User-configured client providers (in priority order)
+ * 2. Gemini key from .env.local (when not entered in Settings)
+ * 3. Deployed server endpoint (/api/refine-block)
+ * There is no offline fallback: failures surface to the user instead of canned edits.
  */
-async function callRefine(req: RefineRequest, signal?: AbortSignal): Promise<{ data: Raw; model?: string }> {
+async function callRefine(req: RefineRequest, signal?: AbortSignal): Promise<{ data: Raw; model?: string; provider?: ProviderId }> {
+  const providers = resolveClientProviders()
+  if (providers.length > 0) {
+    const result = await runProviderChain(providers, {
+      user: buildRefinePrompt(req),
+      temperature: 0.7,
+      maxOutputTokens: 12000,
+      signal,
+    })
+    return { data: JSON.parse(result.text) as Raw, model: result.model, provider: result.provider }
+  }
+
   const apiKey = getGeminiKey()
   if (apiKey) {
     const { data, model } = await callGeminiJsonWithFallback<Raw>({ apiKey, userText: buildRefinePrompt(req), temperature: 0.7, maxOutputTokens: 12000, signal })
-    return { data, model }
+    return { data, model, provider: 'gemini' }
   }
   let res: Response
   try {
@@ -30,13 +45,17 @@ async function callRefine(req: RefineRequest, signal?: AbortSignal): Promise<{ d
     })
   } catch (err) {
     if (err instanceof Error && err.name === 'AbortError') throw err
-    throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
+    throw new Error('AI editing needs an API key. Add a provider key in Settings.')
   }
   const isJson = (res.headers.get('content-type') || '').includes('application/json')
-  if (!isJson) throw new Error('AI editing needs a Gemini API key. Add one in Settings.')
+  if (!isJson) throw new Error('AI editing needs an API key. Add a provider key in Settings.')
   const body = await res.json()
   if (!res.ok || body?.error) throw new Error(body?.error || `AI edit failed (${res.status})`)
-  return { data: body, model: typeof body._model === 'string' ? body._model : undefined }
+  return {
+    data: body,
+    model: typeof body._model === 'string' ? body._model : undefined,
+    provider: typeof body._provider === 'string' ? (body._provider as ProviderId) : undefined,
+  }
 }
 
 export interface BlockEditResult {

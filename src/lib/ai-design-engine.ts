@@ -4,6 +4,8 @@ import { lintDesign, type LintReport } from '@/lib/design-lint'
 import { checkRequirements, extractRequirements, type RequirementCheck } from '@/lib/prompt-requirements'
 import { validateAndRepairSiteConfig } from '@/lib/schema-validator'
 import { callGeminiJsonWithFallback, getGeminiKey, getGeminiModel } from '@/lib/gemini'
+import { resolveClientProviders } from '@/lib/ai-settings'
+import { runProviderChain, type ProviderId } from '@/lib/ai-providers'
 
 export interface DesignInference {
   modality:
@@ -26,11 +28,13 @@ export interface DesignInference {
 
 export interface GenerationOutcome {
   config: SiteConfig
-  source: 'gemini' | 'synthesizer'
+  source: 'ai' | 'gemini' | 'synthesizer'
   inference?: DesignInference
-  /** Model that produced the layout, when source is 'gemini'. */
+  /** Provider that produced the layout, when source is 'ai' or 'gemini'. */
+  provider?: ProviderId
+  /** Model that produced the layout, when source is 'ai' or 'gemini'. */
   model?: string
-  /** Why the offline synthesizer was used instead of Gemini. */
+  /** Why the offline synthesizer was used instead of live AI. */
   fallbackReason?: string
   /** Design direction the model was asked to follow. */
   direction?: { id: string; name: string; source: 'user' | 'sampled'; moves?: string[] }
@@ -1501,15 +1505,45 @@ Every commission begins with an eight-week solar and acoustic survey of the topo
  */
 export async function generateSiteConfig(prompt: string, signal?: AbortSignal, options: GenerateOptions = {}): Promise<GenerationOutcome> {
   const seed = options.seed ?? Date.now()
-  const apiKey = getGeminiKey()
-  const model = getGeminiModel()
+  const providers = resolveClientProviders()
   let fallbackReason: string | undefined
 
-  // 1. Gemini direct (key from Settings or .env.local)
-  if (apiKey) {
+  // 1. Client provider chain (keys from Settings, in user priority order)
+  if (providers.length > 0) {
     try {
-      const r = await callGeminiDirect(prompt, apiKey, model, signal, { ...options, seed })
-      return { source: 'gemini', ...r }
+      const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed })
+      const result = await runProviderChain(providers, {
+        system: GENERATION_PROMPT,
+        user: text,
+        temperature: 0.9,
+        maxOutputTokens: 20000,
+        signal,
+      })
+      const direction = { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves }
+      const { config, brief, lint, requirements } = finish({ ...(JSON.parse(result.text) as object), _direction: direction }, prompt)
+      return {
+        config,
+        source: result.provider === 'gemini' ? 'gemini' : 'ai',
+        provider: result.provider,
+        model: result.model,
+        brief,
+        lint,
+        requirements,
+        direction,
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') throw err
+      fallbackReason = err instanceof Error ? err.message : String(err)
+      console.warn('Client AI provider chain failed, trying fallback:', err)
+    }
+  }
+
+  // 1b. Gemini direct from .env.local when no client providers were configured in Settings
+  const envGeminiKey = providers.length === 0 ? getGeminiKey() : null
+  if (envGeminiKey) {
+    try {
+      const r = await callGeminiDirect(prompt, envGeminiKey, getGeminiModel(), signal, { ...options, seed })
+      return { source: 'gemini', provider: 'gemini', ...r }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw err
       fallbackReason = err instanceof Error ? err.message : String(err)
@@ -1517,8 +1551,8 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
     }
   }
 
-  // 2. Server endpoint (key kept server-side on Vercel)
-  if (!apiKey) {
+  // 2. Server endpoint (keys kept server-side on Vercel / Netlify)
+  if (providers.length === 0 && !envGeminiKey) {
     try {
       const res = await fetch('/api/generate', {
         method: 'POST',
@@ -1532,16 +1566,17 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
         // Streamed server responses are always 200 and carry errors in the body
         if (res.ok && !raw?.error) {
           const model = typeof raw?._model === 'string' ? raw._model : res.headers.get('x-gemini-model') || undefined
+          const provider = typeof raw?._provider === 'string' ? (raw._provider as ProviderId) : (res.headers.get('x-ai-provider') as ProviderId | null) || 'gemini'
           const { config, brief, lint, requirements } = finish(raw, prompt)
-          return { config, source: 'gemini', model, brief, lint, requirements, direction: raw?._direction }
+          return { config, source: provider === 'gemini' ? 'gemini' : 'ai', provider, model, brief, lint, requirements, direction: raw?._direction }
         }
         fallbackReason = raw?.error ? String(raw.error) : `Server generation failed (${res.status})`
       } else {
-        fallbackReason = 'No Gemini API key configured and no /api/generate server available'
+        fallbackReason = 'No AI provider key configured and no /api/generate server available'
       }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw err
-      fallbackReason = 'No Gemini API key configured and /api/generate is unreachable'
+      fallbackReason = 'No AI provider key configured and /api/generate is unreachable'
     }
   }
 
