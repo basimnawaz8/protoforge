@@ -11,7 +11,7 @@ A visual website builder where **JSON config is the source of truth**. Both huma
 - **Zustand + immer** for state management
 - **React Router v7** for routing
 - **@dnd-kit** for drag-and-drop
-- **sonner** for toasts, **lucide-react** for icons
+- **sonner** for toasts, **Phosphor** icons (app UI: generated `src/lib/ui-icons.tsx`; designs: lazy catalog in `src/lib/composition/icons.ts`). Lucide was removed; do not re-add it.
 
 ## Project Structure
 
@@ -59,7 +59,7 @@ npm run preview  # Preview production build
 All from wireframes.html:
 - Backgrounds: bg-0 (#09090b) through bg-5 (#303036)
 - Green accent: #22c55e (--color-green)
-- Fonts: DM Sans (body), JetBrains Mono (code), Space Grotesk (display)
+- Fonts: DM Sans (body), JetBrains Mono (code), Bricolage Grotesque (display). Inter, Geist and Space Grotesk are banned by the design rules.
 
 ## Conventions
 

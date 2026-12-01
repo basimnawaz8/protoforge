@@ -31,10 +31,10 @@ Unlike monolithic code generators that produce fragile, unmergeable files, Proto
 | **1. Structured Output Format** | Typed `SiteConfig` & `BlockConfig` JSON schema with formal block dictionary mapping. |
 | **2. Structured AI Prompts** | Enriched system prompting in `generation-prompt.ts` with layout constraints and theme rules. |
 | **3. Validate AI-Generated Output** | Multi-stage runtime validator `src/lib/schema-validator.ts` with automatic fallback repair. |
-| **4. React Rendering & Theming** | Clean React 19 block renderer with Indigo SaaS theme tokens, dynamic Google Fonts, and Lucide icons. |
-| **5. Visual Editing** | Real-time visual property inspector, variant toggles, and live text editing. |
+| **4. React Rendering & Theming** | React 19 renderer for composition trees and library blocks, theme tokens for colour, type and shape, a 900-palette library, Google Fonts search, and Phosphor icons. |
+| **5. Visual Editing** | Element-level inspector (text, image, icon, layout, spacing, colour, border, effects, hover and focus states, tablet and mobile overrides), inline text editing, structure tree. |
 | **6. Drag-and-Drop & Resizing** | Fluid drag-and-drop sorting via `@dnd-kit/sortable` and device container scaling. |
-| **7. Targeted Element Regeneration** | Context-aware AI Assistant in `src/editor/AgentPanel.tsx` that updates only selected blocks. |
+| **7. Targeted Element Regeneration** | AI edits scoped to one element, one section, the theme, or the whole page, applied to the structured data and undoable. |
 | **8. Multi-Format Export** | Unified Export Modal supporting React/Tailwind TSX, standalone HTML, and JSON. |
 | **9. Version History** | Interactive checkpoint drawer in `src/editor/VersionHistory.tsx` with rollback support. |
 | **10. Evaluation & Research** | Comprehensive academic documentation (`docs/research/`, `docs/design/`, `docs/testing/`). |
