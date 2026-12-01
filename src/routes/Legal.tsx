@@ -57,6 +57,7 @@ export function Privacy() {
       <ul>
         <li><strong>Generation and AI edits.</strong> Your prompt, and for AI edits the part of the design you selected and the theme, are sent to a Netlify function, which forwards them to Google's Gemini API using the project's key. Google processes this data under its own terms (Gemini API Additional Terms of Service and Google Privacy Policy). Free-tier Gemini API data may be used by Google to improve its products, so do not include personal or confidential information in prompts.</li>
         <li><strong>Hosting.</strong> The site and its functions are hosted by Netlify, which processes standard request data such as IP addresses, for example to apply per-visitor rate limits.</li>
+        <li><strong>Publishing.</strong> Only if you press Publish and enter a deploy access key: the exported HTML of that design is uploaded to Vercel and becomes a public web page that anyone with the link can open. The Netlify-hosted ProtoForge site does not include the publishing function, so there nothing is uploaded.</li>
         <li><strong>Fonts and images.</strong> Fonts are loaded from Google Fonts, icons are bundled with the app, and images in designs load from the sites they link to. These providers receive your IP address when your browser requests the files.</li>
       </ul>
       <h2>What ProtoForge does not do</h2>

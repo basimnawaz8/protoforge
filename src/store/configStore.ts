@@ -38,6 +38,8 @@ interface ConfigState {
    * one undo step (so typing a word is one undo, not one per keystroke).
    */
   updateBlockProps: (id: string, props: Record<string, unknown>, coalesceKey?: string) => void
+  /** Several blocks' props in one undo step (e.g. moving an element between sections). */
+  updateManyBlockProps: (entries: { id: string; props: Record<string, unknown> }[], label: string) => void
   addBlock: (block: BlockConfig, index?: number) => void
   removeBlock: (id: string) => void
   duplicateBlock: (id: string) => void
@@ -197,10 +199,28 @@ export const useConfigStore = create<ConfigState>()(
           }),
         })),
 
+      updateManyBlockProps: (entries, label) =>
+        set((state) => {
+          lastCoalesce = null
+          return {
+            ...pushUndo(state, label),
+            config: produce(withPages(state.config), (draft) => {
+              const page = draft.pages!.find((p) => p.id === state.activePageId)
+              if (!page) return
+              for (const { id, props } of entries) {
+                const block = page.blocks.find((b) => b.id === id)
+                if (block) Object.assign(block.props, props)
+              }
+              draft.blocks = page.blocks
+            }),
+          }
+        }),
+
       updateBlockProps: (id, props, coalesceKey) =>
         set((state) => {
           const now = Date.now()
-          const merge = !!coalesceKey && lastCoalesce?.key === coalesceKey && now - lastCoalesce.at < 1000 && state.undoStack.length > 0
+          // keys starting with "gesture:" belong to one pointer gesture (resize): merge however long it lasts
+          const merge = !!coalesceKey && lastCoalesce?.key === coalesceKey && (coalesceKey.startsWith('gesture:') || now - lastCoalesce.at < 1000) && state.undoStack.length > 0
           lastCoalesce = coalesceKey ? { key: coalesceKey, at: now } : null
           return {
           ...(merge ? { redoStack: [] } : pushUndo(state, 'Update properties')),

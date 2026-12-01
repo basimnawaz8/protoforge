@@ -5,7 +5,12 @@ import { LayersPanel } from './LayersPanel'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { blockMetadata } from '@/lib/block-metadata'
-import type { BlockType, BlockConfig } from '@/blocks/types'
+import type { BlockType } from '@/blocks/types'
+import { createBlock, ELEMENT_LIBRARY, HIDDEN_LIBRARY_BLOCKS } from './canvas/library'
+import { BLOCK_DRAG_TYPE, NODE_DRAG_TYPE } from './canvas/section-move'
+import { insertNewAt, selectedRef } from './canvas/node-actions'
+import { isContainer, parentOf } from '@/lib/composition/tree'
+import type { DesignNode, NodeKind } from '@/lib/composition/types'
 
 const blockIcons: Record<BlockType, typeof Layout> = {
   navbar: Layout, hero: Type, features: Grid3X3, pricing: DollarSign,
@@ -28,10 +33,25 @@ function ComponentsPanel() {
   const addBlock = useConfigStore((s) => s.addBlock)
   const selectBlock = useEditorStore((s) => s.selectBlock)
 
+  const q = search.toLowerCase()
   const filtered = blockMetadata.filter((b) =>
-    b.label.toLowerCase().includes(search.toLowerCase()) ||
-    b.category.toLowerCase().includes(search.toLowerCase())
+    !HIDDEN_LIBRARY_BLOCKS.has(b.type) &&
+    (b.label.toLowerCase().includes(q) || b.category.toLowerCase().includes(q))
   )
+  const elements = ELEMENT_LIBRARY.filter((e) => e.label.toLowerCase().includes(q) || e.hint.toLowerCase().includes(q))
+
+  // Click (or Enter) adds the element to the selected container, or next to the selected element.
+  function handleAddElement(kind: NodeKind) {
+    const ref = selectedRef()
+    if (!ref) {
+      toast('Select an element or section on the canvas first, or drag the element onto it')
+      return
+    }
+    const parent = isContainer(ref.node) ? ref.node : parentOf(ref.root, ref.node.id)
+    if (!parent) return
+    const index = isContainer(ref.node) ? (ref.node.children?.length ?? 0) : (parent.children ?? []).findIndex((c: DesignNode) => c.id === ref.node.id) + 1
+    insertNewAt(kind, { blockId: ref.block.id, parentId: parent.id, index })
+  }
 
   const grouped = filtered.reduce<Record<string, typeof blockMetadata>>((acc, b) => {
     if (!acc[b.category]) acc[b.category] = []
@@ -40,17 +60,11 @@ function ComponentsPanel() {
   }, {})
 
   function handleAdd(type: BlockType) {
-    const meta = blockMetadata.find((b) => b.type === type)
-    if (!meta) return
-    const block: BlockConfig = {
-      id: `block-${Date.now()}`,
-      type,
-      variant: meta.variants[0],
-      props: { ...meta.defaultProps },
-    }
+    const block = createBlock(type)
+    if (!block) return
     addBlock(block)
     selectBlock(block.id)
-    toast(`${meta.label} added`)
+    toast(`${blockMetadata.find((b) => b.type === type)?.label ?? type} added`)
   }
 
   return (
@@ -70,6 +84,30 @@ function ComponentsPanel() {
       </div>
 
       <div className="flex-1 overflow-y-auto px-2 pb-2">
+        {elements.length > 0 && (
+          <div>
+            <div className="text-[9px] font-semibold uppercase tracking-wider text-text-3 px-1.5 pt-2.5 pb-1">Elements: drag onto a section</div>
+            <div className="grid grid-cols-2 gap-1" role="list" aria-label="Elements">
+              {elements.map((e) => (
+                <button
+                  key={e.kind}
+                  role="listitem"
+                  draggable
+                  onDragStart={(ev) => {
+                    ev.dataTransfer.setData(NODE_DRAG_TYPE, e.kind)
+                    ev.dataTransfer.effectAllowed = 'copy'
+                  }}
+                  onClick={() => handleAddElement(e.kind)}
+                  title={`${e.hint}. Drag onto the canvas, or click to add to the selection.`}
+                  className="flex flex-col items-start px-2 py-1.5 rounded-md border border-border-default bg-bg-2 text-left hover:border-border-hover cursor-grab active:cursor-grabbing"
+                >
+                  <span className="text-[11.5px] text-text-0">{e.label}</span>
+                  <span className="text-[10px] text-text-3 truncate w-full">{e.hint}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
         {Object.entries(grouped).map(([category, items]) => (
           <div key={category}>
             <div className="text-[9px] font-semibold uppercase tracking-wider text-text-3 px-1.5 pt-2.5 pb-1">
@@ -80,7 +118,13 @@ function ComponentsPanel() {
               return (
                 <button
                   key={meta.type}
+                  draggable
+                  onDragStart={(ev) => {
+                    ev.dataTransfer.setData(BLOCK_DRAG_TYPE, meta.type)
+                    ev.dataTransfer.effectAllowed = 'copy'
+                  }}
                   onClick={() => handleAdd(meta.type)}
+                  title="Drag between sections, or click to add at the end"
                   className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md text-[12px] text-text-1 hover:bg-bg-3 hover:text-text-0 transition-colors text-left group"
                 >
                   <div className="w-[22px] h-[22px] rounded border border-border-default bg-bg-3 flex items-center justify-center text-[10px] shrink-0">

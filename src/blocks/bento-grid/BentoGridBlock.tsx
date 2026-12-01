@@ -94,7 +94,7 @@ export function BentoGridBlock({ block }: { block: BlockConfig }) {
             return (
               <div
                 key={idx}
-                className={`group relative p-6 rounded-2xl bg-bg-2 border border-border-default hover:border-green/50 transition-all flex flex-col justify-between overflow-hidden ${
+                className={`group relative p-6 rounded-lg bg-bg-2 border border-border-default hover:border-green/50 transition-all flex flex-col justify-between overflow-hidden ${
                   span === 3 ? '@md:col-span-3 min-h-[220px]' : isLarge ? '@md:col-span-2 min-h-[300px]' : span === 2 ? '@md:col-span-2 min-h-[220px]' : 'min-h-[220px]'
                 }`}
               >
@@ -102,7 +102,7 @@ export function BentoGridBlock({ block }: { block: BlockConfig }) {
                 {item.imageUrl && (
                   <div className="absolute inset-0 opacity-15 group-hover:opacity-25 transition-opacity">
                     <img src={item.imageUrl} alt="" className="w-full h-full object-cover" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-bg-2 via-bg-2/80 to-transparent" />
+                    <div className="absolute inset-0 bg-bg-2/85" />
                   </div>
                 )}
 

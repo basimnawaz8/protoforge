@@ -1,3 +1,4 @@
+import type { RequirementCheck } from '@/lib/prompt-requirements'
 import { create } from 'zustand'
 
 export type Viewport = 'desktop' | 'tablet' | 'mobile'
@@ -17,6 +18,7 @@ export interface GenerationRecord {
   direction?: { id: string; name: string; source: 'user' | 'sampled'; moves?: string[] }
   brief?: Record<string, unknown>
   lint?: { fixes: string[]; warnings: string[] }
+  requirements?: RequirementCheck
   fallbackReason?: string
   at: number
 }
@@ -37,6 +39,9 @@ interface EditorState {
   generationError: string | null
   generationOptions: GenerationOptions
   lastGeneration: GenerationRecord | null
+  /** Right sidebar tab, so canvas actions ("Edit with AI") can open a tab. */
+  rightTab: 'properties' | 'design' | 'ai'
+  setRightSidebarTab: (tab: 'properties' | 'design' | 'ai') => void
   selectBlock: (id: string | null) => void
   selectNode: (blockId: string, nodeId: string | null) => void
   setViewport: (vp: Viewport) => void
@@ -54,6 +59,8 @@ interface EditorState {
 export const useEditorStore = create<EditorState>()((set) => ({
   selectedBlockId: null,
   selectedNodeId: null,
+  rightTab: 'properties',
+  setRightSidebarTab: (tab) => set({ rightTab: tab }),
   viewport: 'desktop',
   jsonDrawerOpen: false,
   historyOpen: false,

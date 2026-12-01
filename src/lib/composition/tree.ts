@@ -83,7 +83,7 @@ export function removeNode(root: DesignNode, id: string): DesignNode {
   )
 }
 
-function cloneWithNewIds(node: DesignNode, taken: Set<string>): DesignNode {
+export function cloneWithNewIds(node: DesignNode, taken: Set<string>): DesignNode {
   return {
     ...JSON.parse(JSON.stringify({ ...node, children: undefined })),
     id: uniqueId(node.kind, taken),
@@ -214,5 +214,64 @@ export function nodeLabel(n: DesignNode): string {
   if (n.kind === 'button') return `Button: ${(n.text ?? '').slice(0, 20)}`
   if (n.kind === 'image') return `Image${n.alt ? `: ${n.alt.slice(0, 20)}` : ''}`
   if (n.kind === 'icon') return `Icon: ${n.icon ?? ''}`
+  if (n.kind === 'input') return `Field${n.label ? `: ${n.label.slice(0, 20)}` : ''}`
   return n.kind[0].toUpperCase() + n.kind.slice(1)
+}
+
+// ---------- direct manipulation (canvas drag and drop, clipboard, layering) ----------
+
+/** True when `id` is `ancestorId` or lies inside it. */
+export function isWithin(root: DesignNode, ancestorId: string, id: string): boolean {
+  const a = findNode(root, ancestorId)
+  return !!a && !!findNode(a, id)
+}
+
+/** Whether `child` may be placed inside `parent` (containers only, never into itself). */
+export function canDrop(root: DesignNode, parentId: string, childId?: string): boolean {
+  const parent = findNode(root, parentId)
+  if (!parent || !isContainer(parent)) return false
+  if (childId && isWithin(root, childId, parentId)) return false
+  return true
+}
+
+/** Removes a node and returns it, so it can be placed elsewhere. */
+export function detachNode(root: DesignNode, id: string): { root: DesignNode; node?: DesignNode } {
+  if (root.id === id) return { root }
+  const node = findNode(root, id)
+  if (!node) return { root }
+  return { root: removeNode(root, id), node }
+}
+
+/**
+ * Moves a node to `index` inside `parentId` within the same tree. `index`
+ * counts the parent's children as they are before the move.
+ */
+export function moveNodeTo(root: DesignNode, id: string, parentId: string, index: number): DesignNode {
+  if (id === root.id || !canDrop(root, parentId, id)) return root
+  const oldParent = parentOf(root, id)
+  const oldIndex = oldParent?.children?.findIndex((c) => c.id === id) ?? -1
+  const { root: without, node } = detachNode(root, id)
+  if (!node) return root
+  const target = oldParent?.id === parentId && oldIndex >= 0 && oldIndex < index ? index - 1 : index
+  return insertChild(without, parentId, node, Math.max(0, target))
+}
+
+/** Gives a subtree fresh ids only where they clash with `taken` (moving between sections). */
+export function remapClashingIds(node: DesignNode, taken: Set<string>): DesignNode {
+  const id = taken.has(node.id) ? uniqueId(node.kind, taken) : node.id
+  taken.add(id)
+  return { ...node, id, children: node.children?.map((c) => remapClashingIds(c, taken)) }
+}
+
+/** Paints a node above (+1) or below (-1) its siblings: z-index when siblings overlap, order otherwise. */
+export function shiftLayer(root: DesignNode, id: string, delta: -1 | 1): DesignNode {
+  const parent = parentOf(root, id)
+  const node = findNode(root, id)
+  if (!parent || !node) return root
+  const overlapping = parent.kind === 'layers' || node.style?.position === 'absolute'
+  if (overlapping) {
+    const z = (node.style?.zIndex ?? 0) + delta
+    return updateNodeStyle(root, id, { zIndex: z === 0 ? undefined : Math.max(-10, Math.min(100, z)) })
+  }
+  return moveNode(root, id, delta)
 }

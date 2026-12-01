@@ -67,7 +67,7 @@ function useGenerationOrchestration() {
 
     const options = useEditorStore.getState().generationOptions
     generateSiteConfig(generationPrompt, controller.signal, options)
-      .then(({ config, source, model, fallbackReason, direction, brief, lint }) => {
+      .then(({ config, source, model, fallbackReason, direction, brief, lint, requirements }) => {
         clearTimeout(timeout)
         if (controller.signal.aborted) return
         setConfig(config)
@@ -76,7 +76,13 @@ function useGenerationOrchestration() {
           if (config.name) renameProject(activeProjectId, config.name)
         }
         clearGeneration()
-        useEditorStore.getState().setLastGeneration({ prompt: generationPrompt, source, model, direction, brief, lint, fallbackReason, at: Date.now() })
+        useEditorStore.getState().setLastGeneration({ prompt: generationPrompt, source, model, direction, brief, lint, requirements, fallbackReason, at: Date.now() })
+        if (requirements && requirements.missing.length > 0) {
+          toast.warning(`The design is missing ${requirements.missing.length} thing${requirements.missing.length > 1 ? 's' : ''} your request asked for.`, {
+            description: `${requirements.missing.map((r) => r.label).join('; ')}. The AI panel can add them.`,
+            duration: 10000,
+          })
+        }
         if (source === 'ai') {
           toast.success(`Generated live by Gemini${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
         } else {

@@ -140,7 +140,7 @@ export function Components() {
 
                 {/* Variant tabs */}
                 {meta.variants.length > 1 && (
-                  <div className="absolute bottom-0 left-0 right-0 flex gap-1 px-2 py-1.5 backdrop-blur-sm bg-bg-0/60">
+                  <div className="absolute bottom-0 left-0 right-0 flex gap-1 px-2 py-1.5 bg-bg-0/60">
                     {meta.variants.map((v, vi) => (
                       <button
                         key={v}

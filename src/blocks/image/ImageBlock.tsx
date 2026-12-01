@@ -68,7 +68,7 @@ export function ImageBlock({ block }: { block: BlockConfig }) {
         : <Placeholder className="w-full h-64 @lg:h-96" />
       }
       {(title || subtitle) && (
-        <div className="absolute inset-0 bg-gradient-to-t from-bg-0/80 to-transparent flex flex-col justify-end p-6 @lg:p-12">
+        <div className="absolute inset-0 bg-bg-0/70 flex flex-col justify-end p-6 @lg:p-12">
           {title && <h2 className="reveal-fade-up reveal-d2 text-2xl @lg:text-3xl font-display font-bold mb-2">{title}</h2>}
           {subtitle && <p className="reveal-fade-up reveal-d3 text-text-1 text-sm @lg:text-base max-w-lg">{subtitle}</p>}
         </div>

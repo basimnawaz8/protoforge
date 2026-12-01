@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useEditorStore } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'
-import { parentOf, removeNode } from '@/lib/composition/tree'
+import { parentOf } from '@/lib/composition/tree'
 import type { DesignNode } from '@/lib/composition/types'
+import { nodeActions, selectedRef } from '@/editor/canvas/node-actions'
 
 export function useKeyboardShortcuts() {
   const navigate = useNavigate()
@@ -49,21 +50,51 @@ export function useKeyboardShortcuts() {
               return
             }
             case 'Delete':
-            case 'Backspace': {
-              const { selectedBlockId, selectedNodeId, selectNode } = useEditorStore.getState()
-              const cfg = useConfigStore.getState()
-              const block = selectedBlockId ? cfg.getActivePageBlocks().find((b) => b.id === selectedBlockId) : undefined
-              if (block?.type === 'composition' && selectedNodeId) {
-                const root = block.props.root as DesignNode
-                if (selectedNodeId === root.id) return
+            case 'Backspace':
+              if (selectedRef()) {
                 e.preventDefault()
-                const parent = parentOf(root, selectedNodeId)
-                cfg.updateBlockProps(block.id, { root: removeNode(root, selectedNodeId) })
-                selectNode(block.id, parent?.id ?? null)
+                nodeActions.remove()
               }
               return
-            }
+            case 'F2':
+              if (selectedRef()) {
+                e.preventDefault()
+                window.dispatchEvent(new Event('pf-rename'))
+              }
+              return
+            case ']':
+              if (selectedRef()) {
+                e.preventDefault()
+                nodeActions.layer(1)
+              }
+              return
+            case '[':
+              if (selectedRef()) {
+                e.preventDefault()
+                nodeActions.layer(-1)
+              }
+              return
+            case 'ArrowUp':
+            case 'ArrowDown':
+              // Alt+Arrow: keyboard alternative to dragging an element
+              if (e.altKey && selectedRef()) {
+                e.preventDefault()
+                nodeActions.reorder(e.key === 'ArrowUp' ? -1 : 1)
+              }
+              return
           }
+        }
+
+        // Element clipboard and structure (Ctrl/Cmd)
+        if ((e.metaKey || e.ctrlKey) && selectedRef()) {
+          const k = e.key.toLowerCase()
+          const run = (ok: boolean) => ok && e.preventDefault()
+          if (k === 'c' && !window.getSelection()?.toString()) return run(nodeActions.copy())
+          if (k === 'x') return run(nodeActions.cut())
+          if (k === 'v') return run(nodeActions.paste())
+          if (k === 'd') return run(nodeActions.duplicate())
+          if (k === 'g' && e.shiftKey) return run(nodeActions.ungroup())
+          if (k === 'g') return run(nodeActions.group())
         }
 
         // Undo/Redo

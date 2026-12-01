@@ -10,6 +10,7 @@ export interface GenerationResult {
   direction?: GenerationOutcome['direction']
   brief?: GenerationOutcome['brief']
   lint?: GenerationOutcome['lint']
+  requirements?: GenerationOutcome['requirements']
 }
 
 /**
@@ -27,5 +28,6 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
     direction: outcome.direction,
     brief: outcome.brief,
     lint: outcome.lint,
+    requirements: outcome.requirements,
   }
 }

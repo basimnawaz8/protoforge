@@ -36,7 +36,7 @@ const ALIASES: Record<string, string> = {
   speed: 'Zap', fast: 'Zap', bolt: 'Zap', lightning: 'Zap', idea: 'Lightbulb', growth: 'TrendingUp',
   trend: 'TrendingUp', time: 'Clock', schedule: 'Calendar', date: 'Calendar', message: 'MessageSquare',
   chat: 'MessageSquare', email: 'Mail', settings: 'Settings', gear: 'Settings', cloud: 'Cloud',
-  api: 'Code', developer: 'Code', server: 'Server', ai: 'Sparkles', magic: 'Sparkles', star: 'Star',
+  api: 'Code', developer: 'Code', server: 'Server', ai: 'Code', magic: 'Star', star: 'Star',
   award: 'Award', trophy: 'Trophy', goal: 'Target', target: 'Target', tasks: 'ListTodo', task: 'ListTodo',
   board: 'Kanban', fire: 'Flame', calories: 'Flame', heart: 'Heart', design: 'Palette', art: 'Brush',
   architecture: 'Building2', building: 'Building2', fashion: 'Shirt', jewelry: 'Gem', luxury: 'Gem',

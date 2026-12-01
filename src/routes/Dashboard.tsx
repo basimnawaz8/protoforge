@@ -185,7 +185,7 @@ function PromptSection() {
 
         {/* Optional Starter Templates Drawer */}
         {showTemplates && (
-          <div className="w-full max-w-[680px] mt-4 p-4 rounded-2xl bg-bg-1/80 border border-border-default animate-fade-in-up">
+          <div className="w-full max-w-[680px] mt-4 p-4 rounded-lg bg-bg-1/80 border border-border-default animate-fade-in-up">
             <div className="text-[10.5px] font-mono text-text-3 uppercase tracking-wider mb-3 flex items-center justify-between">
               <span>Optional Baseline Starters (Click to load directly)</span>
               <span>4 Presets</span>

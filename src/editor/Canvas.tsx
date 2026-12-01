@@ -9,6 +9,7 @@ import { useGoogleFonts } from '@/lib/useGoogleFonts'
 import { splitAppShell } from '@/lib/app-shell'
 import { attachImageFallback } from '@/lib/image-fallback'
 import type { BlockConfig } from '@/blocks/types'
+import { CanvasInteractions } from './canvas/CanvasInteractions'
 import type { DesignNode } from '@/lib/composition/types'
 
 export function Canvas() {
@@ -57,12 +58,13 @@ export function Canvas() {
   const canvasContent = (
     <div
       ref={attachImageFallback}
-      className="themed-canvas @container border rounded-xl min-h-[400px] relative z-[1] overflow-hidden transition-all duration-300"
+      className="themed-canvas @container border rounded-md min-h-[400px] relative z-[1] overflow-hidden"
       style={{ width: viewport === 'desktop' ? '100%' : maxWidth, maxWidth, ...cssVars, fontFamily: 'var(--font-sans)', color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-1)', borderColor: 'var(--color-border-default)' } as React.CSSProperties}
       onClick={(e) => {
         if (e.target === e.currentTarget) selectBlock(null)
       }}
       role="region"
+      data-pf-canvas
       aria-label={`Site preview, ${blocks.length} blocks, ${viewport} viewport`}
     >
       {shell.rail ? (
@@ -80,31 +82,18 @@ export function Canvas() {
 
   return (
     <div className="flex-1 flex items-start justify-center p-6 overflow-auto relative">
-
+      <CanvasInteractions />
       {viewport === 'tablet' ? (
         <div className="relative z-[1]">
-          {/* Tablet frame */}
-          <div className="border-[12px] border-bg-4 rounded-2xl bg-bg-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
-            <div className="rounded-lg overflow-hidden">
-              {canvasContent}
-            </div>
+          {/* Tablet frame: a plain bezel, so the preview reads as a device without decoration */}
+          <div className="border-[10px] border-bg-4 rounded-xl bg-bg-4">
+            <div className="rounded-sm overflow-hidden">{canvasContent}</div>
           </div>
         </div>
       ) : viewport === 'mobile' ? (
         <div className="relative z-[1]">
-          {/* Phone frame */}
-          <div className="border-[10px] border-bg-4 rounded-[2rem] bg-bg-4 shadow-[0_8px_32px_rgba(0,0,0,0.3)]">
-            {/* Notch */}
-            <div className="flex justify-center -mt-[4px] mb-1">
-              <div className="w-24 h-5 bg-bg-4 rounded-b-xl" />
-            </div>
-            <div className="rounded-xl overflow-hidden">
-              {canvasContent}
-            </div>
-            {/* Home indicator */}
-            <div className="flex justify-center mt-2 pb-1">
-              <div className="w-28 h-1 bg-bg-5 rounded-full" />
-            </div>
+          <div className="border-[10px] border-bg-4 rounded-lg bg-bg-4">
+            <div className="rounded-md overflow-hidden">{canvasContent}</div>
           </div>
         </div>
       ) : (

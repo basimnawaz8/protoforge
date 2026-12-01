@@ -311,7 +311,7 @@ export const blockMetadata: BlockMeta[] = [
           subtitle: '5.24% APY continuous risk-adjusted yield generation.',
           tag: 'Treasury Growth',
           size: 'small',
-          icon: 'Sparkles',
+          icon: 'TrendingUp',
         },
         {
           title: 'Developer First API & Webhooks',

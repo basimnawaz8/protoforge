@@ -8,6 +8,9 @@ import { generateSiteConfig } from '@/lib/generate-site'
 import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
 import { findNode, nodeLabel } from '@/lib/composition/tree'
 import type { DesignNode } from '@/lib/composition/types'
+import type { BlockType } from '@/blocks/types'
+import { createBlock } from '@/editor/canvas/library'
+import { checkRequirements, extractRequirements } from '@/lib/prompt-requirements'
 
 interface ChatMessage {
   id: string
@@ -56,6 +59,7 @@ export function AgentPanel() {
   const updateBlock = useConfigStore((s) => s.updateBlock)
   const updateTheme = useConfigStore((s) => s.updateTheme)
   const replaceConfig = useConfigStore((s) => s.replaceConfig)
+  const addBlock = useConfigStore((s) => s.addBlock)
   const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
   const selectedNodeId = useEditorStore((s) => s.selectedNodeId)
   const lastGeneration = useEditorStore((s) => s.lastGeneration)
@@ -110,7 +114,7 @@ export function AgentPanel() {
         const r = await generateSiteConfig(prompt, controller.signal, { direction: direction === 'auto' ? undefined : direction, seed: Date.now() })
         if (r.source !== 'ai') throw new Error(r.fallbackReason || 'The AI model was not reachable, so nothing was changed.')
         replaceConfig(r.config, 'AI redesign')
-        setLastGeneration({ prompt: base, source: r.source, model: r.model, direction: r.direction, brief: r.brief, lint: r.lint, at: Date.now() })
+        setLastGeneration({ prompt: base, source: r.source, model: r.model, direction: r.direction, brief: r.brief, lint: r.lint, requirements: r.requirements, at: Date.now() })
         say(`Redesigned the page${r.direction ? ` in the ${r.direction.name} direction` : ''}${modelNote(r.model)}. Undo restores the previous version.`)
       }
       toast.success('AI edit applied')
@@ -119,6 +123,67 @@ export function AgentPanel() {
       else {
         const msg = err instanceof Error ? err.message : 'AI edit failed'
         say(`Not applied: ${msg}`, 'error')
+        toast.error(msg)
+      }
+    } finally {
+      setBusy(false)
+      abortRef.current = null
+    }
+  }
+
+  // Requirement check against the design as it is now (edits can fix or break it)
+  const check = lastGeneration ? checkRequirements(config, extractRequirements(lastGeneration.prompt)) : null
+
+  /**
+   * Repair: adds what the request asked for and the design lacks, without
+   * touching existing sections. Data widgets are inserted from the library
+   * (with sample rows to replace); everything else becomes one new
+   * AI-designed section.
+   */
+  async function repair() {
+    if (!check || check.missing.length === 0 || busy || !lastGeneration) return
+    const missing = check.missing
+    setMessages((m) => [...m, { id: `u-${Date.now()}`, role: 'user', text: `Add the missing parts: ${missing.map((r) => r.label).join('; ')}` }])
+    setBusy(true)
+    const controller = new AbortController()
+    abortRef.current = controller
+    const insertAt = () => {
+      const bs = useConfigStore.getState().getActivePageBlocks()
+      const last = bs[bs.length - 1]
+      const isFooter = !!last && (last.type === 'footer' || /footer/i.test(`${last.id} ${(last.props.root as DesignNode | undefined)?.name ?? ''}`))
+      return isFooter ? bs.length - 1 : bs.length
+    }
+    const done: string[] = []
+    try {
+      const seen = new Set<string>()
+      for (const r of missing) {
+        if (!r.widget || seen.has(r.widget)) continue
+        seen.add(r.widget)
+        const b = createBlock(r.widget as BlockType)
+        if (!b) continue
+        if (r.widget === 'app-sidebar') {
+          if (r.id === 'mobile') b.variant = 'bottom-tabs'
+          addBlock(b, r.id === 'mobile' ? undefined : 0)
+        } else addBlock(b, insertAt())
+        done.push(`${r.label} (library widget with sample data to replace)`)
+      }
+      const rest = missing.filter((r) => !r.widget)
+      if (rest.length > 0) {
+        const blank = createBlock('composition')!
+        const instruction = `Design a new section for this product: "${lastGeneration.prompt.slice(0, 600)}". The section must provide ${rest.map((r) => r.label).join('; ')}. Use real, specific content for this product (no invented reviews, ratings, logos or statistics). Match the existing theme.`
+        const res = await regenerateBlockWithAI(blank, instruction, controller.signal, config.theme)
+        const props = res.replacementBlock?.props ?? res.updatedProps
+        if (!props) throw new Error('The AI response did not contain a section')
+        addBlock({ ...blank, props }, insertAt())
+        done.push(...rest.map((r) => r.label))
+      }
+      say(`Added ${done.join('; ')}. Existing sections were not changed. Undo removes each addition.`)
+      toast.success('Missing parts added')
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') say('Cancelled.' + (done.length ? ` Already added: ${done.join('; ')}.` : ' Nothing was changed.'))
+      else {
+        const msg = err instanceof Error ? err.message : 'Repair failed'
+        say(`Not fully applied: ${msg}${done.length ? ` Already added: ${done.join('; ')}.` : ''}`, 'error')
         toast.error(msg)
       }
     } finally {
@@ -171,6 +236,30 @@ export function AgentPanel() {
           ))}
         </div>
       </div>
+
+      {check && check.met.length + check.missing.length > 0 && (
+        <section aria-label="What the request asked for" className="border-b border-border-default px-3 py-2 text-[11px] text-text-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-text-1">
+              Request coverage: {check.met.length} of {check.met.length + check.missing.length}
+            </span>
+            {check.missing.length > 0 && (
+              <button type="button" disabled={busy} onClick={repair} className="px-2 py-1 rounded text-[10.5px] bg-bg-2 border border-border-default text-text-0 hover:bg-bg-3 disabled:opacity-40">
+                Add the missing parts
+              </button>
+            )}
+          </div>
+          <ul className="mt-1.5 space-y-0.5" aria-label="Requirements">
+            {check.missing.map((r) => (
+              <li key={r.id} className="text-text-0"><span className="text-status-red">Missing:</span> {r.label}</li>
+            ))}
+            {check.met.map((r) => (
+              <li key={r.id}><span className="text-text-3">Found:</span> {r.label}</li>
+            ))}
+          </ul>
+          <p className="mt-1 text-text-3">Checked by rules in code, not by AI, so a result can be wrong.</p>
+        </section>
+      )}
 
       {lastGeneration && (
         <details className="border-b border-border-default px-3 py-2 text-[11px] text-text-2">
@@ -243,14 +332,14 @@ export function AgentPanel() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={busy}
-            className="flex-1 px-3 py-2 rounded-md border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3"
+            className="flex-1 min-w-0 px-3 py-2 rounded-md border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3"
           />
           {busy ? (
             <button type="button" onClick={() => abortRef.current?.abort()} className="px-3 rounded-md border border-border-default text-[12px] text-text-1 hover:bg-bg-3">
               Cancel
             </button>
           ) : (
-            <button type="submit" className="px-3 rounded-md bg-indigo-600 text-white text-[12px] font-medium hover:bg-indigo-700" aria-label="Send message">
+            <button type="submit" className="shrink-0 px-3 rounded-md bg-indigo-600 text-white text-[12px] font-medium hover:bg-indigo-700" aria-label="Send message">
               Apply
             </button>
           )}

@@ -96,7 +96,7 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
           {items.map((prod) => (
             <div
               key={prod.id}
-              className="group flex flex-col rounded-xl overflow-hidden bg-bg-2 border border-border-default hover:border-green/40 transition-all hover:shadow-xl hover:shadow-black/30"
+              className="group flex flex-col rounded-xl overflow-hidden bg-bg-2 border border-border-default hover:border-green/40 transition-all hover:shadow-black/30"
             >
               {/* Product Image Stage */}
               <div className="aspect-[3/4] w-full bg-bg-3 relative overflow-hidden">
@@ -114,13 +114,13 @@ export function ProductGridBlock({ block }: { block: BlockConfig }) {
 
                 {/* Badge Tag */}
                 {prod.badge && (
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-bg-1/90 backdrop-blur-md text-text-0 border border-border-default">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-bg-1/90 text-text-0 border border-border-default">
                     {prod.badge}
                   </div>
                 )}
 
                 {/* Wishlist Button */}
-                <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg-1/80 backdrop-blur-md border border-border-default flex items-center justify-center text-text-2 hover:text-rose-400 transition-colors opacity-0 group-hover:opacity-100">
+                <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-bg-1/80 border border-border-default flex items-center justify-center text-text-2 hover:text-rose-400 transition-colors opacity-0 group-hover:opacity-100">
                   <Heart className="w-4 h-4" />
                 </button>
               </div>
