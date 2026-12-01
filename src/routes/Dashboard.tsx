@@ -500,6 +500,10 @@ export function Dashboard() {
           )}
         </>
       )}
+      <footer className="px-4 md:px-12 py-6 text-[11px] text-text-3 flex gap-4">
+        <NavLink to="/terms" className="hover:text-text-1 underline-offset-2 hover:underline">Terms of Service</NavLink>
+        <NavLink to="/privacy" className="hover:text-text-1 underline-offset-2 hover:underline">Privacy Policy</NavLink>
+      </footer>
     </div>
   )
 }

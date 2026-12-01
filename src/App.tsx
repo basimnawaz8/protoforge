@@ -7,6 +7,7 @@ import { Components } from './routes/Components'
 import { Deploy } from './routes/Deploy'
 import { Settings } from './routes/Settings'
 import { NotFound } from './routes/NotFound'
+import { Terms, Privacy } from './routes/Legal'
 import { useKeyboardShortcuts } from './lib/useKeyboardShortcuts'
 
 function AppRoutes() {
@@ -21,6 +22,8 @@ function AppRoutes() {
         <Route path="components" element={<Components />} />
         <Route path="deploy" element={<Deploy />} />
         <Route path="settings" element={<Settings />} />
+        <Route path="terms" element={<Terms />} />
+        <Route path="privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
