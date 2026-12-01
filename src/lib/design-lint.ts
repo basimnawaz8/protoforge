@@ -13,7 +13,9 @@ export interface LintReport {
 }
 
 export const BANNED_FONTS = /^(inter|inter tight|inter display|geist|geist sans|geist mono|space grotesk)$/i
-const EMOJI = /(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]|\u{FE0F})/gu
+// Emoji and pictographs. Plain check and cross marks (U+2713, U+2715, U+2717) are
+// kept: they carry meaning in comparison lists.
+const EMOJI = /(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{2712}\u{2714}\u{2716}\u{2718}-\u{27BF}\u{1F000}-\u{1F2FF}]|\u{FE0F})/gu
 const FILLER = /\b(unlock|seamless(ly)?|elevate|revolutioni[sz]e|cutting[- ]edge|next[- ]level|game[- ]chang|supercharge|effortless(ly)?|world[- ]class|best[- ]in[- ]class|synerg)/i
 
 // ---------- colour helpers ----------

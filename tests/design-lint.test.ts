@@ -36,6 +36,15 @@ describe('rule-based design lint', () => {
     const kept = lintDesign(base, 'a sushi bar with customer reviews and key statistics').config
     expect(kept.blocks.map((b) => b.type)).toContain('testimonials')
   })
+  it('keeps plain check and cross marks used in comparison lists', () => {
+    const cfg: SiteConfig = { name: 'x', blocks: [{ id: 'c', type: 'composition', variant: 'default', props: { root: { id: 'r', kind: 'stack', children: [
+      { id: 'a', kind: 'text', text: '✓ Automatic thread parsing' },
+      { id: 'b', kind: 'text', text: '✕ Outdated in weeks' },
+      { id: 'e', kind: 'text', text: 'Launch 🚀' },
+    ] } } }] }
+    const root = lintDesign(cfg, 'saas').config.blocks[0].props.root as { children: { text: string }[] }
+    expect(root.children.map((c) => c.text)).toEqual(['✓ Automatic thread parsing', '✕ Outdated in weeks', 'Launch'])
+  })
   it('produces a structural signature that ignores text', () => {
     expect(structureSignature(base)[2]).toBe('composition:stack(column)[text:body,image]')
   })
