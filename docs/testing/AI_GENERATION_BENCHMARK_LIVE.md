@@ -116,13 +116,13 @@ These counts come straight from the saved JSON in `run1/` and `run2/`. They meas
 **What changed since run 2:** sections are now `composition` trees of primitive nodes instead of fixed library blocks; each run gets a design direction (sampled with a seed when the user picks Auto); the theme has type and shape tokens; the output passes the rule-based lint in the browser. See `docs/AUDIT_REPETITIVE_GENERATION.md` for why.
 
 **Setup**
-- Live calls from a browser page on `https://protoforge-hci.netlify.app` to the deployed `/api/generate` (deploy of commit `1539670`), one request at a time, 11 s apart, random seed per call, direction Auto.
+- Live calls from a browser page on `https://protoforge-hci.netlify.app` to the deployed `/api/generate` (deploy of commit `d0be6d4`; commits pushed during the run changed only browser code), one request at a time, 11 s apart, random seed per call, direction Auto.
 - Server model chain: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemma-4-31b-it`, inside a 28 s deadline. Free-tier key.
 - 10 prompts (one per required domain) plus two extra runs each of the restaurant and SaaS prompts. **These prompts are not the run 1 and run 2 prompts,** so the comparison with earlier runs below is about the pipeline, not a same-prompt A/B.
 - Measured on the **raw server output**, before the browser's lint step. Structure is compared with the same signature as `structureSignature()` in `src/lib/design-lint.ts` (node kinds, grid columns, stack direction, text levels, two levels deep; text ignored).
 - **No screenshots were taken in this run.** The analysis ran inside the browser page; the 134 KB of result JSON was not copied into the repository, because this environment cannot reach the site directly.
 
-**Result:** 13 of 14 calls answered live. The failure was the SaaS prompt: both flash-lite models returned 503 "high demand" and gemma timed out. Answer times 7 to 15 s (median 11.5 s).
+**Result:** 13 of 14 calls answered live. The failure was the SaaS prompt: both flash-lite models returned 503 "high demand" and gemma timed out. Answer times 7 to 15 s (median 12 s).
 
 | # | Prompt (short) | Direction (sampled) | Sections | Display / body font | bg0 | Accent | Images |
 |---|---|---|---|---|---|---|---|
