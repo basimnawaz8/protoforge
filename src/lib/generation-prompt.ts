@@ -76,6 +76,7 @@ Syntax illustration only (do not copy its structure):
 {"id":"intro","type":"composition","variant":"default","props":{"root":{"id":"intro-root","kind":"grid","name":"Intro","style":{"columns":"5fr 7fr","gap":56,"paddingX":64,"paddingY":96,"align":"end","background":"bg0"},"children":[{"id":"intro-title","kind":"text","level":"display","text":"..."},{"id":"intro-copy","kind":"stack","style":{"gap":16},"children":[{"id":"intro-lead","kind":"text","level":"lead","text":"...","style":{"measure":48}},{"id":"intro-cta","kind":"button","text":"...","variant":"outline"}]}]}}}
 
 ## Library widgets (only for real data behaviour)
+A widget is its own block in the page's blocks array, never a node inside a composition tree. Node kinds are only the ten listed in the node schema.
 - app-sidebar: app navigation. variants "sidebar" (desktop rail, put FIRST), "bottom-tabs" (mobile, max 5 items), "default" (top bar). props { appName, workspace?, items: [{ label, icon?, active?, badge? }], userName?, userRole? }
 - dashboard-stats: KPI tiles. variants "cards", "compact". props { title?, subtitle?, items: [{ title, value, change?, isPositive?, timeframe? }] }
 - dashboard-chart: variants "area", "bar". props { title?, subtitle?, total?, change?, points: [{ label, value, secondary? }] }

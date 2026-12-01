@@ -81,3 +81,22 @@ describe('prop shape coercion (from live Gemini output)', () => {
     expect(r.repairedCount).toBe(1)
   })
 })
+
+describe('library widgets nested inside a composition', () => {
+  it('are lifted out into their own blocks instead of being dropped', () => {
+    const raw = {
+      name: 'PM',
+      pages: [{ id: 'p', name: 'Home', path: '/', blocks: [
+        { type: 'composition', props: { root: { id: 'r', kind: 'stack', children: [
+          { id: 't', kind: 'text', level: 'h1', text: 'Studio work' },
+          { id: 'k', kind: 'kanban-board', props: { columns: [{ title: 'Doing', cards: [{ title: 'Brand refresh' }] }] } },
+        ] } } },
+      ] }],
+    }
+    const { config } = validateAndRepairSiteConfig(raw)
+    const types = config.pages![0].blocks.map((b) => b.type)
+    expect(types).toEqual(['composition', 'kanban-board'])
+    const root = config.pages![0].blocks[0].props.root as { children: { kind: string }[] }
+    expect(root.children.map((c) => c.kind)).toEqual(['text'])
+  })
+})

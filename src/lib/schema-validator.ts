@@ -49,7 +49,7 @@ export function validateAndRepairSiteConfig(raw: unknown, defaultName = 'New Pro
       const pageName = typeof p.name === 'string' && p.name ? p.name : (i === 0 ? 'Home' : `Page ${i + 1}`)
       const pagePath = typeof p.path === 'string' && p.path ? p.path : (i === 0 ? '/' : `/${pageName.toLowerCase().replace(/\s+/g, '-')}`)
       
-      const pageBlocks = Array.isArray(p.blocks) ? p.blocks : []
+      const pageBlocks = liftEmbeddedWidgets(Array.isArray(p.blocks) ? p.blocks : [])
       const sanitizedBlocks: BlockConfig[] = []
 
       for (let j = 0; j < pageBlocks.length; j++) {
@@ -69,8 +69,9 @@ export function validateAndRepairSiteConfig(raw: unknown, defaultName = 'New Pro
     allRepairedBlocks = repairedPages[0]?.blocks || []
   } else {
     // Top-level blocks
-    for (let j = 0; j < rawBlocks.length; j++) {
-      const b = rawBlocks[j]
+    const liftedBlocks = liftEmbeddedWidgets(rawBlocks)
+    for (let j = 0; j < liftedBlocks.length; j++) {
+      const b = liftedBlocks[j]
       const { block, repaired } = sanitizeBlock(b, j)
       allRepairedBlocks.push(block)
       if (repaired) repairedCount++
@@ -131,6 +132,48 @@ export function validateAndRepairSiteConfig(raw: unknown, defaultName = 'New Pro
       theme,
     },
   }
+}
+
+const NODE_KINDS = new Set(['stack', 'grid', 'layers', 'text', 'image', 'button', 'icon', 'shape', 'divider', 'input'])
+
+/**
+ * Models sometimes place a library widget (kanban-board, data-table, chart)
+ * as a node inside a composition. The node sanitizer cannot render it and
+ * would drop it, losing the main content of an app screen. Such nodes are
+ * taken out of the tree and placed as their own blocks right after it.
+ */
+export function liftEmbeddedWidgets(rawBlocks: unknown[]): unknown[] {
+  const out: unknown[] = []
+  for (const rb of rawBlocks) {
+    const b = rb as Record<string, unknown> | null
+    const props = b && typeof b.props === 'object' && b.props ? (b.props as Record<string, unknown>) : null
+    const root = props?.root ?? b?.root
+    if (!b || b.type !== 'composition' || !root || typeof root !== 'object') {
+      out.push(rb)
+      continue
+    }
+    const lifted: unknown[] = []
+    const strip = (n: unknown): unknown => {
+      if (!n || typeof n !== 'object' || Array.isArray(n)) return n
+      const o = n as Record<string, unknown>
+      const kind = typeof o.kind === 'string' ? o.kind.trim().toLowerCase() : typeof o.type === 'string' ? o.type.trim().toLowerCase() : ''
+      if (kind && !NODE_KINDS.has(kind) && kind !== 'composition' && VALID_BLOCK_TYPES.has(kind)) {
+        const { kind: _k, type: _t, id: _id, variant, props: wprops, children: _c, style: _s, ...rest } = o
+        void _k; void _t; void _id; void _c; void _s
+        lifted.push({ type: kind, variant, props: wprops && typeof wprops === 'object' ? wprops : rest })
+        return null
+      }
+      if (Array.isArray(o.children)) return { ...o, children: o.children.map(strip).filter((c) => c !== null) }
+      return o
+    }
+    const newRoot = strip(root)
+    if (lifted.length === 0) {
+      out.push(rb)
+      continue
+    }
+    out.push({ ...b, props: { ...(props ?? {}), root: newRoot } }, ...lifted)
+  }
+  return out
 }
 
 function sanitizeBlock(rawBlock: unknown, index: number): { block: BlockConfig; repaired: boolean } {
