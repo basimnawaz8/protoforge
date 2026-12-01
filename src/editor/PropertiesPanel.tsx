@@ -1,6 +1,6 @@
 import { CompositionInspector } from './inspector/CompositionInspector'
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, Code } from 'lucide-react'
+import { ChevronDown, ChevronRight, Code } from '@/lib/ui-icons'
 import type { BlockConfig, BlockType } from '@/blocks/types'
 import { useConfigStore } from '@/store/configStore'
 

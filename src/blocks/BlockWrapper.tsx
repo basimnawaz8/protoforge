@@ -1,5 +1,5 @@
 import { type ReactNode, useRef, useEffect } from 'react'
-import { Copy, Trash2, ChevronUp, ChevronDown, Sparkles } from 'lucide-react'
+import { Copy, Trash2, ChevronUp, ChevronDown, Sparkles } from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'

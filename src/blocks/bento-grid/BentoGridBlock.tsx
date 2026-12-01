@@ -1,4 +1,4 @@
-import { Sparkles, Layers, Shield, Zap, Globe, Code, ArrowUpRight } from 'lucide-react'
+import { Sparkles, Layers, Shield, Zap, Globe, Code, ArrowUpRight } from '@/lib/ui-icons'
 import { resolveIcon } from '../icons'
 import { bentoSpans } from './spans'
 import type { BlockConfig } from '../types'

@@ -7,8 +7,8 @@ import {
   Sun, Tag, Target, Timer, TrendingDown, TrendingUp, Trophy, Truck, User, Users, Utensils, Video, Wallet,
   Wifi, Wrench, Zap, Building2, Pill, Ticket, Bike, Footprints, ChefHat, Wine, Shirt, Gem, Ruler, Brush,
   Kanban, ListTodo, GitBranch, Server, Cpu, Bed, Car, Mountain, Sailboat, Baby, Dog, Recycle, Scale,
-  type LucideIcon,
-} from 'lucide-react'
+  type IconComponent as LucideIcon,
+} from '@/lib/ui-icons'
 
 /**
  * Icons the AI may name. Lookup is case- and separator-insensitive, so

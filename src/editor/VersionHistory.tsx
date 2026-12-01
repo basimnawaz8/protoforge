@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { X, Clock, RotateCcw } from 'lucide-react'
+import { X, Clock, RotateCcw } from '@/lib/ui-icons'
 import { useEditorStore } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'
 

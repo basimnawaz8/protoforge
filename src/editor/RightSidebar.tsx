@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { MousePointer2 } from 'lucide-react'
+import { MousePointer2 } from '@/lib/ui-icons'
 import { useEditorStore } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'
 import { PropertiesPanel } from './PropertiesPanel'

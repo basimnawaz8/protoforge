@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowDownRight, TrendingUp, DollarSign, Users, Activity, CreditCard } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight, TrendingUp, DollarSign, Users, Activity, CreditCard } from '@/lib/ui-icons'
 import { resolveIcon } from '../icons'
 import type { BlockConfig } from '../types'
 

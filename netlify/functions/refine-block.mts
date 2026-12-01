@@ -1,7 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { buildRefinePrompt, type RefineMode } from '../../src/lib/block-refine-prompt'
 import { streamJson } from './_stream'
-import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
+import { callGeminiJsonWithFallback, SERVER_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 
@@ -43,7 +43,7 @@ export default async (req: Request) => {
     try {
       const { data, model } = await callGeminiJsonWithFallback({
         apiKey,
-        model: Netlify.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
+        model: Netlify.env.get('GEMINI_SERVER_MODEL') || SERVER_GEMINI_MODEL,
         userText,
         temperature: 0.7,
         maxOutputTokens: 12000,

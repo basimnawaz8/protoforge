@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CreditCard, BarChart2, Settings, ChevronDown, Bell } from 'lucide-react'
+import { LayoutDashboard, Users, CreditCard, BarChart2, Settings, ChevronDown, Bell } from '@/lib/ui-icons'
 import { resolveIcon } from '../icons'
 import type { BlockConfig } from '../types'
 

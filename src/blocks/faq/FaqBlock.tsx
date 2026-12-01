@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface FaqItem {

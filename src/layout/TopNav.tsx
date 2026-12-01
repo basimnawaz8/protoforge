@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Pencil, Settings, Menu, X, Star } from 'lucide-react'
+import { LayoutDashboard, Pencil, Settings, Menu, X, Star } from '@/lib/ui-icons'
 import { useState } from 'react'
 
 const links = [
@@ -15,7 +15,7 @@ export function TopNav() {
     <header className="h-12 bg-bg-1 border-b border-border-default flex items-center px-4 gap-2 fixed top-0 left-0 right-0 z-50">
       {/* Logo */}
       <NavLink to="/" className="flex items-center gap-2 mr-6 select-none group">
-        <div className="w-6 h-6 rounded-lg bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center shadow-sm shadow-indigo-500/20">
+        <div className="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center">
           <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-none stroke-white stroke-[2.5]" strokeLinecap="round" strokeLinejoin="round">
             <polygon points="12 2 2 7 12 12 22 7 12 2" />
             <polyline points="2 17 12 22 22 17" />

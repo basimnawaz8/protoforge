@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react'
-import { X, Copy, Download, Check, FileCode, Code, Layers } from 'lucide-react'
+import { X, Copy, Download, Check, FileCode, Code, Layers } from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import { exportToHTML, downloadHTML } from '@/lib/export-html'

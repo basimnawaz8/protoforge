@@ -1,5 +1,5 @@
 import type { BlockConfig } from '../types'
-import { ArrowRight, Sparkles } from 'lucide-react'
+import { ArrowRight, Sparkles } from '@/lib/ui-icons'
 
 interface HeroProps {
   badge?: string
@@ -79,7 +79,6 @@ function HeroSplit({ props }: { props: HeroProps }) {
       {/* Visual side */}
       <div className="reveal-fade-up reveal-d3 flex-1 w-full">
         <div className="aspect-[4/3] rounded-xl bg-bg-2 border border-border-default overflow-hidden relative">
-          <div className="absolute inset-0 bg-gradient-to-br from-green/5 to-transparent" />
           <div className="absolute inset-6 border border-dashed border-border-default rounded-lg flex items-center justify-center text-text-3 text-sm">
             Preview
           </div>
@@ -92,9 +91,8 @@ function HeroSplit({ props }: { props: HeroProps }) {
 function HeroGradient({ props }: { props: HeroProps }) {
   return (
     <section className="px-6 @md:px-10 py-20 @md:py-32 text-center relative overflow-hidden">
-      {/* Gradient background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-green/5 via-transparent to-transparent pointer-events-none" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-green/8 rounded-full blur-[100px] pointer-events-none" />
+      {/* The "gradient" variant is kept for old projects; it no longer draws a gradient or glow */}
+      <div className="absolute inset-x-0 top-0 h-px bg-border-default pointer-events-none" />
 
       <div className="relative z-10">
         {props.badge && (

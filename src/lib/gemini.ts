@@ -15,6 +15,13 @@
  */
 
 export const DEFAULT_GEMINI_MODEL = 'gemini-3.6-flash'
+/**
+ * First model for the deployed server functions. Netlify ends a function
+ * response at about 30 s; gemini-3.6-flash often needs longer for a full
+ * page, so the server starts with a faster model. A browser key (Settings)
+ * has no such limit and keeps DEFAULT_GEMINI_MODEL.
+ */
+export const SERVER_GEMINI_MODEL = 'gemini-3.5-flash-lite'
 /** Tried in order after the chosen model when it is overloaded, rate-limited or too slow. */
 export const FALLBACK_GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemma-4-31b-it']
 /** Per-model time limit inside the fallback chain, so one stuck model does not use up the whole budget. */

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { DEFAULT_GEMINI_MODEL, GEMINI_MODEL_STORAGE } from '@/lib/gemini'
 import {
   Settings2, Search as SearchIcon, Key, Check,
-} from 'lucide-react'
+} from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useProjectsStore, type ProjectSettings } from '@/store/projectsStore'
 import { useEditorStore } from '@/store/editorStore'

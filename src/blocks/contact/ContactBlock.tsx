@@ -1,6 +1,6 @@
 import { toast } from 'sonner'
 import type { BlockConfig } from '../types'
-import { Send } from 'lucide-react'
+import { Send } from '@/lib/ui-icons'
 
 interface ContactProps {
   title?: string

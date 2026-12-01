@@ -1,7 +1,7 @@
 import type { Config } from '@netlify/functions'
 import { GENERATION_PROMPT, buildGenerationUserText } from '../../src/lib/generation-prompt'
 import { streamJson } from './_stream'
-import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
+import { callGeminiJsonWithFallback, SERVER_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
 
 // Server-side generation for the deployed demo: the Gemini key stays in the
 // Netlify environment (GEMINI_API_KEY) and never reaches the browser.
@@ -37,7 +37,7 @@ export default async (req: Request) => {
     try {
       const { data, model } = await callGeminiJsonWithFallback({
         apiKey,
-        model: Netlify.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
+        model: Netlify.env.get('GEMINI_SERVER_MODEL') || SERVER_GEMINI_MODEL,
         userText,
         systemText: GENERATION_PROMPT,
         temperature: 0.9,

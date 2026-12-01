@@ -1,5 +1,5 @@
 import type { BlockConfig } from '../types'
-import { Menu } from 'lucide-react'
+import { Menu } from '@/lib/ui-icons'
 
 interface NavbarProps {
   logo: string

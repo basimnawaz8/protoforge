@@ -1,4 +1,4 @@
-import { ImageIcon } from 'lucide-react'
+import { ImageIcon } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface GalleryImage {
@@ -18,7 +18,7 @@ function ImageCard({ image, tall }: { image: GalleryImage; tall?: boolean }) {
       {image.src ? (
         <img src={image.src} alt={image.alt || ''} className="w-full h-full object-cover" />
       ) : (
-        <div className="w-full h-full min-h-[140px] bg-gradient-to-br from-bg-3 to-bg-4 flex items-center justify-center">
+        <div className="w-full h-full min-h-[140px] bg-bg-3 flex items-center justify-center">
           <ImageIcon size={24} className="text-text-3" />
         </div>
       )}

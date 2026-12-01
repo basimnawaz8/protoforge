@@ -1,4 +1,4 @@
-import { Plus, MoreHorizontal, Clock, Tag } from 'lucide-react'
+import { Plus, MoreHorizontal, Clock, Tag } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface KanbanCard {

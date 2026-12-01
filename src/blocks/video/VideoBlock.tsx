@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react'
+import { Play } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 function extractYouTubeId(url: string): string | null {
@@ -13,7 +13,7 @@ function extractVimeoId(url: string): string | null {
 
 function Placeholder() {
   return (
-    <div className="w-full aspect-video bg-gradient-to-br from-bg-3 to-bg-4 rounded-lg flex items-center justify-center">
+    <div className="w-full aspect-video bg-bg-3 rounded-lg flex items-center justify-center">
       <div className="w-14 h-14 rounded-full bg-bg-5/50 border border-border-default flex items-center justify-center">
         <Play size={24} className="text-text-3 ml-0.5" />
       </div>

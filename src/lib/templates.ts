@@ -103,7 +103,7 @@ const templates: Template[] = [
 ]
 
 // Metadata for the 4 featured template cards on Dashboard
-// icon: lucide-react icon name, mapped in rendering components
+// icon: icon name from src/blocks/icons.ts (Phosphor), mapped in rendering components
 export const templateMeta = [
   { id: 'portfolio', name: 'Portfolio', description: 'Showcase your work and skills', accent: '#06b6d4', blockCount: 7, templateIndex: 0, icon: 'Briefcase' },
   { id: 'restaurant', name: 'Restaurant', description: 'Menu, reservations, and ambiance', accent: '#e8a838', blockCount: 7, templateIndex: 1, icon: 'UtensilsCrossed' },

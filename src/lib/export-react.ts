@@ -19,16 +19,13 @@ export function exportToReactTSX(config: SiteConfig): string {
   const iconNames = new Set<string>()
   for (const b of blocks) if (b.type === 'composition' && b.props.root) collectIconNames(b.props.root as DesignNode, iconNames)
   const hasComposition = blocks.some((b) => b.type === 'composition')
-  const phosphorImport = iconNames.size ? `import { ${[...iconNames].sort().join(', ')} } from '@phosphor-icons/react';\n` : ''
+  // Icons used by the library-block templates below, under the names those templates use.
+  const specifiers = new Set<string>(['Check', 'ArrowRight', 'List as Menu', 'X', 'CaretDown as ChevronDown', 'Star', 'Shield', 'Lightning as Zap', 'Globe', ...iconNames])
+  const phosphorImport = `import { ${[...specifiers].sort().join(', ')} } from '@phosphor-icons/react';\n`
   const themeVars = hasComposition ? JSON.stringify({ ...themeToCSS(resolveTheme(config.theme)), containerType: 'inline-size', fontFamily: 'var(--font-sans)', color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-0)' }) : ''
 
   let code = `import React, { useState } from 'react';
 ${phosphorImport}
-import { 
-  Check, ArrowRight, Menu, X, ChevronDown, 
-  Star, Shield, Zap, Sparkles, Globe 
-} from 'lucide-react';
-
 // ProtoForge Generated Prototype: ${siteName}
 // Generated with ProtoForge (Prompt-to-UI Prototype Generator)
 
@@ -94,7 +91,6 @@ function generateBlockTSX(block: BlockConfig): string {
       {/* Hero Section */}
       <section className="py-20 lg:py-28 px-4 sm:px-6 max-w-5xl mx-auto text-center">
         ${badge ? `<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-green text-green border border-green mb-6">
-          <Sparkles className="w-3.5 h-3.5" />
           <span>${escapeString(badge)}</span>
         </div>` : ''}
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">

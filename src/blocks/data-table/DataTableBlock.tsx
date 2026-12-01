@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Search, Filter, MoreHorizontal, ArrowUpDown, CheckCircle2, Clock, AlertCircle } from 'lucide-react'
+import { Search, Filter, MoreHorizontal, ArrowUpDown, CheckCircle2, Clock, AlertCircle } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface TableRow {

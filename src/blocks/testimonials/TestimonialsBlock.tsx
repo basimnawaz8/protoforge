@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Star, Quote } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface Testimonial {

@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 export function BannerBlock({ block }: { block: BlockConfig }) {

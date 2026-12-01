@@ -2,9 +2,9 @@ import type { BlockConfig } from '../types'
 import {
   Blocks, Code, Bot, Zap, Shield, Globe,
   Layers, Palette, Rocket, Star, Lock, Settings,
-} from 'lucide-react'
+} from '@/lib/ui-icons'
 import { resolveIcon } from '../icons'
-import type { LucideIcon } from 'lucide-react'
+import type { IconComponent as LucideIcon } from '@/lib/ui-icons'
 
 interface FeatureItem {
   icon?: string

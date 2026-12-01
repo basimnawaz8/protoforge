@@ -1,9 +1,9 @@
-import { ImageIcon } from 'lucide-react'
+import { ImageIcon } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 function Placeholder({ className }: { className?: string }) {
   return (
-    <div className={`bg-gradient-to-br from-bg-3 to-bg-4 flex items-center justify-center ${className || ''}`}>
+    <div className={`bg-bg-3 flex items-center justify-center ${className || ''}`}>
       <ImageIcon size={32} className="text-text-3" />
     </div>
   )

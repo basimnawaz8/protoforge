@@ -1,6 +1,6 @@
 import { toast } from 'sonner'
 import type { BlockConfig } from '../types'
-import { Mail } from 'lucide-react'
+import { Mail } from '@/lib/ui-icons'
 
 interface NewsletterProps {
   title?: string

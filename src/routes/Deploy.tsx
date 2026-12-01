@@ -9,7 +9,7 @@ import {
   Check,
   Loader2,
   RefreshCw,
-} from 'lucide-react'
+} from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'

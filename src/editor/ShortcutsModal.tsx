@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@/lib/ui-icons'
 import { useEditorStore } from '@/store/editorStore'
 
 const shortcutGroups = [

@@ -6,7 +6,7 @@ import {
   Copy, Trash2, GripVertical, Plus, Search, Minus, Flag,
   FileText, ImageIcon, Play, GalleryHorizontalEnd,
   TrendingUp, BarChart2, Table, Kanban, Sidebar, LayoutGrid, ShoppingBag,
-} from 'lucide-react'
+} from '@/lib/ui-icons'
 import {
   DndContext,
   closestCenter,

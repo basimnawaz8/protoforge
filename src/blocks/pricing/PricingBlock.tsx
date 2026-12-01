@@ -1,5 +1,5 @@
 import type { BlockConfig } from '../types'
-import { Check, Star } from 'lucide-react'
+import { Check, Star } from '@/lib/ui-icons'
 
 interface PricingTier {
   name: string

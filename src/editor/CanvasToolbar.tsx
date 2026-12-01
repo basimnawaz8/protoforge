@@ -12,7 +12,7 @@ import {
   Plus,
   HelpCircle,
   Download,
-} from 'lucide-react'
+} from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useEditorStore, type Viewport } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'

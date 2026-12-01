@@ -1,4 +1,4 @@
-import { ShoppingBag, Heart } from 'lucide-react'
+import { ShoppingBag, Heart } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface ProductItem {

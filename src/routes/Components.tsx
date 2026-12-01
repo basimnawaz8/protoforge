@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Plus, Code, Search } from 'lucide-react'
+import { Plus, Code, Search } from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { blockMetadata, categories } from '@/lib/block-metadata'
 import { RenderBlock } from '@/blocks/registry'

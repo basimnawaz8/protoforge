@@ -1,5 +1,5 @@
 import { useEffect, useReducer } from 'react'
-import { X } from 'lucide-react'
+import { X } from '@/lib/ui-icons'
 import { useEditorStore } from '@/store/editorStore'
 
 const steps = [
@@ -73,14 +73,6 @@ export function GenerationOverlay() {
       {/* Backdrop */}
       <div className="absolute inset-0 bg-bg-0/90 backdrop-blur-md" />
 
-      {/* Animated glow orb */}
-      <div
-        className="absolute w-[400px] h-[400px] rounded-full opacity-20 blur-[100px]"
-        style={{
-          background: 'radial-gradient(circle, rgba(99, 102, 241, 0.4) 0%, transparent 70%)',
-          animation: 'gen-orb 4s ease-in-out infinite',
-        }}
-      />
 
       <div className="relative flex flex-col items-center gap-8 max-w-md px-8">
         {/* Wireframe animation */}

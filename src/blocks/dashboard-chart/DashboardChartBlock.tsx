@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { BarChart3, ArrowUpRight } from 'lucide-react'
+import { BarChart3, ArrowUpRight } from '@/lib/ui-icons'
 import type { BlockConfig } from '../types'
 
 interface DataPoint {
@@ -70,7 +70,6 @@ export function DashboardChartBlock({ block }: { block: BlockConfig }) {
     <section className="px-6 @md:px-10 py-8 bg-bg-0">
       <div className="max-w-7xl mx-auto rounded-xl bg-bg-2 border border-border-default p-6 shadow-xl relative overflow-hidden">
         {/* Ambient Top Glow */}
-        <div className="absolute top-0 right-1/4 w-96 h-40 bg-green/10 rounded-full blur-[80px] pointer-events-none" />
 
         <div className="relative z-10 flex flex-col @md:flex-row items-start @md:items-center justify-between gap-4 mb-6 pb-4 border-b border-border-subtle">
           <div>

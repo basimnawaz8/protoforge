@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState, type ReactNode } from 'react'
-import { CaretDown } from '@phosphor-icons/react'
+import { ChevronDown as CaretDown } from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import type { ThemeConfig } from '@/blocks/types'

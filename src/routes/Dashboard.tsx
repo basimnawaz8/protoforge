@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import { getGeminiModel } from '@/lib/gemini'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from 'lucide-react'
+import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from '@/lib/ui-icons'
 import { NavLink } from 'react-router-dom'
 import { useProjectsStore, type Project } from '@/store/projectsStore'
 import { useConfigStore, defaultConfig } from '@/store/configStore'
@@ -120,19 +120,19 @@ function PromptSection() {
             />
 
             {/* Bottom bar */}
-            <div className="flex items-center justify-between px-4 pb-3 pt-1">
-              <div className="flex items-center gap-1.5 animate-fade-in stagger-4">
+            <div className="flex flex-wrap items-center justify-between gap-y-2 px-4 pb-3 pt-1">
+              <div className="flex flex-wrap items-center gap-1.5 animate-fade-in stagger-4">
                 {suggestions.map((s) => (
                   <button
                     key={s.label}
                     onClick={() => { setPrompt(s.prompt); textareaRef.current?.focus() }}
-                    className="px-2.5 py-1 rounded-full text-text-3 text-[11px] border border-border-default hover:text-text-0 hover:bg-bg-3 hover:border-border-hover transition-all"
+                    className="px-2.5 py-1 rounded-full whitespace-nowrap text-text-3 text-[11px] border border-border-default hover:text-text-0 hover:bg-bg-3 hover:border-border-hover transition-all"
                   >
                     {s.label}
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-2 shrink-0 ml-3">
+              <div className="flex items-center gap-2 shrink-0 ml-auto">
                 <label className="flex items-center gap-1.5 text-[11px] text-text-3">
                   <span className="hidden sm:inline">Direction</span>
                   <select
@@ -156,7 +156,7 @@ function PromptSection() {
                 <button
                   onClick={() => generate(prompt)}
                   disabled={!prompt.trim()}
-                  className="px-5 py-2.5 rounded-md bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-md whitespace-nowrap bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed inline-flex items-center gap-2"
                 >
                   Generate design
                 </button>
@@ -307,10 +307,6 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Thumbnail */}
       <div className="h-32 bg-bg-2 relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.04] group-hover:opacity-[0.08] transition-opacity duration-300"
-          style={{ background: `linear-gradient(135deg, ${accent}, transparent)` }}
-        />
 
         {/* Action buttons */}
         <div className="absolute top-2 right-2 z-10 flex gap-1">
