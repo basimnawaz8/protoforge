@@ -13,7 +13,7 @@ import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { useProjectsStore } from '@/store/projectsStore'
 import { generateSiteConfig } from '@/lib/generate-site'
-import { generationBudgetMs, providerLabel } from '@/lib/ai-settings'
+import { generationBudgetMs, providerLabel, resolveClientProviders } from '@/lib/ai-settings'
 import { templateMeta, buildTemplate } from '@/lib/templates'
 import { hexToRgb } from '@/lib/theme-presets'
 
@@ -85,12 +85,20 @@ function useGenerationOrchestration() {
           })
         }
         if (source === 'ai') {
-          toast.success(`Generated live via ${providerLabel(provider)}${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
+          const by = !provider || provider === 'gemini' ? 'Gemini' : providerLabel(provider)
+          toast.success(`Generated live by ${by}${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
         } else {
-          toast.warning('Live AI was not used. This layout came from the offline rule-based synthesizer.', {
-            description: fallbackReason,
-            duration: 10000,
-          })
+          const activeProviders = resolveClientProviders()
+          const nonGeminiConfigured = activeProviders.some((p) => p.id !== 'gemini')
+          toast.warning(
+            nonGeminiConfigured
+              ? 'Live AI was not used (all configured providers failed). This layout came from the offline rule-based synthesizer.'
+              : 'Gemini was not used. This layout came from the offline rule-based synthesizer.',
+            {
+              description: fallbackReason,
+              duration: 10000,
+            },
+          )
         }
       })
       .catch((err) => {
