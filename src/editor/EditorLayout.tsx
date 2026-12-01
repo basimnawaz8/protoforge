@@ -13,6 +13,7 @@ import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { useProjectsStore } from '@/store/projectsStore'
 import { generateSiteConfig } from '@/lib/generate-site'
+import { generationBudgetMs, providerLabel } from '@/lib/ai-settings'
 import { templateMeta, buildTemplate } from '@/lib/templates'
 import { hexToRgb } from '@/lib/theme-presets'
 
@@ -57,17 +58,17 @@ function useGenerationOrchestration() {
     const controller = new AbortController()
     abortRef.current = controller
 
-    // Timeout after 30s to prevent infinite loading
+    // Safety net sized from the configured providers so slow local models aren't cut off.
     const timeout = setTimeout(() => {
       controller.abort()
       setGenerationError('Generation timed out')
-      toast.error('Generation timed out. Try again or add a Gemini API key in Settings.')
+      toast.error('Generation timed out. Try again or add another AI provider in Settings.')
       clearGeneration()
-    }, 120000)
+    }, Math.max(120000, generationBudgetMs()))
 
     const options = useEditorStore.getState().generationOptions
     generateSiteConfig(generationPrompt, controller.signal, options)
-      .then(({ config, source, model, fallbackReason, direction, brief, lint, requirements }) => {
+      .then(({ config, source, provider, model, fallbackReason, direction, brief, lint, requirements }) => {
         clearTimeout(timeout)
         if (controller.signal.aborted) return
         setConfig(config)
@@ -84,9 +85,9 @@ function useGenerationOrchestration() {
           })
         }
         if (source === 'ai') {
-          toast.success(`Generated live by Gemini${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
+          toast.success(`Generated live via ${providerLabel(provider)}${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
         } else {
-          toast.warning('Gemini was not used. This layout came from the offline rule-based synthesizer.', {
+          toast.warning('Live AI was not used. This layout came from the offline rule-based synthesizer.', {
             description: fallbackReason,
             duration: 10000,
           })

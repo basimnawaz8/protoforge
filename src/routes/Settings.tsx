@@ -1,9 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
-import { DEFAULT_GEMINI_MODEL, GEMINI_MODEL_STORAGE } from '@/lib/gemini'
 import {
   Settings2, Search as SearchIcon, Key, Check,
 } from '@/lib/ui-icons'
-import { toast } from 'sonner'
+import { AiProvidersSettings } from '@/components/AiProvidersSettings'
 import { useProjectsStore, type ProjectSettings } from '@/store/projectsStore'
 import { useEditorStore } from '@/store/editorStore'
 
@@ -124,53 +123,6 @@ function SeoPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
 }
 
 function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> }) {
-  const [geminiKey, setGeminiKey] = useState(
-    localStorage.getItem('protoforge-gemini-key') || localStorage.getItem('openpage-gemini-key') || ''
-  )
-  const [showKey, setShowKey] = useState(false)
-  const [testing, setTesting] = useState(false)
-  const [model, setModel] = useState(localStorage.getItem(GEMINI_MODEL_STORAGE) || '')
-
-  function handleModelChange(value: string) {
-    setModel(value)
-    if (value.trim()) localStorage.setItem(GEMINI_MODEL_STORAGE, value.trim())
-    else localStorage.removeItem(GEMINI_MODEL_STORAGE)
-  }
-
-  function handleKeyChange(value: string) {
-    setGeminiKey(value)
-    if (value) {
-      localStorage.setItem('protoforge-gemini-key', value)
-      localStorage.setItem('openpage-gemini-key', value)
-    } else {
-      localStorage.removeItem('protoforge-gemini-key')
-      localStorage.removeItem('openpage-gemini-key')
-    }
-  }
-
-  async function handleTest() {
-    if (!geminiKey) return
-    setTesting(true)
-    try {
-      const activeModel = model.trim() || DEFAULT_GEMINI_MODEL
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(activeModel)}`,
-        { headers: { 'x-goog-api-key': geminiKey } },
-      )
-      if (res.ok) {
-        toast.success(`Key works and ${activeModel} is available`)
-      } else if (res.status === 404) {
-        toast.error(`Key works, but model "${activeModel}" was not found`)
-      } else {
-        toast.error(`Key rejected by Gemini: ${res.status}`)
-      }
-    } catch {
-      toast.error('Connection failed')
-    } finally {
-      setTesting(false)
-    }
-  }
-
   return (
     <div>
       <h2 className="text-lg font-semibold mb-4">API Keys</h2>
@@ -186,46 +138,8 @@ function ApiPanel({ settings }: { settings: ReturnType<typeof useSettingsState> 
         </p>
       </FieldGroup>
 
-      <FieldGroup label="Gemini API Key">
-        <div className="flex gap-2">
-          <input
-            type={showKey ? 'text' : 'password'}
-            value={geminiKey}
-            placeholder="AIza..."
-            onChange={(e) => handleKeyChange(e.target.value)}
-            className="flex-1 px-3 py-2 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3 transition-colors font-mono"
-          />
-          <button
-            onClick={() => setShowKey(!showKey)}
-            className="px-3 py-2 rounded-lg border border-border-default bg-bg-2 text-text-2 text-[12px] hover:text-text-0 hover:bg-bg-3 transition-colors shrink-0"
-          >
-            {showKey ? 'Hide' : 'Show'}
-          </button>
-          <button
-            onClick={handleTest}
-            disabled={!geminiKey || testing}
-            className="px-3 py-2 rounded-lg bg-indigo-500/15 text-indigo-400 text-[12px] font-medium hover:bg-indigo-500/25 transition-colors shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            {testing ? 'Testing...' : 'Test'}
-          </button>
-        </div>
-        <p className="text-[11px] text-text-3 mt-1.5">
-          Used for client-side AI generation. Get one at{' '}
-          <span className="text-text-2">aistudio.google.com</span>
-        </p>
-      </FieldGroup>
-
-      <FieldGroup label="Gemini Model">
-        <input
-          type="text"
-          value={model}
-          placeholder={DEFAULT_GEMINI_MODEL}
-          onChange={(e) => handleModelChange(e.target.value)}
-          className="w-full px-3 py-2 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3 transition-colors font-mono"
-        />
-        <p className="text-[11px] text-text-3 mt-1.5">
-          Leave empty to use {DEFAULT_GEMINI_MODEL}. Test checks the key against this model.
-        </p>
+      <FieldGroup label="AI Providers">
+        <AiProvidersSettings />
       </FieldGroup>
 
     </div>
