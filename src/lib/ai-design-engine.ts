@@ -1,5 +1,6 @@
 import type { SiteConfig, BlockConfig, ThemeConfig } from '@/blocks/types'
-import { GENERATION_PROMPT } from '@/lib/generation-prompt'
+import { GENERATION_PROMPT, buildGenerationUserText } from '@/lib/generation-prompt'
+import { lintDesign, type LintReport } from '@/lib/design-lint'
 import { validateAndRepairSiteConfig } from '@/lib/schema-validator'
 import { callGeminiJsonWithFallback, getGeminiKey, getGeminiModel } from '@/lib/gemini'
 
@@ -30,6 +31,29 @@ export interface GenerationOutcome {
   model?: string
   /** Why the offline synthesizer was used instead of Gemini. */
   fallbackReason?: string
+  /** Design direction the model was asked to follow. */
+  direction?: { id: string; name: string; source: 'user' | 'sampled'; moves?: string[] }
+  /** The model's own design brief (as returned; not verified). */
+  brief?: Record<string, unknown>
+  /** Rule-based design checks and repairs applied after generation. */
+  lint?: LintReport
+}
+
+export interface GenerateOptions {
+  direction?: string
+  seed?: number
+}
+
+function finish(raw: unknown, prompt: string): { config: SiteConfig; brief?: Record<string, unknown>; lint: LintReport } {
+  const validated = validateAndRepairSiteConfig(raw, prompt).config
+  const { config, report } = lintDesign(validated, prompt)
+  const b = raw && typeof raw === 'object' ? (raw as Record<string, unknown>).brief : undefined
+  const brief = b && typeof b === 'object' && !Array.isArray(b) ? (b as Record<string, unknown>) : undefined
+  if (config.theme && raw && typeof raw === 'object') {
+    const d = (raw as Record<string, { name?: string }>)._direction
+    if (d?.name) config.theme.direction = d.name
+  }
+  return { config, brief, lint: report }
 }
 
 /**
@@ -1469,7 +1493,8 @@ Every commission begins with an eight-week solar and acoustic survey of the topo
  * 3. If absent or fails, synthesizes tailored layout architecture matching prompt semantics
  * 4. Never outputs a static generic template
  */
-export async function generateSiteConfig(prompt: string, signal?: AbortSignal): Promise<GenerationOutcome> {
+export async function generateSiteConfig(prompt: string, signal?: AbortSignal, options: GenerateOptions = {}): Promise<GenerationOutcome> {
+  const seed = options.seed ?? Date.now()
   const apiKey = getGeminiKey()
   const model = getGeminiModel()
   let fallbackReason: string | undefined
@@ -1477,8 +1502,8 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
   // 1. Gemini direct (key from Settings or .env.local)
   if (apiKey) {
     try {
-      const { config, model: usedModel } = await callGeminiDirect(prompt, apiKey, model, signal)
-      return { config, source: 'gemini', model: usedModel }
+      const r = await callGeminiDirect(prompt, apiKey, model, signal, { ...options, seed })
+      return { source: 'gemini', ...r }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw err
       fallbackReason = err instanceof Error ? err.message : String(err)
@@ -1492,7 +1517,7 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
       const res = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt }),
+        body: JSON.stringify({ prompt, direction: options.direction, seed }),
         signal,
       })
       const contentType = res.headers.get('content-type') || ''
@@ -1501,8 +1526,8 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal): 
         // Streamed server responses are always 200 and carry errors in the body
         if (res.ok && !raw?.error) {
           const model = typeof raw?._model === 'string' ? raw._model : res.headers.get('x-gemini-model') || undefined
-          const validated = validateAndRepairSiteConfig(raw, prompt).config
-          return { config: validated, source: 'gemini', model }
+          const { config, brief, lint } = finish(raw, prompt)
+          return { config, source: 'gemini', model, brief, lint, direction: raw?._direction }
         }
         fallbackReason = raw?.error ? String(raw.error) : `Server generation failed (${res.status})`
       } else {
@@ -1531,23 +1556,22 @@ async function callGeminiDirect(
   prompt: string,
   apiKey: string,
   model: string,
-  signal?: AbortSignal,
-): Promise<{ config: SiteConfig; model: string }> {
+  signal: AbortSignal | undefined,
+  options: GenerateOptions,
+): Promise<Omit<GenerationOutcome, 'source'>> {
   // The rule-based domain guess is deliberately NOT passed to Gemini: it
   // pushed every prompt towards one of ten fixed recipes.
-  const userContent = `Design a UI prototype for this request:
-
-"${prompt}"
-
-Follow the design reasoning steps. Return ONLY the JSON object.`
-
+  const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed: options.seed })
   const { data, model: usedModel } = await callGeminiJsonWithFallback({
     apiKey,
     model,
-    userText: userContent,
+    userText: text,
     systemText: GENERATION_PROMPT,
-    temperature: 0.75,
+    temperature: 0.9,
+    maxOutputTokens: 20000,
     signal,
   })
-  return { config: validateAndRepairSiteConfig(data, prompt).config, model: usedModel }
+  const direction = { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves }
+  const { config, brief, lint } = finish({ ...(data as object), _direction: direction }, prompt)
+  return { config, model: usedModel, brief, lint, direction }
 }

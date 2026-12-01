@@ -1,5 +1,6 @@
 import type { SiteConfig, BlockConfig, PageConfig, ThemeConfig } from '@/blocks/types'
 import { blockMetadata } from '@/lib/block-metadata'
+import { sanitizeNodeTree } from '@/lib/composition/validate'
 
 const VALID_BLOCK_TYPES = new Set<string>(blockMetadata.map((b) => b.type))
 const VARIANT_MAP = Object.fromEntries(blockMetadata.map((b) => [b.type, new Set(b.variants)]))
@@ -162,6 +163,23 @@ function sanitizeBlock(rawBlock: unknown, index: number): { block: BlockConfig; 
   }
 
   const id = typeof b.id === 'string' && b.id.trim() ? b.id.trim() : `block-${type}-${index + 1}`
+
+  if (type === 'composition') {
+    // Composition trees are validated node by node instead of being merged
+    // with sample props (merging would leak the sample layout into AI output).
+    const rawProps = b.props && typeof b.props === 'object' ? (b.props as Record<string, unknown>) : {}
+    const log = { repaired: 0, notes: [] as string[] }
+    const root = sanitizeNodeTree(rawProps.root ?? (b as Record<string, unknown>).root, log)
+    if (!root) {
+      return {
+        block: { id, type: 'content', variant: 'prose', props: { body: '' } },
+        repaired: true,
+      }
+    }
+    const props: Record<string, unknown> = { root }
+    if (typeof rawProps.intent === 'string') props.intent = rawProps.intent.slice(0, 300)
+    return { block: { id, type: 'composition', variant: 'default', props }, repaired: repaired || log.repaired > 0 }
+  }
   const defaultProps = DEFAULT_PROPS_MAP[type] || {}
   const rawProps = b.props && typeof b.props === 'object' ? (b.props as Record<string, unknown>) : {}
 

@@ -20,6 +20,7 @@ const blockIcons: Record<BlockType, typeof Layout> = {
   'app-sidebar': Sidebar,
   'bento-grid': LayoutGrid,
   'product-grid': ShoppingBag,
+  composition: Grid3X3,
 }
 
 function ComponentsPanel() {

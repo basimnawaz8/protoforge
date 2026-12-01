@@ -1,6 +1,8 @@
 import type { SiteConfig, BlockConfig } from '@/blocks/types'
 import { resolveTheme } from '@/lib/theme-presets'
 import { IMAGE_PLACEHOLDER } from '@/lib/image-fallback'
+import { compositionToHtml, preloadIconSvgs } from '@/lib/composition/export'
+import type { ThemeConfig } from '@/blocks/types'
 
 export interface ExportSiteSettings {
   siteName?: string
@@ -16,6 +18,8 @@ export interface ExportSiteSettings {
 
 export interface ExportSiteOptions {
   settings?: ExportSiteSettings
+  /** SVG markup for icons used by composition blocks (see preloadIconSvgs). */
+  iconSvgs?: Map<string, string>
 }
 
 // ---------------------------------------------------------------------------
@@ -39,6 +43,12 @@ function renderLink(text: string, url?: string, className?: string): string {
     return `<a href="${escapeHtml(url)}"${cls}>${escaped}</a>`
   }
   return `<span${cls}>${escaped}</span>`
+}
+
+function onAccent(hex: string): string {
+  const h = hex.replace('#', '')
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45 ? '#0b0b0f' : '#ffffff'
 }
 
 function googleFontUrl(fonts: string[]): string {
@@ -1152,8 +1162,10 @@ ${logosHtml}
 // Block dispatcher
 // ---------------------------------------------------------------------------
 
-function renderBlock(block: BlockConfig): string {
+function renderBlock(block: BlockConfig, theme?: Partial<ThemeConfig>, icons?: Map<string, string>): string {
   switch (block.type) {
+    case 'composition':
+      return compositionToHtml(block, theme, icons)
     case 'navbar':
       return renderNavbar(block)
     case 'hero':
@@ -1304,7 +1316,7 @@ export function exportSiteToHTML(config: SiteConfig, options?: ExportSiteOptions
 
   const hasFaq = config.blocks.some((b) => b.type === 'faq')
 
-  const blocksHtml = config.blocks.map((b) => renderBlock(b)).join('\n\n')
+  const blocksHtml = config.blocks.map((b) => renderBlock(b, config.theme, options?.iconSvgs)).join('\n\n')
 
   const pageTitle = (settings?.seoTitle || settings?.siteName || config.name || 'Website').trim()
   const pageDescription = (settings?.seoDescription || settings?.siteDescription || '').trim()
@@ -1451,6 +1463,7 @@ ${ogDescriptionMeta}${ogImageMeta}${faviconLink}
       --color-text-3: ${theme.text3};
       --color-green: ${theme.accent};
       --color-green-dim: ${theme.accentDim};
+      --color-on-accent: ${onAccent(theme.accent)};
       --color-border-default: ${theme.borderDefault};
       --color-border-subtle: ${theme.borderSubtle};
       --color-border-hover: ${theme.borderHover};
@@ -1465,6 +1478,7 @@ ${ogDescriptionMeta}${ogImageMeta}${faviconLink}
 
     body {
       margin: 0;
+      container-type: inline-size;
       background-color: ${theme.bg0};
       color: ${theme.text0};
       font-family: "${theme.fontSans}", -apple-system, system-ui, sans-serif;
@@ -1509,7 +1523,8 @@ export async function exportToHTML(
   config: SiteConfig,
   options?: ExportSiteOptions
 ): Promise<string> {
-  return exportSiteToHTML(config, options)
+  const iconSvgs = options?.iconSvgs ?? (await preloadIconSvgs(config))
+  return exportSiteToHTML(config, { ...options, iconSvgs })
 }
 
 export function downloadHTML(html: string, filename: string): void {

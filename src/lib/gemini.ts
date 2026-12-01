@@ -120,6 +120,8 @@ interface GeminiJsonOptions {
   systemText?: string
   temperature?: number
   signal?: AbortSignal
+  /** Upper bound on response length. */
+  maxOutputTokens?: number
   /** Fallback chain only: time limit per model (default 30s). */
   perModelTimeoutMs?: number
 }
@@ -133,7 +135,11 @@ export async function callGeminiJson<T = unknown>(opts: GeminiJsonOptions): Prom
   const model = opts.model || getGeminiModel()
   const body: Record<string, unknown> = {
     contents: [{ role: 'user', parts: [{ text: opts.userText }] }],
-    generationConfig: { responseMimeType: 'application/json', temperature: opts.temperature ?? 0.75 },
+    generationConfig: {
+      responseMimeType: 'application/json',
+      temperature: opts.temperature ?? 0.75,
+      ...(opts.maxOutputTokens ? { maxOutputTokens: opts.maxOutputTokens } : {}),
+    },
   }
   if (opts.systemText) body.systemInstruction = { parts: [{ text: opts.systemText }] }
 

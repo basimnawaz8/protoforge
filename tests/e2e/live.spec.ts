@@ -15,14 +15,14 @@ const PROMPTS = [
 async function generate(page: Page, prompt: string) {
   await page.goto('/')
   await page.getByLabel('Describe the app or website you want to prototype').fill(prompt)
-  await page.getByRole('button', { name: 'Forge Prototype' }).click()
-  await expect(page.getByText(/Prototype generated live by Gemini|Gemini was not used/)).toBeVisible({ timeout: 150_000 })
+  await page.getByRole('button', { name: 'Generate design' }).click()
+  await expect(page.getByText(/Generated live by Gemini|Gemini was not used/)).toBeVisible({ timeout: 150_000 })
 }
 
 for (const prompt of PROMPTS) {
   test(`live: ${prompt.slice(0, 40)}...`, async ({ page }, info) => {
     await generate(page, prompt)
-    await expect(page.getByText(/Prototype generated live by Gemini/), 'generation should come from Gemini, not the offline synthesizer').toBeVisible()
+    await expect(page.getByText(/Generated live by Gemini/), 'generation should come from Gemini, not the offline synthesizer').toBeVisible()
 
     const region = page.getByRole('region', { name: /Site preview/ })
     await page.keyboard.press('p') // preview mode

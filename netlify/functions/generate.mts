@@ -1,5 +1,5 @@
 import type { Config } from '@netlify/functions'
-import { GENERATION_PROMPT } from '../../src/lib/generation-prompt'
+import { GENERATION_PROMPT, buildGenerationUserText } from '../../src/lib/generation-prompt'
 import { streamJson } from './_stream'
 import { callGeminiJsonWithFallback, DEFAULT_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
 
@@ -12,13 +12,24 @@ export default async (req: Request) => {
   if (!apiKey) return Response.json({ error: 'GEMINI_API_KEY is not configured on the server' }, { status: 500 })
 
   let prompt: unknown
+  let direction: unknown
+  let seed: unknown
   try {
-    prompt = (await req.json())?.prompt
+    const body = await req.json()
+    prompt = body?.prompt
+    direction = body?.direction
+    seed = body?.seed
   } catch {
     return Response.json({ error: 'Invalid JSON body' }, { status: 400 })
   }
   if (typeof prompt !== 'string' || !prompt.trim()) return Response.json({ error: 'prompt is required' }, { status: 400 })
   if (prompt.length > 2000) return Response.json({ error: 'prompt is too long (max 2000 characters)' }, { status: 400 })
+
+  const { text: userText, pick } = buildGenerationUserText({
+    prompt,
+    direction: typeof direction === 'string' ? direction.slice(0, 40) : undefined,
+    seed: typeof seed === 'number' && Number.isFinite(seed) ? seed : undefined,
+  })
 
   return streamJson(async () => {
     const controller = new AbortController()
@@ -27,13 +38,14 @@ export default async (req: Request) => {
       const { data, model } = await callGeminiJsonWithFallback({
         apiKey,
         model: Netlify.env.get('GEMINI_MODEL') || DEFAULT_GEMINI_MODEL,
-        userText: `Design a UI prototype for this request:\n\n"${prompt}"\n\nFollow the design reasoning steps. Return ONLY the JSON object.`,
+        userText,
         systemText: GENERATION_PROMPT,
-        temperature: 0.75,
+        temperature: 0.9,
+        maxOutputTokens: 20000,
         signal: controller.signal,
-        perModelTimeoutMs: 20000,
+        perModelTimeoutMs: 26000,
       })
-      return { ...(data as object), _model: model }
+      return { ...(data as object), _model: model, _direction: { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves } }
     } catch (err) {
       if (err instanceof Error && err.name === 'AbortError') throw new Error('Generation timed out after 55 seconds')
       throw new Error(err instanceof GeminiError ? err.message : 'Generation failed')

@@ -1,0 +1,50 @@
+{
+  "_note": "HAND-WRITTEN test fixture in the new composition schema. Not AI output.",
+  "brief": { "product": "Kawa omakase counter", "audience": "diners in Kyoto", "goal": "book a seat", "surface": "marketing", "mood": ["quiet", "precise", "seasonal"], "direction": "Editorial", "layoutIdea": "Typographic opening, then the seasonal menu as a ruled list, then a booking form.", "imagery": "counter and dishes, tall crops" },
+  "name": "Kawa",
+  "theme": {
+    "bg0": "#f4f0e8", "bg1": "#ece6db", "bg2": "#e2dacb", "bg3": "#d5cbb8", "bg4": "#c4b8a1", "bg5": "#ad9f84",
+    "text0": "#1d1a16", "text1": "#3d3730", "text2": "#6a6156", "text3": "#8c8273",
+    "accent": "#7a2e1f", "accentDim": "#5f2216",
+    "borderDefault": "#d2c8b5", "borderSubtle": "#e2dacb", "borderHover": "#b9ad96",
+    "fontDisplay": "Fraunces", "fontSans": "Work Sans", "fontMono": "IBM Plex Mono",
+    "radius": 0, "radiusLg": 0, "typeScale": 1.5, "baseSize": 16, "headingWeight": 400, "headingTracking": -0.02,
+    "headingLineHeight": 1.02, "density": 1.1, "buttonShape": "square", "buttonStyle": "outline"
+  },
+  "pages": [{ "id": "page-home", "name": "Home", "path": "/", "blocks": [
+    { "id": "nav", "type": "composition", "variant": "default", "props": { "root": { "id": "nav-root", "kind": "stack", "name": "Top line", "style": { "direction": "row", "justify": "between", "align": "baseline", "paddingX": 56, "paddingY": 20, "borderWidth": 1, "borderSides": "bottom", "borderColor": "borderDefault", "stackOnMobile": false }, "children": [
+      { "id": "nav-name", "kind": "text", "level": "h4", "text": "Kawa" },
+      { "id": "nav-links", "kind": "stack", "style": { "direction": "row", "gap": 28, "stackOnMobile": false }, "children": [
+        { "id": "nav-l1", "kind": "button", "variant": "link", "text": "Menu" },
+        { "id": "nav-l2", "kind": "button", "variant": "link", "text": "Book" }
+      ] }
+    ] } } },
+    { "id": "intro", "type": "composition", "variant": "default", "props": { "root": { "id": "intro-root", "kind": "grid", "name": "Opening", "style": { "columns": "7fr 5fr", "gap": 56, "paddingX": 56, "paddingY": 96, "align": "end" }, "children": [
+      { "id": "intro-copy", "kind": "stack", "style": { "gap": 20 }, "children": [
+        { "id": "intro-eyebrow", "kind": "text", "level": "eyebrow", "text": "Winter menu, December to February" },
+        { "id": "intro-title", "kind": "text", "level": "display", "text": "Eight seats facing the Kamo river", "style": { "measure": 14 } },
+        { "id": "intro-lead", "kind": "text", "level": "lead", "text": "Two sittings a night, 18:00 and 20:30. Fish from Maizuru, rice from Tamba.", "style": { "measure": 42 } },
+        { "id": "intro-cta", "kind": "button", "text": "Reserve a seat", "icon": "ArrowRight", "style": { "marginTop": 8 } }
+      ] },
+      { "id": "intro-img", "kind": "image", "src": "", "alt": "Chef slicing winter yellowtail at a hinoki counter", "style": { "aspectRatio": "4/5" } }
+    ] } } },
+    { "id": "menu", "type": "composition", "variant": "default", "props": { "root": { "id": "menu-root", "kind": "grid", "name": "Menu", "style": { "columns": "1fr 2fr", "gap": 48, "paddingX": 56, "paddingY": 80, "background": "bg1" }, "children": [
+      { "id": "menu-title", "kind": "text", "level": "h2", "text": "This season" },
+      { "id": "menu-list", "kind": "stack", "children": [
+        { "id": "m1", "kind": "stack", "style": { "direction": "row", "justify": "between", "paddingY": 16, "borderWidth": 1, "borderSides": "top", "borderColor": "borderDefault", "stackOnMobile": false }, "children": [
+          { "id": "m1-n", "kind": "text", "level": "body", "text": "Kan buri, aged three days" }, { "id": "m1-i", "kind": "icon", "icon": "Fish", "style": { "iconSize": 20 } }
+        ] },
+        { "id": "m2", "kind": "stack", "style": { "direction": "row", "justify": "between", "paddingY": 16, "borderWidth": 1, "borderSides": "top", "borderColor": "borderDefault", "stackOnMobile": false }, "children": [
+          { "id": "m2-n", "kind": "text", "level": "body", "text": "Shirako with ponzu" }, { "id": "m2-p", "kind": "text", "level": "caption", "text": "course 4" }
+        ] }
+      ] }
+    ] } } },
+    { "id": "book", "type": "composition", "variant": "default", "props": { "root": { "id": "book-root", "kind": "stack", "name": "Booking", "style": { "gap": 16, "paddingX": 56, "paddingY": 80, "maxWidth": 560 }, "children": [
+      { "id": "book-title", "kind": "text", "level": "h3", "text": "Book a sitting" },
+      { "id": "book-date", "kind": "input", "label": "Date", "inputType": "date" },
+      { "id": "book-time", "kind": "input", "label": "Sitting", "inputType": "select", "options": ["18:00", "20:30"] },
+      { "id": "book-go", "kind": "button", "text": "Request booking", "variant": "solid" }
+    ] } } }
+  ] }],
+  "blocks": []
+}

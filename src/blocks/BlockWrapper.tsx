@@ -69,6 +69,7 @@ export function BlockWrapper({ block, isSelected, onSelect, children }: Props) {
       aria-selected={isSelected}
       tabIndex={0}
       onKeyDown={(e) => {
+        if (e.target !== e.currentTarget) return // keys typed inside the block (inline editing) are not selection
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           onSelect()

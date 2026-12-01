@@ -1,447 +1,260 @@
 import { useState, useRef, useEffect } from 'react'
-import { Send, Check, X, Sparkles, Layers, Zap, Sliders } from 'lucide-react'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { blockMetadata } from '@/lib/block-metadata'
-import { themePresets } from '@/lib/theme-presets'
-import { regenerateBlockWithAI } from '@/lib/generate-block'
-import type { BlockConfig } from '@/blocks/types'
+import { refineNodeWithAI, refineThemeWithAI, regenerateBlockWithAI } from '@/lib/generate-block'
+import { generateSiteConfig } from '@/lib/generate-site'
+import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
+import { findNode, nodeLabel } from '@/lib/composition/tree'
+import type { DesignNode } from '@/lib/composition/types'
 
 interface ChatMessage {
   id: string
   role: 'user' | 'agent'
   text: string
-  applied?: boolean
-  patch?: {
-    path: string
-    blockId?: string
-    propKey?: string
-    value?: unknown
-    added?: string[]
-    removed?: string[]
-  }
+  tone?: 'error'
 }
 
-const initialMessages: ChatMessage[] = [
-  {
-    id: '1',
-    role: 'agent',
-    text: 'Hi! I am your ProtoForge AI Assistant. Select any element on canvas to target it directly, or ask me to add sections, alter themes, or re-structure your prototype.',
-  },
-]
+type Scope = 'element' | 'section' | 'theme' | 'page'
 
-function TypingIndicator() {
+const QUICK: Record<Scope, string[]> = {
+  element: ['Make this more editorial', 'Change its typography', 'Improve spacing', 'Make it more compact'],
+  section: ['Redesign this section with a different layout', 'Make this section more premium', 'Make the layout more compact', 'Rewrite the copy to be more specific'],
+  theme: ['Make the background darker', 'Use a warmer palette', 'Change to a serif display font', 'Make corners sharper'],
+  page: ['Make the whole design more editorial', 'Simplify the page', 'Make it feel more premium'],
+}
+
+function Pending() {
   return (
-    <div className="self-start flex gap-1 px-4 py-3 bg-indigo-500/10 rounded-xl rounded-bl-sm border border-indigo-500/20">
-      {[0, 1, 2].map((i) => (
-        <span
-          key={i}
-          className="w-1.5 h-1.5 rounded-full bg-indigo-500 opacity-40"
-          style={{
-            animation: 'typeDot 1.4s infinite',
-            animationDelay: `${i * 0.2}s`,
-          }}
-        />
-      ))}
-      <style>{`
-        @keyframes typeDot {
-          0%, 60%, 100% { opacity: 0.4; transform: translateY(0); }
-          30% { opacity: 1; transform: translateY(-3px); }
-        }
-      `}</style>
+    <div className="self-start flex flex-col gap-1.5 w-[70%]" aria-label="Waiting for the AI">
+      <div className="h-2.5 rounded bg-bg-3 animate-pulse" />
+      <div className="h-2.5 rounded bg-bg-3 animate-pulse w-4/5" />
     </div>
   )
 }
 
+/**
+ * AI editing panel. Every action here is a real model call that edits the
+ * structured design (one element, one section, the theme, or the whole page);
+ * there are no canned or simulated edits. All results go through undo.
+ */
 export function AgentPanel() {
-  const [messages, setMessages] = useState<ChatMessage[]>(initialMessages)
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    { id: 'intro', role: 'agent', text: 'Select an element or section on the canvas to edit just that part, or choose Theme or Whole page. Every request here is sent to the AI model and edits the design data; you can undo any change.' },
+  ])
   const [input, setInput] = useState('')
-  const [showTyping, setShowTyping] = useState(false)
-  const updateBlockProps = useConfigStore((s) => s.updateBlockProps)
-  const addBlock = useConfigStore((s) => s.addBlock)
-  const removeBlock = useConfigStore((s) => s.removeBlock)
-  const updateBlock = useConfigStore((s) => s.updateBlock)
-  const setTheme = useConfigStore((s) => s.setTheme)
-  const config = useConfigStore((s) => s.config)
-  const activePageId = useConfigStore((s) => s.activePageId)
-  const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
+  const [busy, setBusy] = useState(false)
+  const [scopeOverride, setScopeOverride] = useState<Scope | null>(null)
+  const [direction, setDirection] = useState('auto')
+  const abortRef = useRef<AbortController | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  // Get current active blocks
-  const currentBlocks = config.pages && config.pages.length > 0
-    ? (config.pages.find((p) => p.id === activePageId) ?? config.pages[0]).blocks
-    : config.blocks
+  const config = useConfigStore((s) => s.config)
+  const activePageId = useConfigStore((s) => s.activePageId)
+  const updateBlockProps = useConfigStore((s) => s.updateBlockProps)
+  const updateBlock = useConfigStore((s) => s.updateBlock)
+  const updateTheme = useConfigStore((s) => s.updateTheme)
+  const replaceConfig = useConfigStore((s) => s.replaceConfig)
+  const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
+  const selectedNodeId = useEditorStore((s) => s.selectedNodeId)
+  const lastGeneration = useEditorStore((s) => s.lastGeneration)
+  const setLastGeneration = useEditorStore((s) => s.setLastGeneration)
 
-  // Find currently targeted block
-  const selectedBlock = currentBlocks.find((b) => b.id === selectedBlockId)
-  const selectedBlockMeta = selectedBlock ? blockMetadata.find((m) => m.type === selectedBlock.type) : null
+  const blocks = config.pages && config.pages.length > 0 ? (config.pages.find((p) => p.id === activePageId) ?? config.pages[0]).blocks : config.blocks
+  const block = blocks.find((b) => b.id === selectedBlockId)
+  const node = block?.type === 'composition' && selectedNodeId ? findNode(block.props.root as DesignNode, selectedNodeId) : undefined
+  const isRootNode = !!node && node.id === (block?.props.root as DesignNode | undefined)?.id
+  const autoScope: Scope = node && !isRootNode ? 'element' : block ? 'section' : 'page'
+  const scope: Scope = scopeOverride && (scopeOverride !== 'element' || node) && (scopeOverride !== 'section' || block) ? scopeOverride : autoScope
+  const blockLabel = block ? (block.type === 'composition' ? String((block.props.root as DesignNode).name || 'Section') : blockMetadata.find((m) => m.type === block.type)?.label || block.type) : ''
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [messages, showTyping])
+  }, [messages, busy])
+  useEffect(() => setScopeOverride(null), [selectedBlockId, selectedNodeId])
+  useEffect(() => () => abortRef.current?.abort(), [])
 
-  function handleApply(msg: ChatMessage) {
-    if (!msg.patch?.blockId || !msg.patch?.propKey || msg.patch?.value === undefined) {
-      toast.error('Cannot apply: missing patch data')
-      return
-    }
-    updateBlockProps(msg.patch.blockId, { [msg.patch.propKey]: msg.patch.value })
-    setMessages((prev) =>
-      prev.map((m) => (m.id === msg.id ? { ...m, applied: true } : m))
-    )
-    toast.success('AI refinement applied')
-  }
+  const say = (text: string, tone?: 'error') => setMessages((m) => [...m, { id: `m-${Date.now()}-${m.length}`, role: 'agent', text, tone }])
+  const modelNote = (model?: string) => (model ? ` (${model})` : '')
 
-  function handleReject(msg: ChatMessage) {
-    setMessages((prev) =>
-      prev.map((m) => (m.id === msg.id ? { ...m, applied: false, patch: undefined } : m))
-    )
-    toast('Patch rejected')
-  }
-
-  function applyTargetedAction(action: 'rewrite' | 'variant' | 'cta' | 'compact') {
-    if (!selectedBlock) return
-
-    if (action === 'variant') {
-      const variants = selectedBlockMeta?.variants || ['default']
-      const currentIndex = variants.indexOf(selectedBlock.variant)
-      const nextVariant = variants[(currentIndex + 1) % variants.length]
-      updateBlock(selectedBlock.id, { variant: nextVariant })
-      toast.success(`Switched ${selectedBlock.type} to "${nextVariant}" layout`)
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `msg-${Date.now()}`,
-          role: 'agent',
-          text: `Switched targeted ${selectedBlock.type} block to the "${nextVariant}" layout variant.`,
-        },
-      ])
-      return
-    }
-
-    if (action === 'rewrite') {
-      const currentHeadline = String(selectedBlock.props.headline || selectedBlock.props.title || 'Next-Gen Experience')
-      const newHeadline = `Elevate Your Results with ${selectedBlock.type.toUpperCase()}`
-      const propKey = selectedBlock.props.headline ? 'headline' : 'title'
-
-      updateBlockProps(selectedBlock.id, { [propKey]: newHeadline })
-      toast.success(`Regenerated headline for ${selectedBlock.type}`)
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `msg-${Date.now()}`,
-          role: 'agent',
-          text: `Targeted update: Rewrote headline for ${selectedBlock.type}.`,
-          applied: true,
-          patch: {
-            path: `blocks[${selectedBlock.id}].props.${propKey}`,
-            blockId: selectedBlock.id,
-            propKey,
-            value: newHeadline,
-            removed: [`"${currentHeadline}"`],
-            added: [`"${newHeadline}"`],
-          },
-        },
-      ])
-      return
-    }
-
-    if (action === 'cta') {
-      const ctaKey = selectedBlock.props.primaryCta ? 'primaryCta' : (selectedBlock.props.buttonText ? 'buttonText' : 'ctaText')
-      const newCTA = 'Get Started Now — 14 Days Free'
-      updateBlockProps(selectedBlock.id, { [ctaKey]: newCTA })
-      toast.success('Updated CTA button')
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: `msg-${Date.now()}`,
-          role: 'agent',
-          text: `Targeted update: Enhanced high-converting call to action.`,
-          applied: true,
-        },
-      ])
-      return
-    }
-
-    if (action === 'compact') {
-      updateBlock(selectedBlock.id, { variant: 'minimal' })
-      toast.success('Made layout more compact')
-    }
-  }
-
-  async function handleSend() {
-    const text = input.trim()
-    if (!text) return
-
-    const userMsg: ChatMessage = { id: `msg-${Date.now()}`, role: 'user', text }
-    setMessages((prev) => [...prev, userMsg])
+  async function run(text: string) {
+    const instruction = text.trim()
+    if (!instruction || busy) return
+    setMessages((m) => [...m, { id: `u-${Date.now()}`, role: 'user', text: instruction }])
     setInput('')
-    setShowTyping(true)
-
-    const lower = text.toLowerCase()
-
-    // 1. If a block is currently selected, prioritize targeted element modification
-    let aiEditError: string | null = null
-    if (selectedBlock) {
-      if (lower.includes('delete') || lower.includes('remove')) {
-        setShowTyping(false)
-        const removedType = selectedBlock.type
-        removeBlock(selectedBlock.id)
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `msg-${Date.now()}`,
-            role: 'agent',
-            text: `Removed the ${removedType} block from the canvas.`,
-          },
-        ])
-        toast.success(`Removed ${removedType} block`)
-        return
-      }
-
-      if (lower.includes('variant') || lower.includes('layout') || lower.includes('style')) {
-        setShowTyping(false)
-        const variants = selectedBlockMeta?.variants || ['default']
-        const found = variants.find((v) => lower.includes(v))
-        const targetVariant = found || variants[(variants.indexOf(selectedBlock.variant) + 1) % variants.length]
-        updateBlock(selectedBlock.id, { variant: targetVariant })
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `msg-${Date.now()}`,
-            role: 'agent',
-            text: `Switched targeted ${selectedBlock.type} to "${targetVariant}" variant.`,
-          },
-        ])
-        toast.success(`Variant changed to ${targetVariant}`)
-        return
-      }
-
-      // True AI / Generative property modification on selected block
-      try {
-        const { updatedProps, explanation } = await regenerateBlockWithAI(selectedBlock, text)
-        setShowTyping(false)
-        updateBlockProps(selectedBlock.id, updatedProps)
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: `msg-${Date.now()}`,
-            role: 'agent',
-            text: `Targeted update applied: ${explanation}`,
-            applied: true,
-            patch: {
-              path: `blocks[${selectedBlock.id}].props`,
-              blockId: selectedBlock.id,
-              propKey: 'props',
-              value: updatedProps,
-            },
-          },
-        ])
-        toast.success(`Refined ${selectedBlock.type}`)
-        return
-      } catch (err) {
-        console.error(err)
-        aiEditError = err instanceof Error ? err.message : 'AI edit failed'
-      }
-    }
-
-    setShowTyping(false)
-
-    // 2. Global Add Block
-    const addMatch = lower.match(/add\s+(?:a\s+)?([a-z-]+)/)
-    if (addMatch) {
-      const queryType = addMatch[1].replace(/s$/, '').toLowerCase()
-      const meta = blockMetadata.find(
-        (b) =>
-          b.type === queryType ||
-          b.type.includes(queryType) ||
-          b.label.toLowerCase().includes(queryType) ||
-          (queryType === 'table' && b.type === 'data-table') ||
-          (queryType === 'kanban' && b.type === 'kanban-board') ||
-          (queryType === 'chart' && b.type === 'dashboard-chart') ||
-          (queryType === 'metric' && b.type === 'dashboard-stats') ||
-          (queryType === 'bento' && b.type === 'bento-grid') ||
-          (queryType === 'product' && b.type === 'product-grid')
-      )
-      if (meta) {
-        const newBlock: BlockConfig = {
-          id: `block-${meta.type}-${Date.now()}`,
-          type: meta.type,
-          variant: meta.variants[0],
-          props: { ...meta.defaultProps },
+    setBusy(true)
+    const controller = new AbortController()
+    abortRef.current = controller
+    try {
+      if (scope === 'element' && block && node) {
+        const r = await refineNodeWithAI(block, node.id, instruction, controller.signal, config.theme)
+        updateBlockProps(block.id, { root: r.root })
+        say(`${r.explanation} Only "${nodeLabel(node)}" was changed${modelNote(r.model)}.`)
+      } else if (scope === 'section' && block) {
+        const r = await regenerateBlockWithAI(block, instruction, controller.signal, config.theme)
+        if (r.replacementBlock) {
+          updateBlock(block.id, { type: 'composition', variant: 'default', props: r.replacementBlock.props })
+          say(`${r.explanation} The ${blockLabel} section was rebuilt as editable elements${modelNote(r.model)}.`)
+        } else if (r.updatedProps) {
+          updateBlockProps(block.id, r.updatedProps)
+          say(`${r.explanation}${modelNote(r.model)}`)
         }
-        addBlock(newBlock)
-        setMessages((prev) => [
-          ...prev,
-          { id: `msg-${Date.now()}`, role: 'agent', text: `Added a new ${meta.label} section to your canvas.` },
-        ])
-        toast.success(`${meta.label} added`)
-        return
+      } else if (scope === 'theme') {
+        const r = await refineThemeWithAI(config.theme ?? {}, instruction, controller.signal)
+        updateTheme(r.theme)
+        say(`${r.explanation} Layout and content were not changed${modelNote(r.model)}.`)
+      } else {
+        const base = lastGeneration?.prompt || config.name
+        const prompt = `${base}\n\nRevision request: ${instruction}`
+        const r = await generateSiteConfig(prompt, controller.signal, { direction: direction === 'auto' ? undefined : direction, seed: Date.now() })
+        if (r.source !== 'ai') throw new Error(r.fallbackReason || 'The AI model was not reachable, so nothing was changed.')
+        replaceConfig(r.config, 'AI redesign')
+        setLastGeneration({ prompt: base, source: r.source, model: r.model, direction: r.direction, brief: r.brief, lint: r.lint, at: Date.now() })
+        say(`Redesigned the page${r.direction ? ` in the ${r.direction.name} direction` : ''}${modelNote(r.model)}. Undo restores the previous version.`)
       }
-    }
-
-    // 3. Global Theme change
-    if (lower.includes('theme') || lower.includes('dark') || lower.includes('light') || lower.includes('minimal')) {
-      let targetPreset = themePresets[0]
-      if (lower.includes('dark') || lower.includes('cyber')) {
-        targetPreset = themePresets.find((p) => p.id === 'cyber' || p.id === 'slate') || themePresets[0]
-      } else if (lower.includes('minimal') || lower.includes('clean') || lower.includes('light')) {
-        targetPreset = themePresets.find((p) => p.id === 'clean' || p.id === 'ivory') || themePresets[1]
-      } else if (lower.includes('warm') || lower.includes('amber')) {
-        targetPreset = themePresets.find((p) => p.id === 'amber') || themePresets[2]
+      toast.success('AI edit applied')
+    } catch (err) {
+      if (err instanceof Error && err.name === 'AbortError') say('Cancelled. Nothing was changed.')
+      else {
+        const msg = err instanceof Error ? err.message : 'AI edit failed'
+        say(`Not applied: ${msg}`, 'error')
+        toast.error(msg)
       }
-      setTheme(targetPreset.theme)
-      setMessages((prev) => [
-        ...prev,
-        { id: `msg-${Date.now()}`, role: 'agent', text: `Applied the ${targetPreset.name} theme palette.` },
-      ])
-      toast.success(`Theme updated to ${targetPreset.name}`)
-      return
+    } finally {
+      setBusy(false)
+      abortRef.current = null
     }
-
-    // Fallback
-    if (aiEditError) {
-      toast.error(aiEditError)
-      setMessages((prev) => [
-        ...prev,
-        { id: `msg-${Date.now()}`, role: 'agent', text: `AI edit not applied. ${aiEditError}` },
-      ])
-      return
-    }
-    setMessages((prev) => [
-      ...prev,
-      {
-        id: `msg-${Date.now()}`,
-        role: 'agent',
-        text: selectedBlock
-          ? `I can modify this ${selectedBlock.type} block for you. Try clicking the quick actions above or ask to "rewrite headline", "make it split layout", or "add demo button".`
-          : 'Select any element on canvas to target it, or ask to "add a pricing section", "switch to minimal theme", or "add FAQ".',
-      },
-    ])
   }
+
+  const target =
+    scope === 'element' && node ? `Element: ${nodeLabel(node)}` : scope === 'section' && block ? `Section: ${blockLabel}` : scope === 'theme' ? 'Theme (colours, type, shape)' : 'Whole page'
 
   return (
     <div className="flex flex-col flex-1 overflow-hidden bg-bg-1">
-      {/* Targeted Element Banner */}
-      {selectedBlock ? (
-        <div className="p-3 bg-indigo-500/10 border-b border-indigo-500/20 flex flex-col gap-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[12px] font-semibold text-indigo-400 flex items-center gap-1.5">
-              <Sparkles size={13} className="text-indigo-400" /> Targeted: {selectedBlockMeta?.label || selectedBlock.type}
-            </span>
-            <span className="text-[10px] text-text-3 font-mono px-1.5 py-0.5 rounded bg-bg-2 border border-border-default">
-              {selectedBlock.variant}
-            </span>
-          </div>
-          <div className="flex flex-wrap gap-1.5">
-            <button
-              onClick={() => applyTargetedAction('rewrite')}
-              className="px-2 py-1 rounded text-[10.5px] font-medium bg-bg-2 hover:bg-bg-3 border border-border-default hover:border-indigo-400/40 text-text-1 hover:text-text-0 transition-all flex items-center gap-1"
-            >
-              <Zap size={11} className="text-indigo-400" /> Rewrite Copy
-            </button>
-            <button
-              onClick={() => applyTargetedAction('variant')}
-              className="px-2 py-1 rounded text-[10.5px] font-medium bg-bg-2 hover:bg-bg-3 border border-border-default hover:border-indigo-400/40 text-text-1 hover:text-text-0 transition-all flex items-center gap-1"
-            >
-              <Layers size={11} className="text-indigo-400" /> Next Variant
-            </button>
-            <button
-              onClick={() => applyTargetedAction('cta')}
-              className="px-2 py-1 rounded text-[10.5px] font-medium bg-bg-2 hover:bg-bg-3 border border-border-default hover:border-indigo-400/40 text-text-1 hover:text-text-0 transition-all flex items-center gap-1"
-            >
-              <Sliders size={11} className="text-indigo-400" /> Punchy CTA
-            </button>
-          </div>
+      <div className="p-3 border-b border-border-default flex flex-col gap-2">
+        <div role="radiogroup" aria-label="What the AI should edit" className="flex rounded border border-border-default overflow-hidden">
+          {(['element', 'section', 'theme', 'page'] as Scope[]).map((s) => {
+            const disabled = (s === 'element' && (!node || isRootNode)) || (s === 'section' && !block)
+            return (
+              <button
+                key={s}
+                type="button"
+                role="radio"
+                aria-checked={scope === s}
+                disabled={disabled}
+                onClick={() => setScopeOverride(s)}
+                className={`flex-1 py-1 text-[10.5px] capitalize ${scope === s ? 'bg-indigo-500/20 text-text-0' : 'bg-bg-2 text-text-3 hover:text-text-1'} disabled:opacity-30 disabled:cursor-not-allowed`}
+              >
+                {s === 'page' ? 'Whole page' : s}
+              </button>
+            )
+          })}
         </div>
-      ) : (
-        <div className="px-3 py-2 bg-bg-2/50 border-b border-border-default text-text-3 text-[11px] flex items-center gap-1.5">
-          <Sparkles size={12} className="text-text-3" /> Click any canvas component to target it with AI
+        <div className="text-[11.5px] text-text-1 truncate" aria-live="polite">{target}</div>
+        {scope === 'page' && (
+          <label className="flex items-center gap-2 text-[11px] text-text-3">
+            Direction
+            <select value={direction} onChange={(e) => setDirection(e.target.value)} className="flex-1 bg-bg-2 border border-border-default rounded px-1.5 py-1 text-[11px] text-text-1" aria-label="Direction for the redesign">
+              <option value="auto">Auto (different each run)</option>
+              {DESIGN_DIRECTIONS.map((d) => (
+                <option key={d.id} value={d.id}>{d.name}</option>
+              ))}
+            </select>
+          </label>
+        )}
+        <div className="flex flex-wrap gap-1">
+          {QUICK[scope].map((q) => (
+            <button key={q} type="button" disabled={busy} onClick={() => run(q)} className="px-2 py-1 rounded text-[10.5px] bg-bg-2 border border-border-default text-text-2 hover:text-text-0 hover:bg-bg-3 disabled:opacity-40">
+              {q}
+            </button>
+          ))}
         </div>
-      )}
+      </div>
 
-      {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
-        {messages.map((msg) => (
-          <div
-            key={msg.id}
-            className={`max-w-[94%] px-3 py-2.5 rounded-xl text-[12.5px] leading-relaxed ${
-              msg.role === 'user'
-                ? 'self-end bg-bg-3 text-text-0 rounded-br-sm'
-                : 'self-start bg-indigo-500/10 text-text-0 rounded-bl-sm border border-indigo-500/20'
-            }`}
-          >
-            {msg.text}
-
-            {/* JSON patch diff */}
-            {msg.patch && (
-              <div className="bg-bg-2 border border-border-default rounded-md p-2 mt-2 font-mono text-[10.5px] leading-relaxed">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="font-sans text-[9px] font-semibold uppercase tracking-wider text-text-3">
-                    JSON Patch
-                  </span>
-                  {!msg.applied && (
-                    <div className="flex gap-1">
-                      <button
-                        onClick={() => handleApply(msg)}
-                        className="px-1.5 py-0.5 rounded text-[9px] bg-indigo-600 text-white hover:bg-indigo-700 transition-colors flex items-center gap-0.5"
-                      >
-                        <Check size={9} /> Apply
-                      </button>
-                      <button
-                        onClick={() => handleReject(msg)}
-                        className="px-1.5 py-0.5 rounded text-[9px] bg-status-red/10 text-status-red hover:bg-status-red/20 transition-colors flex items-center gap-0.5"
-                      >
-                        <X size={9} /> Reject
-                      </button>
+      {lastGeneration && (
+        <details className="border-b border-border-default px-3 py-2 text-[11px] text-text-2">
+          <summary className="cursor-pointer text-text-1">
+            Last generation: {lastGeneration.source === 'ai' ? `live AI${modelNote(lastGeneration.model)}` : 'offline rule-based synthesizer (not AI)'}
+            {lastGeneration.direction ? `, ${lastGeneration.direction.name}` : ''}
+          </summary>
+          <div className="mt-2 space-y-2">
+            {lastGeneration.direction && (
+              <p>
+                Direction {lastGeneration.direction.source === 'user' ? 'chosen by you' : 'sampled for variety'}: {lastGeneration.direction.name}.
+                {lastGeneration.direction.moves?.length ? ` Suggested moves: ${lastGeneration.direction.moves.join(' ')}` : ''}
+              </p>
+            )}
+            {lastGeneration.brief && (
+              <div>
+                <div className="text-text-3 uppercase tracking-wider text-[9.5px] mb-1">Model's design brief (as written by the model)</div>
+                <dl className="grid grid-cols-[72px_1fr] gap-x-2 gap-y-0.5">
+                  {Object.entries(lastGeneration.brief).map(([k, v]) => (
+                    <div key={k} className="contents">
+                      <dt className="text-text-3">{k}</dt>
+                      <dd className="text-text-1">{Array.isArray(v) ? v.join(', ') : String(v)}</dd>
                     </div>
-                  )}
-                  {msg.applied && (
-                    <span className="text-[9px] text-indigo-400 font-medium flex items-center gap-0.5">
-                      <Check size={9} /> Applied
-                    </span>
-                  )}
-                </div>
-                <div className="text-text-3 text-[10px] mb-1">{msg.patch.path}</div>
-                {msg.patch.removed?.map((line, i) => (
-                  <div key={`r-${i}`} className="text-status-red line-through opacity-60">
-                    - {line}
-                  </div>
-                ))}
-                {msg.patch.added?.map((line, i) => (
-                  <div key={`a-${i}`} className="text-indigo-400">
-                    + {line}
-                  </div>
-                ))}
+                  ))}
+                </dl>
               </div>
             )}
+            {lastGeneration.lint && (
+              <div>
+                <div className="text-text-3 uppercase tracking-wider text-[9.5px] mb-1">Rule-based checks (code, not AI)</div>
+                {lastGeneration.lint.fixes.length === 0 && lastGeneration.lint.warnings.length === 0 && <p>No issues found by the rules.</p>}
+                <ul className="list-disc pl-4 space-y-0.5">
+                  {lastGeneration.lint.fixes.map((f, i) => <li key={`f${i}`}>Fixed: {f}</li>)}
+                  {lastGeneration.lint.warnings.map((w, i) => <li key={`w${i}`}>Warning: {w}</li>)}
+                </ul>
+              </div>
+            )}
+            {lastGeneration.fallbackReason && <p>Why AI was not used: {lastGeneration.fallbackReason}</p>}
+          </div>
+        </details>
+      )}
+
+      <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5">
+        {messages.map((m) => (
+          <div
+            key={m.id}
+            className={`max-w-[94%] px-3 py-2 rounded-md text-[12.5px] leading-relaxed ${
+              m.role === 'user' ? 'self-end bg-bg-3 text-text-0' : m.tone === 'error' ? 'self-start bg-status-red/10 text-text-0 border border-status-red/30' : 'self-start bg-bg-2 text-text-0 border border-border-default'
+            }`}
+          >
+            {m.text}
           </div>
         ))}
-        {showTyping && <TypingIndicator />}
+        {busy && <Pending />}
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input */}
       <div className="p-2.5 border-t border-border-default bg-bg-1">
-        <div className="flex gap-1.5">
+        <form
+          className="flex gap-1.5"
+          onSubmit={(e) => {
+            e.preventDefault()
+            run(input)
+          }}
+        >
           <input
             type="text"
             aria-label="Ask AI to change the design"
-            placeholder={selectedBlock ? `Ask AI to modify this ${selectedBlock.type}...` : "Ask AI or describe change..."}
+            placeholder={scope === 'element' ? 'Describe the change to this element' : scope === 'section' ? 'Describe the change to this section' : scope === 'theme' ? 'Describe the new look' : 'Describe how to redesign the page'}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => { if (e.key === 'Enter') handleSend() }}
-            className="flex-1 px-3 py-2 rounded-lg border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3"
+            disabled={busy}
+            className="flex-1 px-3 py-2 rounded-md border border-border-default bg-bg-2 text-text-0 text-[13px] outline-none focus:border-indigo-500 placeholder:text-text-3"
           />
-          <button
-            onClick={handleSend}
-            className="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white shrink-0 hover:bg-indigo-700 transition-colors shadow-sm"
-            aria-label="Send message"
-          >
-            <Send size={14} />
-          </button>
-        </div>
+          {busy ? (
+            <button type="button" onClick={() => abortRef.current?.abort()} className="px-3 rounded-md border border-border-default text-[12px] text-text-1 hover:bg-bg-3">
+              Cancel
+            </button>
+          ) : (
+            <button type="submit" className="px-3 rounded-md bg-indigo-600 text-white text-[12px] font-medium hover:bg-indigo-700" aria-label="Send message">
+              Apply
+            </button>
+          )}
+        </form>
       </div>
     </div>
   )

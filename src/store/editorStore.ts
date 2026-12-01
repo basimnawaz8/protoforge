@@ -2,8 +2,29 @@ import { create } from 'zustand'
 
 export type Viewport = 'desktop' | 'tablet' | 'mobile'
 
+export interface GenerationOptions {
+  /** Design direction id, or undefined for automatic. */
+  direction?: string
+  /** Variation seed; a new seed samples a different direction and moves. */
+  seed?: number
+}
+
+/** What the last generation actually did, shown in the AI panel. */
+export interface GenerationRecord {
+  prompt: string
+  source: 'ai' | 'synthesizer'
+  model?: string
+  direction?: { id: string; name: string; source: 'user' | 'sampled'; moves?: string[] }
+  brief?: Record<string, unknown>
+  lint?: { fixes: string[]; warnings: string[] }
+  fallbackReason?: string
+  at: number
+}
+
 interface EditorState {
   selectedBlockId: string | null
+  /** Element selected inside a composition block (null = whole block). */
+  selectedNodeId: string | null
   viewport: Viewport
   jsonDrawerOpen: boolean
   historyOpen: boolean
@@ -14,20 +35,25 @@ interface EditorState {
   isGenerating: boolean
   generationPrompt: string | null
   generationError: string | null
+  generationOptions: GenerationOptions
+  lastGeneration: GenerationRecord | null
   selectBlock: (id: string | null) => void
+  selectNode: (blockId: string, nodeId: string | null) => void
   setViewport: (vp: Viewport) => void
   toggleJsonDrawer: () => void
   toggleHistory: () => void
   toggleShortcutsModal: () => void
   togglePreview: () => void
   setActiveProject: (id: string | null) => void
-  setGenerating: (prompt: string | null) => void
+  setGenerating: (prompt: string | null, options?: GenerationOptions) => void
+  setLastGeneration: (rec: GenerationRecord | null) => void
   setGenerationError: (err: string | null) => void
   clearGeneration: () => void
 }
 
 export const useEditorStore = create<EditorState>()((set) => ({
   selectedBlockId: null,
+  selectedNodeId: null,
   viewport: 'desktop',
   jsonDrawerOpen: false,
   historyOpen: false,
@@ -37,14 +63,18 @@ export const useEditorStore = create<EditorState>()((set) => ({
   isGenerating: false,
   generationPrompt: null,
   generationError: null,
-  selectBlock: (id) => set({ selectedBlockId: id }),
+  generationOptions: {},
+  lastGeneration: null,
+  selectBlock: (id) => set((s) => (s.selectedBlockId === id ? { selectedBlockId: id } : { selectedBlockId: id, selectedNodeId: null })),
+  selectNode: (blockId, nodeId) => set({ selectedBlockId: blockId, selectedNodeId: nodeId }),
   setViewport: (vp) => set({ viewport: vp }),
   toggleJsonDrawer: () => set((s) => ({ jsonDrawerOpen: !s.jsonDrawerOpen })),
   toggleHistory: () => set((s) => ({ historyOpen: !s.historyOpen })),
   toggleShortcutsModal: () => set((s) => ({ shortcutsModalOpen: !s.shortcutsModalOpen })),
-  togglePreview: () => set((s) => ({ previewMode: !s.previewMode, ...(!s.previewMode ? { selectedBlockId: null } : {}) })),
+  togglePreview: () => set((s) => ({ previewMode: !s.previewMode, ...(!s.previewMode ? { selectedBlockId: null, selectedNodeId: null } : {}) })),
   setActiveProject: (id) => set({ activeProjectId: id }),
-  setGenerating: (prompt) => set({ isGenerating: !!prompt, generationPrompt: prompt, generationError: null }),
+  setGenerating: (prompt, options) => set({ isGenerating: !!prompt, generationPrompt: prompt, generationError: null, generationOptions: options ?? {} }),
+  setLastGeneration: (rec) => set({ lastGeneration: rec }),
   setGenerationError: (err) => set({ generationError: err }),
   clearGeneration: () => set({ isGenerating: false, generationPrompt: null }),
 }))

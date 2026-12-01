@@ -29,7 +29,7 @@ async function mockApi(page: Page, opts: { generate?: unknown; generateStatus?: 
 async function generate(page: Page, prompt: string) {
   await page.goto('/')
   await page.getByLabel('Describe the app or website you want to prototype').fill(prompt)
-  await page.getByRole('button', { name: 'Forge Prototype' }).click()
+  await page.getByRole('button', { name: 'Generate design' }).click()
   await expect(page).toHaveURL(/\/editor/)
 }
 
@@ -39,7 +39,7 @@ test('prompt to prototype: renders the generated app with a sidebar beside the c
   await mockApi(page)
   await generate(page, 'A project management app with a kanban board')
 
-  await expect(page.getByText('Prototype generated live by Gemini (mock-model).')).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText(/Generated live by Gemini \(mock-model\)/)).toBeVisible({ timeout: 20_000 })
   const region = canvas(page)
   await expect(region).toHaveAttribute('aria-label', /4 blocks/)
 
@@ -128,7 +128,8 @@ test('canvas uses the theme fonts: display font for headings, body font for text
   const headingFont = await heading.evaluate((el) => getComputedStyle(el).fontFamily)
   const bodyFont = await region.locator('p').first().evaluate((el) => getComputedStyle(el).fontFamily)
   expect(headingFont).toContain('Bricolage Grotesque')
-  expect(bodyFont).toContain('Inter')
+  // The fixture asks for Inter, which the design rules replace with Instrument Sans
+  expect(bodyFont).toContain('Instrument Sans')
 })
 
 test('images that fail to load are replaced with a placeholder, not a broken icon', async ({ page }) => {
@@ -142,3 +143,59 @@ test('images that fail to load are replaced with a placeholder, not a broken ico
     .toBe(0)
   await expect(images.first()).toHaveAttribute('data-fallback-applied', 'true')
 })
+
+test('composition: select an element, edit it in the inspector, undo, and see phone layout', async ({ page }) => {
+  // Hand-written fixture in the composition schema (not AI output)
+  await mockApi(page, { generate: fixture('composition-handwritten') })
+  await generate(page, 'An omakase counter in Kyoto')
+  const region = canvas(page)
+  const title = region.getByText('Eight seats facing the Kamo river')
+  await expect(title).toBeVisible({ timeout: 20_000 })
+
+  // Element-level selection opens the element inspector
+  await title.click()
+  await expect(page.getByRole('tree', { name: 'Elements in this section' })).toBeVisible()
+  const text = page.getByLabel('Text', { exact: true })
+  await expect(text).toHaveValue('Eight seats facing the Kamo river')
+  await text.fill('Six seats, one counter')
+  await expect(region.getByText('Six seats, one counter')).toBeVisible()
+
+  // Typography control changes the rendered element
+  await page.getByLabel('Font size').fill('30')
+  await expect.poll(() => region.getByText('Six seats, one counter').evaluate((el) => getComputedStyle(el).fontSize)).toBe('30px')
+
+  // One undo step reverts the size, another the text (typing is coalesced)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect(region.getByText('Eight seats facing the Kamo river')).toBeVisible()
+
+  // Grid sections collapse to one column at phone width
+  const img = region.getByRole('img', { name: /Chef slicing/ })
+  const desktopTitle = await region.getByText('Eight seats facing the Kamo river').boundingBox()
+  const desktopImg = await img.boundingBox()
+  expect(desktopImg!.x).toBeGreaterThan(desktopTitle!.x + 100)
+  await page.getByLabel('Mobile', { exact: true }).click()
+  await expect.poll(async () => {
+    const t = await region.getByText('Eight seats facing the Kamo river').boundingBox()
+    const i = await img.boundingBox()
+    return i && t ? i.y > t.y : false
+  }).toBe(true)
+})
+
+test('composition: inline double-click editing and node delete with the keyboard', async ({ page }) => {
+  await mockApi(page, { generate: fixture('composition-handwritten') })
+  await generate(page, 'An omakase counter in Kyoto')
+  const region = canvas(page)
+  const lead = region.getByText(/Two sittings a night/)
+  await expect(lead).toBeVisible({ timeout: 20_000 })
+  await lead.dblclick()
+  await page.keyboard.press('ControlOrMeta+a')
+  await page.keyboard.type('Dinner at 18:00 only')
+  await page.keyboard.press('Escape')
+  await expect(region.getByText('Dinner at 18:00 only')).toBeVisible()
+
+  await region.getByText('Shirako with ponzu').click()
+  await page.keyboard.press('Delete')
+  await expect(region.getByText('Shirako with ponzu')).toHaveCount(0)
+})
+

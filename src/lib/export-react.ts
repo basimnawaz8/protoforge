@@ -1,4 +1,7 @@
-import type { BlockConfig, SiteConfig } from '@/blocks/types'
+import type { BlockConfig, SiteConfig, ThemeConfig } from '@/blocks/types'
+import { collectIconNames, compositionToTsx } from '@/lib/composition/export-react'
+import { resolveTheme, themeToCSS } from '@/lib/theme-presets'
+import type { DesignNode } from '@/lib/composition/types'
 
 /**
  * Transforms a ProtoForge BlockConfig array into clean, ready-to-run React TSX component code.
@@ -13,7 +16,14 @@ export function exportToReactTSX(config: SiteConfig): string {
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join('') || 'ProtoForgeApp'
 
+  const iconNames = new Set<string>()
+  for (const b of blocks) if (b.type === 'composition' && b.props.root) collectIconNames(b.props.root as DesignNode, iconNames)
+  const hasComposition = blocks.some((b) => b.type === 'composition')
+  const phosphorImport = iconNames.size ? `import { ${[...iconNames].sort().join(', ')} } from '@phosphor-icons/react';\n` : ''
+  const themeVars = hasComposition ? JSON.stringify({ ...themeToCSS(resolveTheme(config.theme)), containerType: 'inline-size', fontFamily: 'var(--font-sans)', color: 'var(--color-text-0)', backgroundColor: 'var(--color-bg-0)' }) : ''
+
   let code = `import React, { useState } from 'react';
+${phosphorImport}
 import { 
   Check, ArrowRight, Menu, X, ChevronDown, 
   Star, Shield, Zap, Sparkles, Globe 
@@ -26,11 +36,11 @@ export default function ${componentName}() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-green selection:text-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-green selection:text-white"${themeVars ? ` style={${themeVars} as React.CSSProperties}` : ''}>
 `
 
   for (const block of blocks) {
-    code += generateBlockTSX(block)
+    code += block.type === 'composition' ? compositionToTsx(block, config.theme as Partial<ThemeConfig>) : generateBlockTSX(block)
   }
 
   code += `    </div>

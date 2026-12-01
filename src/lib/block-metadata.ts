@@ -373,6 +373,36 @@ export const blockMetadata: BlockMeta[] = [
       ],
     },
   },
+  {
+    type: 'composition',
+    label: 'Free composition',
+    description: 'Section built from editable elements: text, images, buttons, icons, stacks and grids',
+    category: 'Composition',
+    variants: ['default'],
+    defaultProps: {
+      root: {
+        id: 'section',
+        kind: 'grid',
+        name: 'Section',
+        style: { columns: '7fr 5fr', gap: 48, paddingX: 56, paddingY: 88, align: 'end' },
+        children: [
+          {
+            id: 'copy',
+            kind: 'stack',
+            name: 'Copy',
+            style: { gap: 20 },
+            children: [
+              { id: 'eyebrow', kind: 'text', level: 'eyebrow', text: 'Section label' },
+              { id: 'title', kind: 'text', level: 'h1', text: 'Write a headline that says what this is for', style: { measure: 18 } },
+              { id: 'body', kind: 'text', level: 'lead', text: 'Double-click any text to edit it. Select an element to change its type, colour, spacing and layout in the inspector.', style: { measure: 46 } },
+              { id: 'cta', kind: 'button', text: 'Primary action', style: { marginTop: 8 } },
+            ],
+          },
+          { id: 'visual', kind: 'image', src: '', alt: 'Add an image URL in the inspector', style: { aspectRatio: '4/5' } },
+        ],
+      },
+    },
+  },
 ]
 
 export const categories = [...new Set(blockMetadata.map((b) => b.category))]

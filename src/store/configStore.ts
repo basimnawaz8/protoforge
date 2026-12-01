@@ -28,10 +28,16 @@ interface ConfigState {
   undoStack: UndoEntry[]
   redoStack: UndoEntry[]
   setConfig: (config: SiteConfig) => void
+  /** Replaces the whole design but keeps undo history (used by AI redesign). */
+  replaceConfig: (config: SiteConfig, label: string) => void
   setActivePage: (id: string) => void
   getActivePageBlocks: () => BlockConfig[]
   updateBlock: (id: string, updates: Partial<BlockConfig>) => void
-  updateBlockProps: (id: string, props: Record<string, unknown>) => void
+  /**
+   * `coalesceKey`: consecutive edits with the same key within a second share
+   * one undo step (so typing a word is one undo, not one per keystroke).
+   */
+  updateBlockProps: (id: string, props: Record<string, unknown>, coalesceKey?: string) => void
   addBlock: (block: BlockConfig, index?: number) => void
   removeBlock: (id: string) => void
   duplicateBlock: (id: string) => void
@@ -123,6 +129,7 @@ function snapshot(state: ConfigState): { pages?: PageConfig[]; blocks: BlockConf
 }
 
 const MAX_UNDO = 50
+let lastCoalesce: { key: string; at: number } | null = null
 
 function pushUndo(state: ConfigState, label: string): Partial<ConfigState> {
   const snap = snapshot(state)
@@ -164,6 +171,12 @@ export const useConfigStore = create<ConfigState>()(
         set({ config: { ...config, pages }, activePageId: pages[0]?.id ?? 'page-home', undoStack: [], redoStack: [] })
       },
 
+      replaceConfig: (config, label) =>
+        set((state) => {
+          const pages = ensurePages(config)
+          return { ...pushUndo(state, label), config: { ...config, pages, blocks: pages[0]?.blocks ?? [] }, activePageId: pages[0]?.id ?? 'page-home' }
+        }),
+
       setActivePage: (id) => set({ activePageId: id }),
 
       getActivePageBlocks: () => {
@@ -183,9 +196,13 @@ export const useConfigStore = create<ConfigState>()(
           }),
         })),
 
-      updateBlockProps: (id, props) =>
-        set((state) => ({
-          ...pushUndo(state, 'Update properties'),
+      updateBlockProps: (id, props, coalesceKey) =>
+        set((state) => {
+          const now = Date.now()
+          const merge = !!coalesceKey && lastCoalesce?.key === coalesceKey && now - lastCoalesce.at < 1000 && state.undoStack.length > 0
+          lastCoalesce = coalesceKey ? { key: coalesceKey, at: now } : null
+          return {
+          ...(merge ? { redoStack: [] } : pushUndo(state, 'Update properties')),
           config: produce(withPages(state.config), (draft) => {
             const page = draft.pages!.find((p) => p.id === state.activePageId)
             if (!page) return
@@ -193,7 +210,8 @@ export const useConfigStore = create<ConfigState>()(
             if (block) Object.assign(block.props, props)
             draft.blocks = page.blocks
           }),
-        })),
+        }
+        }),
 
       addBlock: (block, index) =>
         set((state) => ({

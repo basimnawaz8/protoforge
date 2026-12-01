@@ -9,6 +9,7 @@ import { useGoogleFonts } from '@/lib/useGoogleFonts'
 import { splitAppShell } from '@/lib/app-shell'
 import { attachImageFallback } from '@/lib/image-fallback'
 import type { BlockConfig } from '@/blocks/types'
+import type { DesignNode } from '@/lib/composition/types'
 
 export function Canvas() {
   const blocks = useConfigStore((s) => {
@@ -22,7 +23,18 @@ export function Canvas() {
 
   const resolved = useMemo(() => resolveTheme(theme), [theme])
   const cssVars = useMemo(() => themeToCSS(resolved), [resolved])
-  useGoogleFonts([resolved.fontSans, resolved.fontDisplay, resolved.fontMono])
+  const nodeFonts = useMemo(() => {
+    const out = new Set<string>()
+    const walk = (n: DesignNode) => {
+      const f = n.style?.font
+      if (f && f !== 'display' && f !== 'sans' && f !== 'mono') out.add(f)
+      for (const r of [n.responsive?.tablet?.font, n.responsive?.mobile?.font]) if (r && !['display', 'sans', 'mono'].includes(r)) out.add(r)
+      n.children?.forEach(walk)
+    }
+    for (const b of blocks) if (b.type === 'composition' && b.props.root) walk(b.props.root as DesignNode)
+    return [...out]
+  }, [blocks])
+  useGoogleFonts([resolved.fontSans, resolved.fontDisplay, resolved.fontMono, ...nodeFonts])
 
   const maxWidth = viewport === 'desktop' ? '1280px' : viewport === 'tablet' ? '768px' : '375px'
 
@@ -68,14 +80,6 @@ export function Canvas() {
 
   return (
     <div className="flex-1 flex items-start justify-center p-6 overflow-auto relative">
-      {/* Dot grid background */}
-      <div
-        className="absolute inset-0 opacity-40 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(circle, var(--color-bg-3) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      />
 
       {viewport === 'tablet' ? (
         <div className="relative z-[1]">

@@ -65,8 +65,9 @@ function useGenerationOrchestration() {
       clearGeneration()
     }, 120000)
 
-    generateSiteConfig(generationPrompt, controller.signal)
-      .then(({ config, source, model, fallbackReason }) => {
+    const options = useEditorStore.getState().generationOptions
+    generateSiteConfig(generationPrompt, controller.signal, options)
+      .then(({ config, source, model, fallbackReason, direction, brief, lint }) => {
         clearTimeout(timeout)
         if (controller.signal.aborted) return
         setConfig(config)
@@ -75,8 +76,9 @@ function useGenerationOrchestration() {
           if (config.name) renameProject(activeProjectId, config.name)
         }
         clearGeneration()
+        useEditorStore.getState().setLastGeneration({ prompt: generationPrompt, source, model, direction, brief, lint, fallbackReason, at: Date.now() })
         if (source === 'ai') {
-          toast.success(`Prototype generated live by Gemini${model ? ` (${model})` : ''}.`)
+          toast.success(`Generated live by Gemini${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
         } else {
           toast.warning('Gemini was not used. This layout came from the offline rule-based synthesizer.', {
             description: fallbackReason,

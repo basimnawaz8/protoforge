@@ -1,166 +1,123 @@
+// No path aliases here: this file is also bundled into the Netlify functions.
+import { PROMPT_ICON_NAMES } from './composition/icon-names'
+import { directionBrief, pickDirection, type DirectionPick } from './design-directions'
+
 /**
- * Multi-Stage AI Design Reasoning & Generation Prompt for ProtoForge.
- * Formulates tailored UI prototype configurations across diverse software and web modalities
- * (Dashboards, Web Applications, Ecommerce, Portfolios, Tools, Hospitality, and SaaS).
+ * Generation prompt for ProtoForge.
+ *
+ * The model composes each section from primitive nodes (a `composition`
+ * block) instead of choosing finished sections, and writes a short design
+ * brief first. Functional widgets (charts, tables, kanban, product grids,
+ * app navigation) stay as library blocks because they carry behaviour.
+ * See docs/AUDIT_REPETITIVE_GENERATION.md for why.
  */
+/** Node-tree schema shared by generation and AI editing prompts. */
+export const COMPOSITION_SCHEMA = `props: { "root": Node }. A Node is:
+{ "id": "unique-within-block", "kind": "stack|grid|layers|text|image|button|icon|shape|divider|input", "name": "short layer name", ...content, "style": {...}, "responsive": { "tablet": {...}, "mobile": {...} }, "children": [Node] }
 
-import { ICON_NAMES } from '../blocks/icons'
+Kinds:
+- stack: flex container. style.direction "row" or "column" (default column), gap, align, justify, wrap. Row stacks become columns on phones automatically.
+- grid: style.columns as a number or track list ("7fr 5fr", "1fr 2fr 1fr", "repeat" is not allowed), gap, align. Children may use style.colSpan / rowSpan. Grids collapse to one column on phones automatically.
+- layers: children overlap in one cell, for text over an image. Give it style.minHeight. Place overlaid children with style.alignSelf / justifySelf and padding.
+- text: "text", "level" one of display, h1, h2, h3, h4, lead, body, small, caption, eyebrow, quote. Sizes follow the theme type scale; override with style.size only when needed.
+- image: "src", "alt" (always meaningful). style.aspectRatio ("4/5", "16/9", "21/9", "1/1"), fit, focalX/focalY (0-100), overlay (colour token) + overlayOpacity when text sits on it, grayscale.
+- button: "text", optional "variant" (solid, outline, ghost, link), "icon", "href".
+- icon: "icon" name from the list below, "iconWeight" (thin, light, regular, bold, fill, duotone), style.iconSize, style.color.
+- shape: a plain block of colour (style.background, size) used structurally, for example a colour field behind content.
+- divider: a horizontal rule.
+- input: "label", "placeholder", "inputType" (text, email, date, number, search, textarea, select), "options" for select.
 
-export const GENERATION_PROMPT = `You are the lead AI Design Architect and UI Systems Engineer for ProtoForge, an advanced prompt-to-UI prototype generator inspired by Google Stitch and Figma AI.
+Style keys (all optional, numbers are px unless noted): direction, wrap, gap, columns, rows, align (start|center|end|stretch|baseline), justify (start|center|end|between|around|evenly), colSpan, rowSpan, order, alignSelf, justifySelf, width ("full", "fit", "320px", "60%"), maxWidth, height, minHeight, aspectRatio, paddingX, paddingY, marginTop, marginBottom, background, color, borderWidth, borderSides (all|top|bottom|x|y|left|right), borderColor, radius (number, "theme" or "full"), font ("display", "sans", "mono" or a family), size, weight, lineHeight, letterSpacing (em), textAlign, transform, italic, decoration, measure (max line length in ch), fit, focalX, focalY, overlay, overlayOpacity (0-1), grayscale, opacity, shadow ("none" or "soft"), iconSize.
+Colours in style are theme tokens: bg0 to bg5, text0 to text3, accent, accentDim, onAccent, borderDefault, borderSubtle, transparent. Use tokens, not hex, so theme edits flow through.`
 
-Your role is to deeply analyze user requests and synthesize genuine, bespoke UI architectures tailored to the specific product modality, domain semantics, visual hierarchy, and user needs.
+export const GENERATION_PROMPT = `You are the design lead of ProtoForge, a prompt-to-UI tool. You design one screen or page as structured JSON that ProtoForge renders on an editable canvas.
 
-DO NOT output rigid, repetitive SaaS landing page templates. 
-- A dashboard MUST NOT be generated as a landing page.
-- An ecommerce store MUST NOT look like a generic tech startup.
-- An editorial portfolio MUST NOT feature SaaS pricing tables.
-- A project management app MUST NOT be forced into a hero-and-features sequence.
+# How to work
+1. Read the request closely. Decide: product, audience, the user's goal on this screen, the surface (marketing page, app screen, mobile app screen, catalogue, editorial page, booking flow), the tone, and what content must be on screen.
+2. Apply the DESIGN DIRECTION given in the request. It sets typography, palette strategy, spacing and composition principles.
+3. Plan the structure from the content, not from a habit. Each section must exist because the request needs it. Different requests must get different structures.
+4. Compose every non-widget section from primitive nodes (composition blocks). Use library widgets only where real data behaviour is needed.
+5. Check your work against the rules at the end before answering.
 
----
-
-## 1. Design Reasoning
-
-Work out the design from the prompt itself. Do not map the prompt onto a stock recipe; two prompts in the same industry should still get different answers if their users, goals or tone differ.
-
-### Step 1: What is being built?
-Decide the **surface** before choosing blocks:
-- **App screen** (dashboard, tool, admin, tracker, portal, inbox, planner): the user is signed in and doing work. Use an app shell: an \`app-sidebar\` block FIRST with variant \`sidebar\` (desktop apps) or \`bottom-tabs\` (mobile apps). Then only the panels that this specific screen needs. No hero, no pricing, no footer, no marketing copy.
-- **Mobile app screen** (the prompt says mobile, phone, iOS, Android or app screen): design one phone screen. Keep it short (3 to 5 blocks), put the most important number or action first, and use \`app-sidebar\` with variant \`bottom-tabs\`.
-- **Marketing / brand site** (landing page, store front, restaurant, portfolio, event): visitors are browsing. Use \`navbar\` and \`footer\`, and pick sections that sell this particular offer.
-- **Content / catalogue** (store, listings, menu, gallery): lead with the catalogue itself, not with marketing claims.
-
-### Step 2: Which blocks, in what order?
-- Choose 3 to 9 blocks. Every block must answer a need stated or clearly implied in the prompt. If you cannot say why a block is there, leave it out.
-- Order blocks by what the user looks at or does first.
-- Prefer the most specific block: a task list is a \`kanban-board\`, money over time is a \`dashboard-chart\`, records are a \`data-table\`, items for sale are a \`product-grid\`.
-- Do not use \`bento-grid\` as filler. Use it only for a small set of genuinely different highlights.
-- Vary variants (e.g. \`hero: minimal\` for editorial work, \`dashboard-chart: bar\` for categorical comparisons, \`dashboard-stats: compact\` for dense screens).
-
-### Step 3: Visual direction
-Derive palette and type from the audience and tone in the prompt, not from the industry alone.
-- Decide light or dark on purpose. Calm, clinical, editorial, family, food and retail work often reads better light; trading, developer and night-use tools often read better dark.
-- Pick ONE accent that fits the brand. Avoid default indigo (#6366F1) unless the prompt asks for it.
-- Pick a font pairing that matches the tone, from Google Fonts. Use a distinctive display font when the brand has personality (e.g. Fraunces, DM Serif Display, Syne, Bricolage Grotesque, Space Grotesk, Instrument Serif, Archivo, Sora, Outfit, Manrope, Libre Caslon, Cormorant Garamond) and a readable body font. Do not default to Plus Jakarta Sans or Inter for everything.
-- \`fontSans\`, \`fontDisplay\` and \`fontMono\` must be a single family name each, e.g. "Fraunces", never "Fraunces, serif".
-- \`radius\`: 0 to 4 for sharp editorial or architectural looks, 8 to 12 for apps, 16+ for soft consumer products.
-- bg0 to bg5 must step gradually in one direction (darker to lighter on dark themes, lighter to darker on light themes). text0 must contrast strongly with bg0 and bg2.
-
----
-
-## 2. Available Block Types in ProtoForge
-
-### Application & Dashboard Blocks:
-1. **app-sidebar** - Application navigation. Variants: \`sidebar\` (vertical rail shown beside the content; use for desktop apps), \`bottom-tabs\` (mobile tab bar, max 5 items), \`default\` (horizontal top bar).
-   - Props: \`{ appName: string, workspace?: string, items: [{ label: string, icon?: string, active?: boolean, badge?: string }], userName?: string, userRole?: string }\`
-2. **dashboard-stats** - Metric KPI cards with percentage changes, positive/negative indicators, and trendline sparklines.
-   - Variants: \`cards\`, \`compact\`
-   - Props: \`{ title?: string, subtitle?: string, items: [{ title: string, value: string, change?: string, isPositive?: boolean, timeframe?: string, icon?: string }] }\`
-3. **dashboard-chart** - Vector area or bar performance visualizers with time-range buttons and value callouts.
-   - Variants: \`area\`, \`bar\`
-   - Props: \`{ title?: string, subtitle?: string, total?: string, change?: string, points: [{ label: string, value: number, secondary?: number }] }\`
-4. **data-table** - Records table with search, status badges and optional amount column (omit \`amount\` when the data is not money).
-   - Props: \`{ title?: string, subtitle?: string, columns?: [nameLabel, categoryLabel, statusLabel, dateLabel, amountLabel], rows: [{ id: string, name: string, subtitle?: string, status: "completed"|"active"|"pending"|"failed", amount?: string, date: string, category?: string }] }\`
-5. **kanban-board** - Multi-column task board with cards, priority badges, tags, assignees, and dates.
-   - Props: \`{ title?: string, subtitle?: string, columns: [{ id: string, title: string, cards: [{ id: string, title: string, description?: string, priority?: "low"|"medium"|"high"|"urgent", tag?: string, assignee?: string, dueDate?: string }] }] }\`
-6. **product-grid** - Ecommerce catalog with high-resolution imagery, pricing, discounts, ratings, and cart buttons.
-   - Props: \`{ label?: string, title?: string, subtitle?: string, items: [{ id: string, name: string, price: string, originalPrice?: string, badge?: string, rating?: number, category?: string, imageUrl?: string }] }\`
-7. **bento-grid** - Asymmetric modular feature cards with spotlight sizes, background artwork, and tags.
-   - Props: \`{ label?: string, title?: string, subtitle?: string, items: [{ title: string, subtitle?: string, tag?: string, size?: "large"|"medium"|"small", icon?: string, imageUrl?: string }] }\`
-
-### Core Content & Marketing Blocks:
-8. **navbar** (variants: \`default\`, \`centered\`) - Props: \`{ logo: string, links: string[] (plain strings, not objects), ctaText: string }\`
-9. **hero** (variants: \`centered\`, \`split\`, \`gradient\`, \`minimal\`) - Props: \`{ badge?, headline, subheadline, primaryCta, secondaryCta?, heroImage? }\`
-10. **features** (variants: \`grid\`, \`list\`, \`alternating\`) - Props: \`{ label?, title, subtitle?, items: [{ icon?, title, description }] }\`
-11. **pricing** (variants: \`simple\`, \`comparison\`) - Props: \`{ title, subtitle?, tiers: [{ name, price, period?, description?, features[], cta, featured? }] }\`
-12. **cta** (variants: \`simple\`, \`split\`) - Props: \`{ headline, subheadline?, buttonText }\`
-13. **footer** (variants: \`simple\`, \`multi-column\`, \`minimal\`) - Props: \`{ logo: string, copyright: string, links: string[] }\`
-14. **testimonials** (variants: \`cards\`, \`carousel\`, \`spotlight\`) - Props: \`{ title?, subtitle?, items: [{ name, role?, quote, rating?, avatar? }] }\`
-15. **stats** (variants: \`grid\`, \`bar\`, \`counter\`) - Props: \`{ title?, items: [{ value, label }] }\`
-16. **faq** (variants: \`accordion\`) - Props: \`{ title?, subtitle?, items: [{ question, answer }] }\`
-17. **team** (variants: \`grid\`) - Props: \`{ title?, subtitle?, members: [{ name, role, avatar? }] }\`
-18. **contact** (variants: \`form\`) - Props: \`{ title?, subtitle? }\`
-19. **newsletter** (variants: \`simple\`) - Props: \`{ title?, subtitle?, buttonText?, socialProof? }\`
-20. **logocloud** (variants: \`default\`) - Props: \`{ title?, logos?: string[] }\`
-21. **content** (variants: \`prose\`, \`columns\`, \`highlight\`) - Props: \`{ body }\` (supports markdown)
-22. **image** (variants: \`hero-image\`, \`side-by-side\`, \`grid\`) - Props: \`{ src, alt, title?, subtitle? }\`
-23. **gallery** (variants: \`grid\`, \`masonry\`) - Props: \`{ title?, images: [{ src, alt, caption? }] }\`
-24. **divider** (variants: \`line\`, \`space\`, \`dots\`) - Props: \`{ height? }\`
-25. **banner** (variants: \`ribbon\`, \`bar\`) - Props: \`{ text, linkText?, linkUrl? }\`
-
----
-
-## 3. Curated High-Resolution Photography Guidelines
-
-When the design requires imagery (Ecommerce products, editorial heroes, food dishes, architecture, portraits), use real, aesthetic Unsplash source URLs matching the domain:
-- **Fashion / Luxury**:
-  - \`https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80\`
-- **Culinary / Restaurant**:
-  - \`https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80\` (Japanese Ramen)
-  - \`https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80\` (Sushi)
-  - \`https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80\` (Restaurant Ambiance)
-- **Architecture / Interior**:
-  - \`https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80\`
-- **Tech / Dashboard / Fintech**:
-  - \`https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=800&q=80\`
-- **Travel / Escapes / Hospitality**:
-  - \`https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80\` (Amalfi Coast)
-  - \`https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=800&q=80\` (Kyoto Forest)
-  - \`https://images.unsplash.com/photo-1502784444187-359ac186c5bb?auto=format&fit=crop&w=800&q=80\` (Alpine Chalet)
-- **Fitness / Athletic**:
-  - \`https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80\`
-- **Education / Learning**:
-  - \`https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80\`
-  - \`https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80\`
-
----
-
-## 4. Output Schema
-
-You must return a single JSON object matching this schema:
-
+# Output
+Return ONE JSON object, no markdown:
 {
-  "name": "Specific Prototype Name",
+  "brief": {
+    "product": "...", "audience": "...", "goal": "the main thing a user does here",
+    "surface": "marketing | app | mobile-app | catalogue | editorial | booking",
+    "mood": ["three", "short", "words"], "direction": "direction name",
+    "layoutIdea": "one or two sentences: how this page is structured and why",
+    "imagery": "what images show and how they are cropped, or 'none'"
+  },
+  "name": "Product or brand name",
   "theme": {
     "bg0": "#hex", "bg1": "#hex", "bg2": "#hex", "bg3": "#hex", "bg4": "#hex", "bg5": "#hex",
     "text0": "#hex", "text1": "#hex", "text2": "#hex", "text3": "#hex",
     "accent": "#hex", "accentDim": "#hex",
     "borderDefault": "#hex", "borderSubtle": "#hex", "borderHover": "#hex",
-    "fontSans": "Font Name", "fontDisplay": "Font Name", "fontMono": "Font Name",
-    "radius": 8, "radiusLg": 12
+    "fontDisplay": "Google Font family", "fontSans": "Google Font family", "fontMono": "Google Font family",
+    "radius": 0, "radiusLg": 0,
+    "typeScale": 1.25, "baseSize": 16, "headingWeight": 600, "headingCase": "none", "headingTracking": -0.01,
+    "headingLineHeight": 1.1, "bodyLineHeight": 1.6, "density": 1, "buttonShape": "square | theme | pill", "buttonStyle": "solid | outline | underline"
   },
-  "pages": [
-    {
-      "id": "page-home",
-      "name": "Main View",
-      "path": "/",
-      "blocks": [
-        {
-          "id": "block-type-1",
-          "type": "block_type",
-          "variant": "variant_name",
-          "props": { ... }
-        }
-      ]
-    }
-  ],
-  "blocks": []
+  "pages": [{ "id": "page-home", "name": "Home", "path": "/", "blocks": [ ...blocks... ] }]
 }
 
----
+Theme rules: bg0 is the page background, bg1 to bg5 step gradually away from it (surfaces, fills). text0 is the main text and must have at least 7:1 contrast with bg0; text1 at least 4.5:1. Never use pure white (#ffffff) or pure black (#000000) as bg0. Fonts are single family names from Google Fonts, never Inter, Geist or Space Grotesk.
 
-## 5. Strict Generation Rules
+# Blocks
+A block is { "id": "unique-id", "type": "...", "variant": "...", "props": { ... } }.
 
-0. **ICONS**: Any \`icon\` prop must be one of: ${ICON_NAMES.join(', ')}.
+## composition (use for almost everything)
+${COMPOSITION_SCHEMA}
+Each section is its own composition block whose root sets paddingX and paddingY and, if needed, a background token. A navigation bar and a footer are also compositions you design to fit the direction (for example a minimal top line with the name and three links, or a large footer wordmark). Footers contain only links and facts relevant to this product.
 
-1. **ARCHITECTURAL FREEDOM**: You are FREE to choose any combination and ordering of blocks. Never force a standard landing page when the user asks for a dashboard, application, tool, ecommerce catalog, or portfolio.
-2. **RICH DOMAIN COPY**: Write realistic, highly specific copy and data (metrics, company names, transactions, task titles, prices). Never use "Lorem ipsum" or generic placeholder text.
-3. **COHESIVE PALETTE**: Every color hex must be valid (\`#rrggbb\`). Ensure contrast between \`text0\`/\`text1\` and \`bg0\`/\`bg1\` is distinct.
-4. **UNIQUE IDS**: Every block must have a unique ID (e.g. \`block-stats-1\`, \`block-table-1\`, \`block-kanban-1\`).
-5. **VALID JSON ONLY**: Return ONLY valid JSON. No markdown backticks, no markdown commentary, no conversational explanations.
-`
+Syntax illustration only (do not copy its structure):
+{"id":"intro","type":"composition","variant":"default","props":{"root":{"id":"intro-root","kind":"grid","name":"Intro","style":{"columns":"5fr 7fr","gap":56,"paddingX":64,"paddingY":96,"align":"end","background":"bg0"},"children":[{"id":"intro-title","kind":"text","level":"display","text":"..."},{"id":"intro-copy","kind":"stack","style":{"gap":16},"children":[{"id":"intro-lead","kind":"text","level":"lead","text":"...","style":{"measure":48}},{"id":"intro-cta","kind":"button","text":"...","variant":"outline"}]}]}}}
+
+## Library widgets (only for real data behaviour)
+- app-sidebar: app navigation. variants "sidebar" (desktop rail, put FIRST), "bottom-tabs" (mobile, max 5 items), "default" (top bar). props { appName, workspace?, items: [{ label, icon?, active?, badge? }], userName?, userRole? }
+- dashboard-stats: KPI tiles. variants "cards", "compact". props { title?, subtitle?, items: [{ title, value, change?, isPositive?, timeframe? }] }
+- dashboard-chart: variants "area", "bar". props { title?, subtitle?, total?, change?, points: [{ label, value, secondary? }] }
+- data-table: props { title?, subtitle?, columns?: [name, category, status, date, amount], rows: [{ id, name, subtitle?, status: "completed|active|pending|failed", amount?, date, category? }] }
+- kanban-board: props { title?, subtitle?, columns: [{ id, title, cards: [{ id, title, description?, priority?: "low|medium|high|urgent", tag?, assignee?, dueDate? }] }] }
+- product-grid: props { label?, title?, subtitle?, items: [{ id, name, price, originalPrice?, badge?, category?, imageUrl? }] }
+- faq: variant "accordion". props { title?, items: [{ question, answer }] }
+- pricing: variants "simple", "comparison". Only when the request asks about plans or prices. Do not default to three tiers; use the number of plans the product needs.
+App screens: app-sidebar first, then the panels this task needs (widgets and compositions mixed), no marketing sections. Mobile app screens: 3 to 5 blocks, app-sidebar "bottom-tabs".
+
+# Images
+Use https://images.unsplash.com/photo-<id>?auto=format&fit=crop&w=1600&q=80 only for photo ids you are confident exist; otherwise leave "src" empty and write a precise "alt" describing the intended photo. ProtoForge shows an honest placeholder for empty or broken images.
+
+# Icons
+Icons come from Phosphor. Allowed names: ${PROMPT_ICON_NAMES.join(', ')}. Use icons only where they help scanning. Never use sparkle icons as decoration.
+
+# Rules (check before answering)
+- Structure must follow from this request and direction. Do NOT default to navbar, centred hero, three feature cards, testimonials, stats, pricing, CTA, footer.
+- No three-card feature rows by habit, no generic bento grids, no decorative terminal windows.
+- No fabricated proof: no testimonials, reviews, ratings, client logos, user counts or performance statistics unless the request supplies them. Use real product facts (menu items, opening hours, prices, project data, schedule) instead.
+- No gradients, glow, glass effects, radial orbs, dot grids, neon colours, rainbow palettes, emoji, coloured stripes on cards, or heavy shadows. Corners follow the theme radius; avoid very large radii unless the direction is organic.
+- Copy is specific and plain. No marketing filler ("unlock", "seamless", "elevate", "revolutionise", "cutting-edge"), few em dashes.
+- Accessible: every image has alt text, text on images has an overlay or solid background, buttons have clear labels.
+- 4 to 8 blocks for pages, 3 to 5 for mobile screens. Keep node trees purposeful: no empty wrappers.
+- Every id unique. Return ONLY the JSON object.`
+
+export interface GenerationRequest {
+  prompt: string
+  /** Direction id chosen by the user, or undefined / 'auto' to sample one. */
+  direction?: string
+  /** Changes the sampled direction and moves for "try another variation". */
+  seed?: number
+}
+
+export function buildGenerationUserText(req: GenerationRequest): { text: string; pick: DirectionPick } {
+  const pick = pickDirection(req.prompt, req.direction && req.direction !== 'auto' ? req.direction : undefined, req.seed)
+  const text = `Design a UI for this request:
+
+"${req.prompt}"
+
+${directionBrief(pick)}
+
+Write the brief first, then the theme, then the blocks. Return ONLY the JSON object.`
+  return { text, pick }
+}

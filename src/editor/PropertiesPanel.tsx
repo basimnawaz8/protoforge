@@ -1,3 +1,4 @@
+import { CompositionInspector } from './inspector/CompositionInspector'
 import { useState } from 'react'
 import { ChevronDown, ChevronRight, Code } from 'lucide-react'
 import type { BlockConfig, BlockType } from '@/blocks/types'
@@ -520,6 +521,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export function PropertiesPanel({ block }: { block: BlockConfig }) {
   const [showJson, setShowJson] = useState(false)
   const schema = blockFields[block.type]
+  if (block.type === 'composition') return <CompositionInspector block={block} />
 
   return (
     <>

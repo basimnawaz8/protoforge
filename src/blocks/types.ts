@@ -25,6 +25,7 @@ export type BlockType =
   | 'app-sidebar'
   | 'bento-grid'
   | 'product-grid'
+  | 'composition'
 
 export type BlockVariant = string
 
@@ -62,6 +63,23 @@ export interface ThemeConfig {
   // Radius
   radius: number
   radiusLg: number
+  // Type and shape tokens (optional; see src/lib/composition/tokens.ts)
+  /** Modular type scale ratio, e.g. 1.2 (quiet) to 1.6 (dramatic). */
+  typeScale?: number
+  /** Body text size in px. */
+  baseSize?: number
+  headingWeight?: number
+  headingCase?: 'none' | 'uppercase'
+  /** Heading letter spacing in em (negative = tighter). */
+  headingTracking?: number
+  headingLineHeight?: number
+  bodyLineHeight?: number
+  /** Spacing multiplier for composition padding and gaps (0.7 compact to 1.4 airy). */
+  density?: number
+  buttonShape?: 'square' | 'theme' | 'pill'
+  buttonStyle?: 'solid' | 'outline' | 'underline'
+  /** Name of the design direction the layout was generated with. */
+  direction?: string
 }
 
 export interface PageConfig {

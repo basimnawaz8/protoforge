@@ -41,6 +41,7 @@ const blockIcons: Record<BlockType, typeof Layout> = {
   'app-sidebar': Sidebar,
   'bento-grid': LayoutGrid,
   'product-grid': ShoppingBag,
+  composition: Grid3X3,
 }
 
 const blockLabels: Record<BlockType, string> = {
@@ -56,6 +57,7 @@ const blockLabels: Record<BlockType, string> = {
   'app-sidebar': 'App Navigation',
   'bento-grid': 'Bento Grid',
   'product-grid': 'Product Showcase',
+  composition: 'Composition',
 }
 
 function SortableLayer({ block, isSelected, onSelect, onDuplicate, onRemove }: {
@@ -98,7 +100,7 @@ function SortableLayer({ block, isSelected, onSelect, onDuplicate, onRemove }: {
         <Icon size={13} />
       </div>
 
-      <span className="font-medium flex-1">{blockLabels[block.type]}</span>
+      <span className="font-medium flex-1 truncate">{block.type === 'composition' ? String((block.props.root as { name?: string } | undefined)?.name || 'Composition') : blockLabels[block.type]}</span>
 
       <div className="flex gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
         <button

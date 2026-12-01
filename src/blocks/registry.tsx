@@ -27,6 +27,7 @@ import { KanbanBlock } from './kanban-board/KanbanBlock'
 import { AppSidebarBlock } from './app-sidebar/AppSidebarBlock'
 import { BentoGridBlock } from './bento-grid/BentoGridBlock'
 import { ProductGridBlock } from './product-grid/ProductGridBlock'
+import { CompositionBlock } from './composition/CompositionBlock'
 
 // Error boundary for individual blocks
 class BlockErrorBoundary extends Component<
@@ -92,6 +93,7 @@ const blockRenderers: Record<string, React.ComponentType<{ block: BlockConfig }>
   'app-sidebar': AppSidebarBlock,
   'bento-grid': BentoGridBlock,
   'product-grid': ProductGridBlock,
+  composition: CompositionBlock,
 }
 
 export function RenderBlock({ block }: { block: BlockConfig }): ReactNode {

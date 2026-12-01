@@ -2,13 +2,14 @@ import { useState, useRef, useEffect } from 'react'
 import { getGeminiModel } from '@/lib/gemini'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Search, Sparkles, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from 'lucide-react'
+import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 import { useProjectsStore, type Project } from '@/store/projectsStore'
 import { useConfigStore, defaultConfig } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { hexToRgb } from '@/lib/theme-presets'
 import { templateMeta, buildTemplate } from '@/lib/templates'
+import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
 
 const templateIcons: Record<string, typeof Briefcase> = {
   Briefcase, UtensilsCrossed, Building2, BookOpen,
@@ -59,6 +60,7 @@ function PromptSection() {
   const editorSetGenerating = useEditorStore((s) => s.setGenerating)
 
   const [prompt, setPrompt] = useState('')
+  const [direction, setDirection] = useState('auto')
   const [showTemplates, setShowTemplates] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
@@ -85,7 +87,7 @@ function PromptSection() {
     const id = addProject(placeholderName.charAt(0).toUpperCase() + placeholderName.slice(1))
     setActiveProject(id)
     setConfig(defaultConfig)
-    editorSetGenerating(trimmed)
+    editorSetGenerating(trimmed, { direction: direction === 'auto' ? undefined : direction, seed: Date.now() })
     navigate('/editor')
   }
 
@@ -94,22 +96,14 @@ function PromptSection() {
 
   return (
     <div className="relative overflow-hidden">
-      {/* Ambient glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-indigo-500/[0.12] rounded-full blur-[150px]" />
-      </div>
 
       <div className="relative flex flex-col items-center pt-16 pb-6 px-6">
         <h1 className="text-[36px] font-display font-bold tracking-tight mb-2 text-center animate-fade-in-up stagger-1">Forge Your Prototype</h1>
         <p className="text-text-2 text-[15px] mb-8 text-center animate-fade-in-up stagger-2">Describe your application or website in natural language. AI builds the structured layout, copy, and components.</p>
 
         {/* Prompt card - gradient border wrapper */}
-        <div className={`w-full max-w-[680px] rounded-2xl p-px transition-all duration-300 animate-scale-in stagger-3 ${
-          isFocused
-            ? 'bg-gradient-to-b from-indigo-500/50 via-indigo-500/25 to-indigo-500/5 shadow-[0_0_80px_rgba(79,70,229,0.2)]'
-            : 'bg-gradient-to-b from-border-hover via-border-default to-border-subtle shadow-[0_0_60px_rgba(79,70,229,0.08)] hover:from-indigo-500/30 hover:via-indigo-500/15 hover:to-indigo-500/5 hover:shadow-[0_0_80px_rgba(79,70,229,0.15)]'
-        }`}>
-          <div className="bg-bg-1 rounded-[15px] overflow-hidden">
+        <div className={`w-full max-w-[680px] rounded-lg border transition-colors ${isFocused ? 'border-border-hover' : 'border-border-default hover:border-border-hover'}`}>
+          <div className="bg-bg-1 rounded-lg overflow-hidden">
             <textarea
               ref={textareaRef}
               value={prompt}
@@ -139,6 +133,21 @@ function PromptSection() {
                 ))}
               </div>
               <div className="flex items-center gap-2 shrink-0 ml-3">
+                <label className="flex items-center gap-1.5 text-[11px] text-text-3">
+                  <span className="hidden sm:inline">Direction</span>
+                  <select
+                    value={direction}
+                    onChange={(e) => setDirection(e.target.value)}
+                    aria-label="Design direction"
+                    title={DESIGN_DIRECTIONS.find((d) => d.id === direction)?.summary ?? 'Pick a direction that suits the prompt, different on each run'}
+                    className="bg-bg-2 border border-border-default rounded-md px-2 py-1.5 text-[11.5px] text-text-1"
+                  >
+                    <option value="auto">Auto (varies each run)</option>
+                    {DESIGN_DIRECTIONS.map((d) => (
+                      <option key={d.id} value={d.id}>{d.name}</option>
+                    ))}
+                  </select>
+                </label>
                 {prompt.trim() && (
                   <span className="text-[10px] text-text-3 hidden sm:inline">
                     {navigator.platform?.includes('Mac') ? '\u2318' : 'Ctrl'}+Enter
@@ -147,10 +156,9 @@ function PromptSection() {
                 <button
                   onClick={() => generate(prompt)}
                   disabled={!prompt.trim()}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 active:scale-[0.97] transition-all disabled:opacity-20 disabled:cursor-not-allowed inline-flex items-center gap-2 shadow-[0_4px_20px_rgba(79,70,229,0.35)] hover:shadow-[0_4px_25px_rgba(79,70,229,0.45)]"
+                  className="px-5 py-2.5 rounded-md bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed inline-flex items-center gap-2"
                 >
-                  <Sparkles size={14} />
-                  Forge Prototype
+                  Generate design
                 </button>
               </div>
             </div>
