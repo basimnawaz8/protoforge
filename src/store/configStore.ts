@@ -46,7 +46,8 @@ interface ConfigState {
   removePage: (id: string) => void
   renamePage: (id: string, name: string) => void
   setTheme: (theme: Partial<ThemeConfig>) => void
-  updateTheme: (partial: Partial<ThemeConfig>) => void
+  /** `coalesceKey` works as in updateBlockProps, so dragging a slider is one undo step. */
+  updateTheme: (partial: Partial<ThemeConfig>, coalesceKey?: string) => void
   previewTheme: (partial: Partial<ThemeConfig>) => void
   undo: () => void
   redo: () => void
@@ -302,11 +303,17 @@ export const useConfigStore = create<ConfigState>()(
           config: { ...state.config, theme },
         })),
 
-      updateTheme: (partial) =>
-        set((state) => ({
-          ...pushUndo(state, 'Update theme'),
-          config: { ...state.config, theme: { ...state.config.theme, ...partial } },
-        })),
+      updateTheme: (partial, coalesceKey) =>
+        set((state) => {
+          const now = Date.now()
+          const key = coalesceKey ? `theme:${coalesceKey}` : null
+          const merge = !!key && lastCoalesce?.key === key && now - lastCoalesce.at < 1000 && state.undoStack.length > 0
+          lastCoalesce = key ? { key, at: now } : null
+          return {
+            ...(merge ? { redoStack: [] } : pushUndo(state, 'Update theme')),
+            config: { ...state.config, theme: { ...state.config.theme, ...partial } },
+          }
+        }),
 
       previewTheme: (partial) =>
         set((state) => ({

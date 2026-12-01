@@ -199,3 +199,41 @@ test('composition: inline double-click editing and node delete with the keyboard
   await expect(region.getByText('Shirako with ponzu')).toHaveCount(0)
 })
 
+
+test('theme library: palette, type scale with one undo step, save and re-apply a theme', async ({ page }) => {
+  await mockApi(page, { generate: fixture('composition-handwritten') })
+  await generate(page, 'An omakase counter in Kyoto')
+  const region = canvas(page)
+  const title = region.getByText('Eight seats facing the Kamo river')
+  await expect(title).toBeVisible({ timeout: 20_000 })
+  await page.getByRole('button', { name: 'Design', exact: true }).click()
+
+  // Save the starting theme
+  await page.getByText('Saved themes', { exact: true }).click()
+  await page.getByLabel('Name for the current theme').fill('Kyoto start')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.getByLabel('Saved themes').getByLabel('Theme name')).toHaveValue('Kyoto start')
+  const bgBefore = await region.evaluate((el) => getComputedStyle(el).getPropertyValue('--color-bg-0').trim())
+
+  // Apply a dark palette from the library
+  await page.getByText(/Palette library/).click()
+  await page.getByLabel('Light or dark palettes').selectOption('dark')
+  await page.getByLabel('Search palettes').fill('teal')
+  await page.getByRole('list', { name: 'Palettes' }).getByRole('listitem').first().click()
+  await expect(page.getByText(/Applied palette: teal/)).toBeVisible()
+  await expect.poll(() => region.evaluate((el) => getComputedStyle(el).getPropertyValue('--color-bg-0').trim())).not.toBe(bgBefore)
+
+  // Type scale slider changes heading size; dragging is coalesced into one undo step
+  const sizeBefore = await title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))
+  const slider = page.getByRole('slider', { name: 'Type scale ratio' })
+  await slider.focus()
+  for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight')
+  await expect.poll(() => title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(sizeBefore)
+  await page.getByRole('button', { name: 'Undo' }).click()
+  await expect.poll(() => title.evaluate((el) => parseFloat(getComputedStyle(el).fontSize))).toBe(sizeBefore)
+
+  // Re-applying the saved theme restores the original colours
+  await page.getByLabel('Saved themes').getByRole('button', { name: 'Apply' }).click()
+  const bgAfter = await region.evaluate((el) => getComputedStyle(el).getPropertyValue('--color-bg-0').trim())
+  expect(bgAfter).toBe(bgBefore)
+})
