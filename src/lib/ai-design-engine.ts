@@ -89,7 +89,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#f0fdfa', text1: '#ccfbf1', text2: '#99f6e4', text3: '#5eead4',
         accent: '#0d9488', accentDim: '#0f766e',
         borderDefault: '#16434f', borderSubtle: '#0e2b33', borderHover: '#1f5a6a',
-        fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+        fontSans: 'Public Sans', fontDisplay: 'Public Sans', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
       summary: 'Accessible patient healthcare portal with vital signs telemetry, appointment ledger, multidisciplinary clinical specialties, and provider inquiry.',
@@ -106,7 +106,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#f8fafc', text1: '#e2e8f0', text2: '#a5b4fc', text3: '#6366f1',
         accent: '#8b5cf6', accentDim: '#7c3aed',
         borderDefault: '#27204e', borderSubtle: '#171333', borderHover: '#3b3272',
-        fontSans: 'Inter', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
+        fontSans: 'Public Sans', fontDisplay: 'Plus Jakarta Sans', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
       summary: 'Comprehensive student learning dashboard with study cadence tracking, enrolled course cards, syllabus ledger, and academic metrics.',
@@ -157,7 +157,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#fdfbf7', text1: '#f5f0e8', text2: '#d4ccbf', text3: '#a3998b',
         accent: '#c5a880', accentDim: '#a88c65',
         borderDefault: '#36312e', borderSubtle: '#262220', borderHover: '#4d4642',
-        fontSans: 'Inter', fontDisplay: 'Playfair Display', fontMono: 'JetBrains Mono',
+        fontSans: 'Public Sans', fontDisplay: 'Playfair Display', fontMono: 'JetBrains Mono',
         radius: 4, radiusLg: 8,
       },
       summary: 'Editorial luxury commerce storefront with bespoke typography, curated product catalog, and craft storytelling.',
@@ -174,7 +174,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#ffffff', text1: '#e4e4e7', text2: '#a1a1aa', text3: '#71717a',
         accent: '#e4e4e7', accentDim: '#a1a1aa',
         borderDefault: '#27272a', borderSubtle: '#18181b', borderHover: '#3f3f46',
-        fontSans: 'Space Grotesk', fontDisplay: 'Space Grotesk', fontMono: 'Space Grotesk',
+        fontSans: 'Bricolage Grotesque', fontDisplay: 'Bricolage Grotesque', fontMono: 'Bricolage Grotesque',
         radius: 2, radiusLg: 4,
       },
       summary: 'Minimalist editorial folio prioritizing expansive project photography, severe typography, and generous whitespace.',
@@ -208,7 +208,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
         accent: '#6366f1', accentDim: '#4f46e5',
         borderDefault: '#1e1e38', borderSubtle: '#121224', borderHover: '#2e2e54',
-        fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+        fontSans: 'Public Sans', fontDisplay: 'Public Sans', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
       summary: 'High-conversion SaaS marketing landing page with interactive hero, feature bento grid, enterprise metrics, transparent pricing tiers, and FAQ.',
@@ -225,7 +225,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
         text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
         accent: '#6366f1', accentDim: '#4f46e5',
         borderDefault: '#1e293b', borderSubtle: '#141e2e', borderHover: '#334155',
-        fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+        fontSans: 'Public Sans', fontDisplay: 'Public Sans', fontMono: 'JetBrains Mono',
         radius: 8, radiusLg: 12,
       },
       summary: 'Data-dense financial operations interface with real-time liquidity charts, ledger, and multi-currency metrics.',
@@ -241,7 +241,7 @@ export function analyzePromptDomain(prompt: string): DesignInference {
       text0: '#f8fafc', text1: '#cbd5e1', text2: '#94a3b8', text3: '#64748b',
       accent: '#6366f1', accentDim: '#4f46e5',
       borderDefault: '#1e293b', borderSubtle: '#131b2e', borderHover: '#334155',
-      fontSans: 'Inter', fontDisplay: 'Inter', fontMono: 'JetBrains Mono',
+      fontSans: 'Public Sans', fontDisplay: 'Public Sans', fontMono: 'JetBrains Mono',
       radius: 8, radiusLg: 12,
     },
     summary: 'Developer platform prototype with architectural bento components, technical metrics, and code integration points.',
@@ -1543,12 +1543,15 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
   const inference = analyzePromptDomain(prompt)
   const config = synthesizeTailoredLayout(prompt)
   const validated = validateAndRepairSiteConfig(config, config.name).config
+  // The same rule-based checks as live output (fonts, contrast, invented proof).
+  const { config: linted, report } = lintDesign(validated, prompt)
 
   return {
-    config: validated,
+    config: linted,
     source: 'synthesizer',
     inference,
     fallbackReason,
+    lint: report,
   }
 }
 

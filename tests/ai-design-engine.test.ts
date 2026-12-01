@@ -8,10 +8,10 @@ describe('AI Design Engine - Domain Analysis & Synthesis', () => {
 
     expect(analysis.modality).toBe('fintech-dashboard');
     expect(analysis.themePreset.bg0).toBe('#070a11');
-    expect(analysis.themePreset.fontSans).toBe('Inter');
+    expect(analysis.themePreset.fontSans).toBe('Public Sans');
 
     const layout = synthesizeTailoredLayout(prompt);
-    expect(layout.theme.fontSans).toBe('Inter');
+    expect(layout.theme.fontSans).toBe('Public Sans');
     const blockTypes = layout.blocks.map(b => b.type);
     expect(blockTypes).toContain('app-sidebar');
     expect(blockTypes).toContain('dashboard-stats');

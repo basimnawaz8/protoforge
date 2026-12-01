@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-const DEFAULT_FONTS = new Set(['DM Sans', 'JetBrains Mono', 'Space Grotesk'])
+const DEFAULT_FONTS = new Set(['DM Sans', 'JetBrains Mono', 'Bricolage Grotesque'])
 const loadedFonts = new Set<string>()
 
 // Google Fonts rejects the whole request if a listed weight does not exist
