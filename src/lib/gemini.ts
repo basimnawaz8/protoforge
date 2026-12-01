@@ -65,10 +65,13 @@ export function getGeminiModel(): string {
 
 export class GeminiError extends Error {
   status?: number
-  constructor(message: string, status?: number) {
+  /** A different model may succeed (for example after invalid or cut-off JSON). */
+  retryable?: boolean
+  constructor(message: string, status?: number, retryable?: boolean) {
     super(message)
     this.name = 'GeminiError'
     this.status = status
+    this.retryable = retryable
   }
 }
 
@@ -103,7 +106,7 @@ export async function callGeminiJsonWithFallback<T = unknown>(
         errors.push(`Gemini (${model}) timed out`)
         continue
       }
-      if (!(err instanceof GeminiError) || !isTransient(err.status)) throw err
+      if (!(err instanceof GeminiError) || !(isTransient(err.status) || err.retryable)) throw err
       errors.push(err.message)
     } finally {
       clearTimeout(timer)
@@ -170,13 +173,29 @@ export async function callGeminiJson<T = unknown>(opts: GeminiJsonOptions): Prom
     .join('')
   if (!text) {
     const reason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || 'no content'
-    throw new GeminiError(`Gemini (${model}) returned an empty response (${reason})`)
+    throw new GeminiError(`Gemini (${model}) returned an empty response (${reason})`, undefined, true)
   }
 
+  const finish = data?.candidates?.[0]?.finishReason
   try {
     return JSON.parse(stripFences(text)) as T
   } catch {
-    throw new GeminiError(`Gemini (${model}) returned invalid JSON`)
+    // Models sometimes wrap the object in prose or leave a trailing comma.
+    const t = stripFences(text)
+    const start = t.indexOf('{')
+    const end = t.lastIndexOf('}')
+    if (start >= 0 && end > start) {
+      try {
+        return JSON.parse(t.slice(start, end + 1).replace(/,\s*([}\]])/g, '$1')) as T
+      } catch {
+        // fall through
+      }
+    }
+    throw new GeminiError(
+      `Gemini (${model}) returned invalid JSON${finish === 'MAX_TOKENS' ? ' (response was cut off at the length limit)' : ''}`,
+      undefined,
+      true,
+    )
   }
 }
 
