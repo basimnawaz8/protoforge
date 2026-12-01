@@ -3,7 +3,7 @@ import type { BlockConfig } from '../types'
 import type { DesignNode } from '@/lib/composition/types'
 import { compositionCss, hasOverlay, nodeClass } from '@/lib/composition/css'
 import { getLoadedIcon, loadIcon, resolveIconName } from '@/lib/composition/icons'
-import { updateNode } from '@/lib/composition/tree'
+import { findNode, updateNode } from '@/lib/composition/tree'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 
@@ -151,6 +151,16 @@ export function CompositionBlock({ block }: { block: BlockConfig }) {
 
   const css = useMemo(() => (root ? compositionCss(block.id, root, theme) : ''), [block.id, root, theme])
 
+  // "Edit text" from the canvas context menu
+  useEffect(() => {
+    const onEdit = (e: Event) => {
+      const id = (e as CustomEvent<string>).detail
+      if (id && root && findNode(root, id)) setEditing(id)
+    }
+    window.addEventListener('pf-edit-text', onEdit)
+    return () => window.removeEventListener('pf-edit-text', onEdit)
+  }, [root])
+
   // focus the element being edited inline
   useEffect(() => {
     if (!editing || !ref.current) return
@@ -175,12 +185,16 @@ export function CompositionBlock({ block }: { block: BlockConfig }) {
   const selectedCls = editor && selectedBlockId === block.id && selectedNodeId ? `.${nodeClass(block.id, selectedNodeId)}` : null
   const editorCss = editor
     ? `.pf-comp-${block.id.replace(/[^a-zA-Z0-9_-]/g, '_')} [data-node-id]:hover:not(:has([data-node-id]:hover)){outline:1px dashed rgba(127,127,127,.7);outline-offset:-1px}` +
-      (selectedCls ? `${selectedCls}{outline:2px solid #3b82f6 !important;outline-offset:-2px}` : '')
+      (selectedCls ? `${selectedCls}{cursor:grab}` : '') +
+      `.pf-comp-${block.id.replace(/[^a-zA-Z0-9_-]/g, '_')} [contenteditable]{outline:2px solid #4f8cff;outline-offset:2px;cursor:text}`+
+      // form fields are part of the design while editing: clicks select and drag the field, never type into it
+      `.pf-comp-${block.id.replace(/[^a-zA-Z0-9_-]/g, '_')} :is(input,select,textarea,label){pointer-events:none}`
     : ''
 
   return (
     <div
       ref={ref}
+      data-block-id={block.id}
       className={`pf-comp pf-comp-${block.id.replace(/[^a-zA-Z0-9_-]/g, '_')}`}
       onClick={
         editor

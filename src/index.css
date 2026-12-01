@@ -1,34 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  /* Background layers */
-  --color-bg-0: #09090b;
-  --color-bg-1: #0f0f12;
-  --color-bg-2: #18181b;
-  --color-bg-3: #1e1e23;
-  --color-bg-4: #27272a;
-  --color-bg-5: #303036;
+  /* App chrome palette (docs/design/DESIGN_POLICY.md): warm graphite
+     surfaces, never pure black; one restrained blue accent, also used for
+     canvas selection. Text tokens meet WCAG AA on bg-1. */
+  --color-bg-0: #131311;
+  --color-bg-1: #181816;
+  --color-bg-2: #20201d;
+  --color-bg-3: #282824;
+  --color-bg-4: #31312c;
+  --color-bg-5: #3b3b35;
 
   /* Borders */
-  --color-border-default: #2a2a2f;
-  --color-border-subtle: #1f1f24;
-  --color-border-hover: #3a3a3f;
+  --color-border-default: #33332e;
+  --color-border-subtle: #282824;
+  --color-border-hover: #4a4a42;
 
   /* Text */
-  --color-text-0: #fafafa;
-  --color-text-1: #a1a1aa;
-  --color-text-2: #71717a;
-  --color-text-3: #52525b;
+  --color-text-0: #ecebe6;
+  --color-text-1: #bdbbb2;
+  --color-text-2: #9a988e;
+  --color-text-3: #8a887e;
 
-  /* Accent - ProtoForge Indigo */
-  --color-green: #4f46e5;
-  --color-green-dim: #4338ca;
-  --color-on-accent: #ffffff;
-  --color-green-glow: rgba(79, 70, 229, 0.14);
-  --color-green-glow2: rgba(79, 70, 229, 0.07);
-  --color-indigo: #4f46e5;
-  --color-indigo-dim: #4338ca;
-  --color-indigo-glow: rgba(79, 70, 229, 0.14);
+  /* Accent (the token keeps its historical name "green") */
+  --color-green: #4f8cff;
+  --color-green-dim: #3a72d9;
+  --color-on-accent: #0b1220;
+  --color-green-glow: rgba(79, 140, 255, 0.12);
+  --color-green-glow2: rgba(79, 140, 255, 0.06);
+  --color-indigo: #4f8cff;
+  --color-indigo-dim: #3a72d9;
+  --color-indigo-glow: rgba(79, 140, 255, 0.12);
+
+  /* The Tailwind indigo scale is remapped to the accent blue, so existing
+     indigo-* classes follow the palette without purple. */
+  --color-indigo-50: #eef4ff;
+  --color-indigo-100: #dce8ff;
+  --color-indigo-200: #bcd2ff;
+  --color-indigo-300: #93b6ff;
+  --color-indigo-400: #6fa0ff;
+  --color-indigo-500: #4f8cff;
+  --color-indigo-600: #2f63c4;
+  --color-indigo-700: #2a58ad;
+  --color-indigo-800: #234885;
+  --color-indigo-900: #1c3866;
+  --color-indigo-950: #142748;
 
   /* Status */
   --color-status-red: #ef4444;
@@ -46,7 +62,7 @@
 }
 
 :root {
-  --color-accent-rgb: 79, 70, 229;
+  --color-accent-rgb: 79, 140, 255;
 }
 
 html {
@@ -105,138 +121,71 @@ textarea:focus-visible {
   outline: none;
 }
 
-/* Page-level stagger reveal */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
+/* Motion policy (docs/design/DESIGN_POLICY.md): no decorative entrance,
+   hover-lift or glow effects. These utilities are kept as no-ops so existing
+   class names stay valid. Only functional motion remains: skeleton shimmer
+   while content loads, and short colour transitions. */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 
-@keyframes selectPulse {
-  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.3); }
-  50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
-}
-
-@utility animate-fade-in-up {
-  animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@utility animate-fade-in {
-  animation: fadeIn 0.3s ease-out both;
-}
-
-@utility animate-scale-in {
-  animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
+@utility animate-fade-in-up { animation: none; }
+@utility animate-fade-in { animation: none; }
+@utility animate-scale-in { animation: none; }
+@utility animate-select-pulse { animation: none; }
 @utility animate-shimmer {
   animation: shimmer 1.5s ease-in-out infinite;
 }
 
-@utility animate-select-pulse {
-  animation: selectPulse 0.4s ease-out;
-}
-
 @utility stagger-1 { animation-delay: 0ms; }
-@utility stagger-2 { animation-delay: 50ms; }
-@utility stagger-3 { animation-delay: 100ms; }
-@utility stagger-4 { animation-delay: 150ms; }
-@utility stagger-5 { animation-delay: 200ms; }
-@utility stagger-6 { animation-delay: 250ms; }
-@utility stagger-7 { animation-delay: 300ms; }
-@utility stagger-8 { animation-delay: 350ms; }
+@utility stagger-2 { animation-delay: 0ms; }
+@utility stagger-3 { animation-delay: 0ms; }
+@utility stagger-4 { animation-delay: 0ms; }
+@utility stagger-5 { animation-delay: 0ms; }
+@utility stagger-6 { animation-delay: 0ms; }
+@utility stagger-7 { animation-delay: 0ms; }
+@utility stagger-8 { animation-delay: 0ms; }
 
-/* Card hover lift */
+/* Cards change border colour on hover; they do not lift or glow. */
 @utility card-lift {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+  transition: border-color 0.15s ease;
 }
-
 @utility card-lift-hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.2), 0 0 16px rgba(34, 197, 94, 0.06);
   border-color: var(--color-border-hover);
 }
 
-/* Accent glow shadows - @utility so Tailwind v4 generates hover:/group-hover: variants */
-@utility accent-glow-sm {
-  box-shadow: 0 0 16px rgba(var(--color-accent-rgb, 34, 197, 94), 0.1);
-}
-@utility accent-glow-md {
-  box-shadow: 0 0 16px rgba(var(--color-accent-rgb, 34, 197, 94), 0.15);
-}
-@utility accent-glow-lg {
-  box-shadow: 0 0 20px rgba(var(--color-accent-rgb, 34, 197, 94), 0.25);
-}
-@utility accent-glow-xl {
-  box-shadow: 0 0 24px rgba(var(--color-accent-rgb, 34, 197, 94), 0.3);
-}
-@utility accent-glow-ring {
-  box-shadow: 0 0 32px rgba(var(--color-accent-rgb, 34, 197, 94), 0.1);
-}
+@utility accent-glow-sm { box-shadow: none; }
+@utility accent-glow-md { box-shadow: none; }
+@utility accent-glow-lg { box-shadow: none; }
+@utility accent-glow-xl { box-shadow: none; }
+@utility accent-glow-ring { box-shadow: none; }
 
-/* Scroll-reveal animation system
-   Parent gets .scroll-revealed when visible in viewport.
-   Children with .reveal-* classes animate in with staggered delays. */
-
+/* Former scroll-reveal classes: content is always visible. */
 .reveal-fade-up,
 .reveal-scale,
 .reveal-slide-left,
 .reveal-slide-right {
-  opacity: 0;
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.reveal-fade-up { transform: translateY(16px); }
-.reveal-scale { transform: scale(0.95); }
-.reveal-slide-left { transform: translateX(-20px); }
-.reveal-slide-right { transform: translateX(20px); }
-
-.scroll-revealed .reveal-fade-up,
-.scroll-revealed .reveal-scale,
-.scroll-revealed .reveal-slide-left,
-.scroll-revealed .reveal-slide-right {
   opacity: 1;
   transform: none;
 }
-
-/* Stagger delay utilities */
 @utility reveal-d1 { --reveal-delay: 0ms; }
-@utility reveal-d2 { --reveal-delay: 80ms; }
-@utility reveal-d3 { --reveal-delay: 160ms; }
-@utility reveal-d4 { --reveal-delay: 240ms; }
-@utility reveal-d5 { --reveal-delay: 320ms; }
-@utility reveal-d6 { --reveal-delay: 400ms; }
-@utility reveal-d7 { --reveal-delay: 480ms; }
-@utility reveal-d8 { --reveal-delay: 560ms; }
+@utility reveal-d2 { --reveal-delay: 0ms; }
+@utility reveal-d3 { --reveal-delay: 0ms; }
+@utility reveal-d4 { --reveal-delay: 0ms; }
+@utility reveal-d5 { --reveal-delay: 0ms; }
+@utility reveal-d6 { --reveal-delay: 0ms; }
+@utility reveal-d7 { --reveal-delay: 0ms; }
+@utility reveal-d8 { --reveal-delay: 0ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* Skip to content link - visible only on focus */
 .skip-to-content {

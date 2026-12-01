@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useEffect } from 'react'
 import { MousePointer2 } from '@/lib/ui-icons'
 import { useEditorStore } from '@/store/editorStore'
 import { useConfigStore } from '@/store/configStore'
@@ -17,7 +17,9 @@ export function RightSidebar() {
     return page.blocks
   })
   const selectedBlock = blocks.find((b) => b.id === selectedBlockId)
-  const [tab, setTab] = useState<Tab>('properties')
+  const tab = useEditorStore((s) => s.rightTab) as Tab
+  const storeSetTab = useEditorStore((s) => s.setRightSidebarTab)
+  const setTab = (t: Tab | ((p: Tab) => Tab)) => storeSetTab(typeof t === 'function' ? t(useEditorStore.getState().rightTab as Tab) : t)
 
   // Auto-switch to Properties when a block is selected (but stay in the AI
   // tab, where selecting a block sets the target of the next AI edit)

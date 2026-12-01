@@ -1,0 +1,15 @@
+{
+  "_note": "Hand-written fixture for canvas interaction tests. Not AI output.",
+  "name": "Grid fixture",
+  "theme": { "bg0": "#f4f2ec", "bg1": "#ece9e1", "bg2": "#e2ded3", "bg3": "#d6d1c4", "bg4": "#c9c3b4", "bg5": "#b9b2a1", "text0": "#1d1c19", "text1": "#3f3c36", "text2": "#5f5b52", "text3": "#7a756a", "accent": "#8a3b23", "accentDim": "#6f2f1c", "borderDefault": "#cfc9bb", "borderSubtle": "#ddd8cc", "borderHover": "#b8b1a0", "fontSans": "Public Sans", "fontDisplay": "Fraunces", "fontMono": "JetBrains Mono", "radius": 4, "radiusLg": 8 },
+  "pages": [{ "id": "home", "name": "Home", "path": "/", "blocks": [
+    { "id": "rooms", "type": "composition", "variant": "default", "props": { "root": { "id": "rooms-root", "kind": "stack", "name": "Rooms", "style": { "paddingX": 40, "paddingY": 40, "gap": 16 }, "children": [
+      { "id": "rooms-title", "kind": "text", "level": "h2", "text": "Rooms" },
+      { "id": "rooms-grid", "kind": "grid", "name": "Room grid", "style": { "columns": 3, "gap": 16 }, "children": [
+        { "id": "room-a", "kind": "stack", "name": "Garden room", "style": { "background": "bg2", "paddingX": 16, "paddingY": 16, "minHeight": 120 }, "children": [{ "id": "room-a-t", "kind": "text", "text": "Garden room" }] },
+        { "id": "room-b", "kind": "stack", "name": "River room", "style": { "background": "bg2", "paddingX": 16, "paddingY": 16, "minHeight": 120 }, "children": [{ "id": "room-b-t", "kind": "text", "text": "River room" }] },
+        { "id": "room-c", "kind": "stack", "name": "Tea room", "style": { "background": "bg2", "paddingX": 16, "paddingY": 16, "minHeight": 120 }, "children": [{ "id": "room-c-t", "kind": "text", "text": "Tea room" }] }
+      ] }
+    ] } } }
+  ] }]
+}

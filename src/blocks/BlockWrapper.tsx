@@ -1,5 +1,5 @@
 import { type ReactNode, useRef, useEffect } from 'react'
-import { Copy, Trash2, ChevronUp, ChevronDown, Sparkles } from '@/lib/ui-icons'
+import { Bot, Copy, GripVertical, Trash2 } from '@/lib/ui-icons'
 import { toast } from 'sonner'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
@@ -47,25 +47,25 @@ export function BlockWrapper({ block, isSelected, onSelect, children }: Props) {
     )
   }
 
+  const label = block.type === 'composition' ? ((block.props.root as { name?: string } | undefined)?.name ?? 'section') : block.type
+  const tool = 'w-6 h-6 rounded-sm bg-bg-2 border border-border-default flex items-center justify-center text-text-3 hover:text-text-0 hover:bg-bg-3'
+
   return (
     <div
       ref={(el) => {
         (scrollRef as React.MutableRefObject<HTMLDivElement | null>).current = el
         ;(revealRef as React.MutableRefObject<HTMLDivElement | null>).current = el
       }}
+      data-section-id={block.id}
       onClick={(e) => {
         e.stopPropagation()
         onSelect()
       }}
-      className={`scroll-revealed relative cursor-pointer border-b border-border-subtle group transition-[opacity,transform] duration-500 ${
-        isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
-      } ${
-        isSelected
-          ? 'bg-indigo-500/5 outline outline-2 outline-indigo-500 -outline-offset-2 rounded shadow-sm shadow-indigo-500/10'
-          : 'hover:bg-indigo-500/[0.02]'
+      className={`relative cursor-pointer border-b border-border-subtle group ${
+        isSelected ? 'outline outline-2 outline-[#4f8cff] -outline-offset-2' : 'hover:outline hover:outline-1 hover:outline-border-hover hover:-outline-offset-1'
       }`}
       role="button"
-      aria-label={`${block.type} block${isSelected ? ', selected' : ''}`}
+      aria-label={`${label} section${isSelected ? ', selected' : ''}. Alt+Arrow keys move it.`}
       aria-selected={isSelected}
       tabIndex={0}
       onKeyDown={(e) => {
@@ -73,63 +73,43 @@ export function BlockWrapper({ block, isSelected, onSelect, children }: Props) {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault()
           onSelect()
+        } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+          // keyboard alternative to dragging the section handle
+          e.preventDefault()
+          const to = e.key === 'ArrowUp' ? index - 1 : index + 1
+          if ((e.key === 'ArrowUp' && !isFirst) || (e.key === 'ArrowDown' && !isLast)) moveBlock(index, to)
         }
       }}
-      style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
     >
-      {/* Block type tag */}
+      {/* Section handle: drag it to move the section; also shows the section type */}
       <span
-        className={`absolute top-1.5 left-1.5 text-[9px] font-semibold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-1.5 py-0.5 rounded transition-opacity z-10 ${
+        data-section-grip={block.id}
+        data-section-label={label}
+        title="Drag to move this section"
+        aria-hidden="true"
+        className={`absolute top-1.5 left-1.5 z-10 flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-wider text-text-1 bg-bg-2 border border-border-default px-1.5 py-0.5 rounded-sm cursor-grab active:cursor-grabbing select-none ${
           isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
         }`}
       >
-        {block.type}
+        <GripVertical size={11} />
+        {label}
       </span>
 
-      {/* Action buttons */}
-      <div
-        className={`absolute top-1.5 right-1.5 flex gap-0.5 z-10 transition-opacity ${
-          isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
-        }`}
-      >
-        {!isFirst && (
-          <button
-            onClick={(e) => { e.stopPropagation(); moveBlock(index, index - 1) }}
-            className="w-6 h-6 rounded bg-bg-2/80 border border-border-default backdrop-blur-sm flex items-center justify-center text-text-3 hover:text-text-0 hover:bg-bg-3 transition-colors"
-            title="Move up"
-            aria-label={`Move ${block.type} block up`}
-          >
-            <ChevronUp size={12} />
-          </button>
-        )}
-        {!isLast && (
-          <button
-            onClick={(e) => { e.stopPropagation(); moveBlock(index, index + 1) }}
-            className="w-6 h-6 rounded bg-bg-2/80 border border-border-default backdrop-blur-sm flex items-center justify-center text-text-3 hover:text-text-0 hover:bg-bg-3 transition-colors"
-            title="Move down"
-            aria-label={`Move ${block.type} block down`}
-          >
-            <ChevronDown size={12} />
-          </button>
-        )}
+      {/* Section actions */}
+      <div className={`absolute top-1.5 right-1.5 flex gap-0.5 z-10 ${isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
         <button
           onClick={(e) => {
             e.stopPropagation()
             selectBlock(block.id)
-            toast.info(`Targeted ${block.type} section for AI refinement`)
+            useEditorStore.getState().setRightSidebarTab('ai')
           }}
-          className="w-6 h-6 rounded bg-indigo-600/80 border border-indigo-400/40 backdrop-blur-sm flex items-center justify-center text-white hover:bg-indigo-600 transition-colors"
-          title="Target with AI"
-          aria-label={`Target ${block.type} block with AI`}
+          className={tool}
+          title="Edit this section with AI"
+          aria-label={`Edit ${label} section with AI`}
         >
-          <Sparkles size={11} />
+          <Bot size={12} />
         </button>
-        <button
-          onClick={(e) => { e.stopPropagation(); duplicateBlock(block.id) }}
-          className="w-6 h-6 rounded bg-bg-2/80 border border-border-default backdrop-blur-sm flex items-center justify-center text-text-3 hover:text-text-0 hover:bg-bg-3 transition-colors"
-          title="Duplicate"
-          aria-label={`Duplicate ${block.type} block`}
-        >
+        <button onClick={(e) => { e.stopPropagation(); duplicateBlock(block.id) }} className={tool} title="Duplicate" aria-label={`Duplicate ${label} section`}>
           <Copy size={12} />
         </button>
         <button
@@ -137,20 +117,20 @@ export function BlockWrapper({ block, isSelected, onSelect, children }: Props) {
             e.stopPropagation()
             if (selectedBlockId === block.id) selectBlock(null)
             removeBlock(block.id)
-            toast('Block removed', {
+            toast('Section removed', {
               action: {
                 label: 'Undo',
                 onClick: () => {
                   useConfigStore.getState().undo()
-                  toast('Block restored')
+                  toast('Section restored')
                 },
               },
               duration: 3000,
             })
           }}
-          className="w-6 h-6 rounded bg-bg-2/80 border border-border-default backdrop-blur-sm flex items-center justify-center text-text-3 hover:text-status-red hover:bg-status-red/10 transition-colors"
+          className={`${tool} hover:text-status-red`}
           title="Delete"
-          aria-label={`Delete ${block.type} block`}
+          aria-label={`Delete ${label} section`}
         >
           <Trash2 size={12} />
         </button>

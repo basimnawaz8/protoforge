@@ -16,7 +16,7 @@ export function AppLayout() {
         </div>
       </main>
       <Toaster
-        position="bottom-center"
+        position="bottom-left"
         toastOptions={{
           style: {
             background: 'var(--color-bg-3)',

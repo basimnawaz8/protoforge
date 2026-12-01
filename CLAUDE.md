@@ -56,15 +56,17 @@ npm run preview  # Preview production build
 
 ## Design Tokens
 
-All from wireframes.html:
-- Backgrounds: bg-0 (#09090b) through bg-5 (#303036)
-- Green accent: #22c55e (--color-green)
+App chrome (src/index.css; see docs/design/DESIGN_POLICY.md):
+- Backgrounds: warm graphite, bg-0 (#131311) through bg-5 (#3b3b35)
+- Accent: blue #4f8cff. The token is still named --color-green for compatibility; text on it uses --color-on-accent
 - Fonts: DM Sans (body), JetBrains Mono (code), Bricolage Grotesque (display). Inter, Geist and Space Grotesk are banned by the design rules.
 
 ## Conventions
 
 - Dark theme only (no light mode)
-- Green (#22c55e) is the sole accent color
+- Blue (#4f8cff, token `green`) is the sole app accent color
+- Follow docs/design/DESIGN_POLICY.md; `tests/design-policy.test.ts` enforces it
+- Canvas interactions live in src/editor/canvas/ (see docs/ARCHITECTURE.md); move up/down is never the primary interaction
 - All blocks are Tailwind-only, no external CSS
 - Block components receive `{ block: BlockConfig }` as props
 - Use `@/` import alias for all src/ imports

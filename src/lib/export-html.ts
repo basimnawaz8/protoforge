@@ -97,8 +97,6 @@ const SVG_CHEVRON_DOWN =
 const SVG_MENU =
   '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>'
 
-const SVG_SPARKLES =
-  '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>'
 
 const SVG_STAR_FILLED =
   '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
@@ -193,7 +191,7 @@ function renderHeroCentered(block: BlockConfig): string {
 
   const badgeHtml = badge
     ? `      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-6">
-        ${SVG_SPARKLES}
+        
         ${escapeHtml(badge)}
       </div>`
     : ''
@@ -225,7 +223,7 @@ function renderHeroSplit(block: BlockConfig): string {
 
   const badgeHtml = badge
     ? `        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-4">
-          ${SVG_SPARKLES}
+          
           ${escapeHtml(badge)}
         </div>`
     : ''
@@ -236,8 +234,7 @@ function renderHeroSplit(block: BlockConfig): string {
 
   const imageHtml = heroImage
     ? `          <img src="${escapeHtml(heroImage)}" alt="" class="absolute inset-0 w-full h-full object-cover" />`
-    : `          <div class="absolute inset-0 bg-gradient-to-br from-green/5 to-transparent"></div>
-          <div class="absolute inset-6 border border-dashed border-border-default rounded-lg flex items-center justify-center text-text-3 text-sm">Preview</div>`
+    : `          <div class="absolute inset-6 border border-dashed border-border-default rounded-lg flex items-center justify-center text-text-3 text-sm">Preview</div>`
 
   return `  <section class="px-6 md:px-10 py-16 md:py-24 flex flex-col lg:flex-row items-center gap-10">
       <div class="flex-1">
@@ -268,7 +265,7 @@ function renderHeroGradient(block: BlockConfig): string {
 
   const badgeHtml = badge
     ? `        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-6">
-          ${SVG_SPARKLES}
+          
           ${escapeHtml(badge)}
         </div>`
     : ''
@@ -278,7 +275,6 @@ function renderHeroGradient(block: BlockConfig): string {
     : ''
 
   return `  <section class="px-6 md:px-10 py-20 md:py-32 text-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-green/5 via-transparent to-transparent pointer-events-none"></div>
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-green/[0.08] rounded-full blur-[100px] pointer-events-none"></div>
       <div class="relative z-10">
 ${badgeHtml}
@@ -608,7 +604,6 @@ function renderCtaSimple(block: BlockConfig): string {
     : ''
 
   return `  <section class="px-6 md:px-10 py-16 md:py-20 text-center relative overflow-hidden">
-      <div class="absolute inset-0 bg-gradient-to-b from-green/[0.06] via-green/[0.03] to-transparent pointer-events-none"></div>
       <div class="relative z-10">
         <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-3">${headline}</h2>
 ${subHtml}
@@ -629,7 +624,6 @@ function renderCtaSplit(block: BlockConfig): string {
 
   return `  <section class="px-6 md:px-10 py-12 md:py-16">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 p-8 rounded-xl bg-bg-2 border border-border-default relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-r from-green/5 to-transparent pointer-events-none"></div>
         <div class="relative z-10">
           <h2 class="text-xl md:text-2xl font-bold tracking-tight mb-1">${headline}</h2>
 ${subHtml}
@@ -1272,7 +1266,7 @@ function renderBlock(block: BlockConfig, theme?: Partial<ThemeConfig>, icons?: M
       const title = escapeHtml(prop(block.props, 'title', 'Features'))
       const items = prop<any[]>(block.props, 'items', [])
       const cards = items.map((it, i) => `
-        <div class="p-6 rounded-2xl bg-bg-2 border border-border-default ${i === 0 ? 'md:col-span-2' : ''}">
+        <div class="p-6 rounded-lg bg-bg-2 border border-border-default ${i === 0 ? 'md:col-span-2' : ''}">
           <h3 class="text-lg font-bold text-text-0 mb-2">${escapeHtml(it.title || '')}</h3>
           <p class="text-sm text-text-2">${escapeHtml(it.subtitle || '')}</p>
         </div>`).join('')

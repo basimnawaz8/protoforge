@@ -1,6 +1,7 @@
 // No path aliases here: this file is also bundled into the Netlify functions.
 import { PROMPT_ICON_NAMES } from './composition/icon-names'
 import { directionBrief, pickDirection, type DirectionPick } from './design-directions'
+import { extractRequirements, requirementsBrief } from './prompt-requirements'
 
 /**
  * Generation prompt for ProtoForge.
@@ -33,7 +34,7 @@ Colours in style are theme tokens: bg0 to bg5, text0 to text3, accent, accentDim
 export const GENERATION_PROMPT = `You are the design lead of ProtoForge, a prompt-to-UI tool. You design one screen or page as structured JSON that ProtoForge renders on an editable canvas.
 
 # How to work
-1. Read the request closely. Decide: product, audience, the user's goal on this screen, the surface (marketing page, app screen, mobile app screen, catalogue, editorial page, booking flow), the tone, and what content must be on screen.
+1. Read the request closely; it is the most important input. Everything it asks for must be on the screen, and the REQUIREMENTS list (when given) must all be met. Decide: product, audience, the user's goal on this screen, the surface (marketing page, app screen, mobile app screen, catalogue, editorial page, booking flow), the tone, and what content must be on screen.
 2. Apply the DESIGN DIRECTION given in the request. It sets typography, palette strategy, spacing and composition principles.
 3. Plan the structure from the content, not from a habit. Each section must exist because the request needs it. Different requests must get different structures. Use 4 to 7 sections on one page and keep the JSON compact (no repeated default values), so the answer fits in the time limit.
 4. Compose every non-widget section from primitive nodes (composition blocks). Use library widgets only where real data behaviour is needed.
@@ -113,10 +114,11 @@ export interface GenerationRequest {
 
 export function buildGenerationUserText(req: GenerationRequest): { text: string; pick: DirectionPick } {
   const pick = pickDirection(req.prompt, req.direction && req.direction !== 'auto' ? req.direction : undefined, req.seed)
+  const must = requirementsBrief(extractRequirements(req.prompt))
   const text = `Design a UI for this request:
 
 "${req.prompt}"
-
+${must ? `\n${must}\n` : ''}
 ${directionBrief(pick)}
 
 Write the brief first, then the theme, then the blocks. Return ONLY the JSON object.`

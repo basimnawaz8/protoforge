@@ -27,6 +27,12 @@ const lenish = (v: unknown): number | string | undefined => {
   return undefined
 }
 
+const offset = (v: unknown): number | string | undefined => {
+  if (typeof v === 'number' && Number.isFinite(v)) return Math.max(-2000, Math.min(4000, v))
+  if (typeof v === 'string' && /^-?\d+(\.\d+)?(px|%)?$/.test(v.trim())) return v.trim()
+  return undefined
+}
+
 export function sanitizeStyle(raw: unknown): NodeStyle | undefined {
   if (!raw || typeof raw !== 'object') return undefined
   const r = raw as Record<string, unknown>
@@ -48,11 +54,22 @@ export function sanitizeStyle(raw: unknown): NodeStyle | undefined {
     maxWidth: lenish(r.maxWidth),
     height: lenish(r.height),
     minHeight: lenish(r.minHeight),
+    minWidth: lenish(r.minWidth),
+    maxHeight: lenish(r.maxHeight),
+    overflow: oneOf(r.overflow, ['visible', 'hidden', 'auto'] as const),
+    position: oneOf(r.position, ['static', 'relative', 'absolute'] as const),
+    top: offset(r.top),
+    left: offset(r.left),
+    right: offset(r.right),
+    bottom: offset(r.bottom),
+    zIndex: num(r.zIndex, -10, 100),
     aspectRatio: typeof r.aspectRatio === 'string' && /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(r.aspectRatio) ? r.aspectRatio : undefined,
     paddingX: num(r.paddingX, 0, 320),
     paddingY: num(r.paddingY, 0, 400),
     marginTop: num(r.marginTop, -200, 400),
     marginBottom: num(r.marginBottom, -200, 400),
+    marginLeft: r.marginLeft === 'auto' ? 'auto' : num(r.marginLeft, -200, 400),
+    marginRight: r.marginRight === 'auto' ? 'auto' : num(r.marginRight, -200, 400),
     background: color(r.background),
     color: color(r.color),
     borderWidth: num(r.borderWidth, 0, 24),

@@ -55,7 +55,7 @@ export function AppSidebarBlock({ block }: { block: BlockConfig }) {
       <div className="max-w-7xl mx-auto flex flex-col @lg:flex-row items-stretch @lg:items-center justify-between gap-4">
         {/* Workspace Brand / Selector */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-green flex items-center justify-center text-on-accent font-bold text-sm shadow-md shadow-green/30">
+          <div className="w-9 h-9 rounded-xl bg-green flex items-center justify-center text-on-accent font-bold text-sm shadow-green/30">
             {appName.charAt(0)}
           </div>
           <div>
@@ -174,7 +174,7 @@ function SidebarRail({ appName, workspace, items, userName, userRole }: RailProp
 /** Mobile app tab bar, pinned to the bottom of the screen by the editor. */
 function BottomTabs({ items }: { items: NavItem[] }) {
   return (
-    <nav className="bg-bg-1/95 backdrop-blur border-t border-border-default px-2 py-2 flex justify-around">
+    <nav className="bg-bg-1/95 border-t border-border-default px-2 py-2 flex justify-around">
       {items.slice(0, 5).map((item, idx) => {
         const Icon = resolveIcon(item.icon, LayoutDashboard)
         return (

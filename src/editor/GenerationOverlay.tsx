@@ -67,11 +67,12 @@ export function GenerationOverlay() {
   return (
     <div
       className={`absolute inset-0 z-50 flex items-center justify-center transition-opacity duration-600 ${
-        fading ? 'opacity-0' : 'opacity-100'
+        fading ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
+      aria-hidden={fading || undefined}
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-bg-0/90 backdrop-blur-md" />
+      <div className="absolute inset-0 bg-bg-0/95" />
 
 
       <div className="relative flex flex-col items-center gap-8 max-w-md px-8">

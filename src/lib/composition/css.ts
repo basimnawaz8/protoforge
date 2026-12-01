@@ -88,6 +88,12 @@ function styleDecls(s: NodeStyle, node: DesignNode, tokens: TypeTokens): string[
   if (s.maxWidth !== undefined) k('max-width', typeof s.maxWidth === 'number' ? px(s.maxWidth) : len(s.maxWidth))
   if (s.height !== undefined) k('height', len(s.height))
   if (s.minHeight !== undefined) k('min-height', len(s.minHeight))
+  if (s.minWidth !== undefined) k('min-width', len(s.minWidth))
+  if (s.maxHeight !== undefined) k('max-height', len(s.maxHeight))
+  if (s.overflow) k('overflow', s.overflow)
+  if (s.position) k('position', s.position)
+  for (const side of ['top', 'left', 'right', 'bottom'] as const) if (s[side] !== undefined) k(side, len(s[side]))
+  if (s.zIndex !== undefined) k('z-index', String(Math.round(Math.max(-10, Math.min(100, s.zIndex)))))
   if (s.aspectRatio && /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(s.aspectRatio)) k('aspect-ratio', s.aspectRatio.replace(/\s/g, ''))
 
   if (s.paddingY !== undefined) {
@@ -100,6 +106,8 @@ function styleDecls(s: NodeStyle, node: DesignNode, tokens: TypeTokens): string[
   }
   if (s.marginTop !== undefined) k('margin-top', px(s.marginTop * dens))
   if (s.marginBottom !== undefined) k('margin-bottom', px(s.marginBottom * dens))
+  if (s.marginLeft !== undefined) k('margin-left', s.marginLeft === 'auto' ? 'auto' : px(s.marginLeft * dens))
+  if (s.marginRight !== undefined) k('margin-right', s.marginRight === 'auto' ? 'auto' : px(s.marginRight * dens))
 
   if (s.background !== undefined) k('background-color', resolveColor(s.background))
   if (s.color !== undefined) k('color', resolveColor(s.color))
@@ -148,10 +156,11 @@ function kindDecls(node: DesignNode, tokens: TypeTokens, parentKind?: string): s
   const d: string[] = ['box-sizing:border-box', 'min-width:0']
   switch (node.kind) {
     case 'stack':
-      d.push('display:flex', 'flex-direction:column')
+      // relative so absolutely positioned children are placed inside it
+      d.push('display:flex', 'flex-direction:column', 'position:relative')
       break
     case 'grid':
-      d.push('display:grid')
+      d.push('display:grid', 'position:relative')
       break
     case 'layers':
       d.push('display:grid', 'grid-template-columns:minmax(0,1fr)', 'position:relative', 'overflow:hidden')

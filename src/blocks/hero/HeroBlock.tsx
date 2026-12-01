@@ -1,5 +1,5 @@
 import type { BlockConfig } from '../types'
-import { ArrowRight, Sparkles } from '@/lib/ui-icons'
+import { ArrowRight } from '@/lib/ui-icons'
 
 interface HeroProps {
   badge?: string
@@ -15,7 +15,6 @@ function HeroCentered({ props }: { props: HeroProps }) {
       {/* Badge */}
       {props.badge && (
         <div className="reveal-fade-up reveal-d1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-6">
-          <Sparkles size={12} />
           {props.badge}
         </div>
       )}
@@ -53,7 +52,6 @@ function HeroSplit({ props }: { props: HeroProps }) {
       <div className="flex-1">
         {props.badge && (
           <div className="reveal-fade-up reveal-d1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-4">
-            <Sparkles size={12} />
             {props.badge}
           </div>
         )}
@@ -97,7 +95,6 @@ function HeroGradient({ props }: { props: HeroProps }) {
       <div className="relative z-10">
         {props.badge && (
           <div className="reveal-fade-up reveal-d1 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green/10 border border-green/20 text-green text-[11px] font-medium mb-6">
-            <Sparkles size={12} />
             {props.badge}
           </div>
         )}

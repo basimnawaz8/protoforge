@@ -25,6 +25,12 @@ export interface DesignDirection {
   misfit?: RegExp
 }
 
+/**
+ * Task screens (tools people work in) get directions built for dense,
+ * legible information, never the photographic or magazine ones.
+ */
+const TASK_SCREEN = /\b(dashboard|admin|kanban|tracker|analytics|internal tool|crm|back ?office|ledger|invoic\w*|budget|spreadsheet|inventory|console|erp|helpdesk|ticketing)\b/i
+
 export const DESIGN_DIRECTIONS: DesignDirection[] = [
   {
     id: 'editorial',
@@ -45,7 +51,7 @@ export const DESIGN_DIRECTIONS: DesignDirection[] = [
     fonts: [['Fraunces', 'Source Serif 4'], ['Instrument Serif', 'Work Sans'], ['Playfair Display', 'Libre Franklin'], ['Newsreader', 'IBM Plex Sans'], ['DM Serif Display', 'DM Sans']],
     tokens: { typeScale: [1.33, 1.6], headingWeight: [400, 500], density: [1.05, 1.3], radius: [0, 2], buttonShape: ['square'], buttonStyle: ['underline', 'outline'] },
     fit: /\b(magazine|journal|blog|editorial|story|stories|publication|news|writer|author|book|literary|culture|restaurant|wine|gallery)\b/i,
-    misfit: /\b(dashboard|admin|kanban|tracker|analytics)\b/i,
+    misfit: TASK_SCREEN,
   },
   {
     id: 'luxury',
@@ -65,7 +71,7 @@ export const DESIGN_DIRECTIONS: DesignDirection[] = [
     fonts: [['Cormorant Garamond', 'Jost'], ['Bodoni Moda', 'Montserrat'], ['Italiana', 'Lato'], ['Marcellus', 'Nunito Sans'], ['Gilda Display', 'Karla']],
     tokens: { typeScale: [1.4, 1.7], headingWeight: [300, 400], headingCase: 'none', density: [1.25, 1.55], radius: [0, 0], buttonShape: ['square'], buttonStyle: ['outline', 'underline'] },
     fit: /\b(luxury|premium|boutique|hotel|resort|jewel|jewellery|jewelry|fashion|couture|perfume|fragrance|villa|spa|wedding|atelier|bespoke|omakase|fine dining)\b/i,
-    misfit: /\b(kanban|admin|tracker|budget)\b/i,
+    misfit: TASK_SCREEN,
   },
   {
     id: 'swiss',
@@ -212,7 +218,7 @@ export const DESIGN_DIRECTIONS: DesignDirection[] = [
     fonts: [['Syne', 'Manrope'], ['Fraunces', 'Onest'], ['Bricolage Grotesque', 'Albert Sans'], ['Big Shoulders Display', 'Barlow']],
     tokens: { typeScale: [1.4, 1.7], headingWeight: [500, 700], density: [1.05, 1.3], radius: [0, 4], buttonShape: ['square', 'pill'], buttonStyle: ['solid', 'outline'] },
     fit: /\b(travel|adventure|tour|journey|film|game|music|festival|outdoor|mountain|ocean|hotel|resort|restaurant|night)\b/i,
-    misfit: /\b(admin|kanban|invoice|ledger)\b/i,
+    misfit: TASK_SCREEN,
   },
   {
     id: 'asymmetric',
@@ -263,7 +269,7 @@ export const DESIGN_DIRECTIONS: DesignDirection[] = [
     fonts: [['Bricolage Grotesque', 'Figtree'], ['Dela Gothic One', 'Work Sans'], ['Fraunces', 'Nunito Sans'], ['Righteous', 'Rubik']],
     tokens: { typeScale: [1.5, 1.75], headingWeight: [700, 800], density: [0.9, 1.15], radius: [8, 20], buttonShape: ['pill', 'square'], buttonStyle: ['solid'] },
     fit: /\b(kids|game|festival|music|snack|drink|brand|launch|creator|community|sport|fitness)\b/i,
-    misfit: /\b(clinic|hospital|legal|bank|funeral)\b/i,
+    misfit: /\b(clinic|hospital|legal|bank|funeral|dashboard|admin|kanban|tracker|internal tool|crm|back ?office|ledger|invoic\w*)\b/i,
   },
   {
     id: 'technical',

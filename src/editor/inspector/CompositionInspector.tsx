@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { BlockConfig } from '@/blocks/types'
 import type { Breakpoint, DesignNode, NodeKind, NodeStyle, StateStyle, TextLevel } from '@/lib/composition/types'
 import { CONTAINER_KINDS } from '@/lib/composition/types'
 import {
-  collectIds, convertNode, duplicateNode, findNode, insertChild, isContainer, moveNode, newNode, nodeLabel, pathTo, removeNode,
+  collectIds, convertNode, duplicateNode, findNode, insertChild, isContainer, moveNodeTo, newNode, parentOf, nodeLabel, pathTo, removeNode,
   unwrapNode, updateNode, updateNodeStyle, wrapNode,
 } from '@/lib/composition/tree'
 import { useConfigStore } from '@/store/configStore'
@@ -19,6 +19,7 @@ const LEVELS: { value: TextLevel; label: string }[] = [
   { value: 'h4', label: 'Heading 4' }, { value: 'lead', label: 'Lead' }, { value: 'body', label: 'Body' }, { value: 'small', label: 'Small' },
   { value: 'caption', label: 'Caption' }, { value: 'eyebrow', label: 'Eyebrow' }, { value: 'quote', label: 'Quote' },
 ]
+const LEN = (v: string) => (v.trim() === '' ? undefined : /^-?\d+$/.test(v.trim()) ? Number(v.trim()) : v.trim())
 const ADDABLE: NodeKind[] = ['text', 'image', 'button', 'icon', 'stack', 'grid', 'layers', 'shape', 'divider', 'input']
 
 function useTreeEditor(block: BlockConfig) {
@@ -35,11 +36,20 @@ function effective(node: DesignNode, bp: Breakpoint): NodeStyle {
   return { ...node.style, ...node.responsive?.tablet, ...node.responsive?.mobile }
 }
 
-function StructureTree({ root, selectedId, onSelect }: { root: DesignNode; selectedId: string | null; onSelect: (id: string) => void }) {
+function StructureTree({ root, selectedId, onSelect, onRename, onMove }: { root: DesignNode; selectedId: string | null; onSelect: (id: string) => void; onRename: (id: string, name: string) => void; onMove: (id: string, parentId: string, index: number) => void }) {
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set())
+  const [renaming, setRenaming] = useState<string | null>(null)
+  const [dropAt, setDropAt] = useState<{ id: string; inside: boolean } | null>(null)
+  const dropTarget = (target: DesignNode, inside: boolean): { parentId: string; index: number } | null => {
+    if (inside && isContainer(target)) return { parentId: target.id, index: target.children?.length ?? 0 }
+    const parent = parentOf(root, target.id)
+    if (!parent) return null
+    return { parentId: parent.id, index: parent.children!.findIndex((c) => c.id === target.id) }
+  }
   const row = (n: DesignNode, depth: number) => {
     const open = !collapsed.has(n.id)
     const hasKids = !!n.children?.length
+    const isDrop = dropAt?.id === n.id
     return (
       <div key={n.id}>
         <div
@@ -47,9 +57,38 @@ function StructureTree({ root, selectedId, onSelect }: { root: DesignNode; selec
           aria-selected={selectedId === n.id}
           aria-expanded={hasKids ? open : undefined}
           tabIndex={0}
+          draggable={n.id !== root.id && renaming !== n.id}
+          onDragStart={(e) => {
+            e.dataTransfer.setData('application/x-protoforge-tree', n.id)
+            e.dataTransfer.effectAllowed = 'move'
+          }}
+          onDragOver={(e) => {
+            if (!e.dataTransfer.types.includes('application/x-protoforge-tree')) return
+            e.preventDefault()
+            const r = e.currentTarget.getBoundingClientRect()
+            setDropAt({ id: n.id, inside: isContainer(n) && e.clientY > r.top + r.height / 2 })
+          }}
+          onDragLeave={() => setDropAt(null)}
+          onDrop={(e) => {
+            const id = e.dataTransfer.getData('application/x-protoforge-tree')
+            const t = dropTarget(n, !!dropAt?.inside)
+            setDropAt(null)
+            if (id && t) {
+              e.preventDefault()
+              onMove(id, t.parentId, t.index)
+            }
+          }}
           onClick={() => onSelect(n.id)}
-          onKeyDown={(e) => e.key === 'Enter' && onSelect(n.id)}
-          className={`flex items-center gap-1 py-[3px] pr-1 rounded cursor-pointer text-[11px] ${selectedId === n.id ? 'bg-indigo-500/20 text-text-0' : 'text-text-2 hover:bg-bg-3'}`}
+          onDoubleClick={() => setRenaming(n.id)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') onSelect(n.id)
+            if (e.key === 'F2') {
+              e.preventDefault()
+              e.stopPropagation()
+              setRenaming(n.id)
+            }
+          }}
+          className={`flex items-center gap-1 py-[3px] pr-1 rounded-sm cursor-pointer text-[11px] ${selectedId === n.id ? 'bg-indigo-500/20 text-text-0' : 'text-text-2 hover:bg-bg-3'} ${isDrop ? (dropAt!.inside ? 'outline outline-1 outline-indigo-400' : 'shadow-[inset_0_2px_0_var(--color-indigo-400)]') : ''}`}
           style={{ paddingLeft: 4 + depth * 10 }}
         >
           <button
@@ -67,7 +106,27 @@ function StructureTree({ root, selectedId, onSelect }: { root: DesignNode; selec
             {open ? '▾' : '▸'}
           </button>
           <span className="text-[9px] uppercase text-text-3 w-9 shrink-0">{n.kind}</span>
-          <span className="truncate">{nodeLabel(n)}</span>
+          {renaming === n.id ? (
+            <input
+              autoFocus
+              aria-label="Rename layer"
+              defaultValue={n.name ?? ''}
+              placeholder={nodeLabel(n)}
+              className="flex-1 min-w-0 bg-bg-1 border border-border-default rounded-sm px-1 text-[11px] text-text-0 outline-none"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => {
+                e.stopPropagation()
+                if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
+                if (e.key === 'Escape') setRenaming(null)
+              }}
+              onBlur={(e) => {
+                if (renaming === n.id) onRename(n.id, e.target.value)
+                setRenaming(null)
+              }}
+            />
+          ) : (
+            <span className="truncate">{nodeLabel(n)}</span>
+          )}
         </div>
         {hasKids && open && n.children!.map((c) => row(c, depth + 1))}
       </div>
@@ -78,6 +137,20 @@ function StructureTree({ root, selectedId, onSelect }: { root: DesignNode; selec
       {row(root, 0)}
     </div>
   )
+}
+
+/** F2 or "Rename layer" focuses the layer name field. */
+function RenameFocus() {
+  useEffect(() => {
+    const on = () => {
+      const el = document.querySelector<HTMLInputElement>('input[aria-label="Layer name"]')
+      el?.focus()
+      el?.select()
+    }
+    window.addEventListener('pf-rename', on)
+    return () => window.removeEventListener('pf-rename', on)
+  }, [])
+  return null
 }
 
 function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNode; bp: Breakpoint }) {
@@ -102,8 +175,6 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
 
   const path = pathTo(root, node.id)
   const parent = path.length > 1 ? path[path.length - 2] : undefined
-  const siblings = parent?.children ?? []
-  const index = siblings.findIndex((c) => c.id === node.id)
   const isRoot = node.id === root.id
   const container = isContainer(node)
   const typographic = node.kind === 'text' || node.kind === 'button' || node.kind === 'input'
@@ -124,8 +195,6 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
 
       {/* Actions */}
       <div className="flex flex-wrap gap-1 mb-2">
-        <button type="button" className={btn} disabled={isRoot || index <= 0} onClick={() => commit(moveNode(root, node.id, -1))}>Move up</button>
-        <button type="button" className={btn} disabled={isRoot || index >= siblings.length - 1} onClick={() => commit(moveNode(root, node.id, 1))}>Move down</button>
         <button type="button" className={btn} disabled={isRoot} onClick={() => { const r = duplicateNode(root, node.id); commit(r.root); if (r.newId) selectNode(block.id, r.newId) }}>Duplicate</button>
         <button type="button" className={btn} disabled={isRoot} onClick={() => { const r = wrapNode(root, node.id); commit(r.root); if (r.newId) selectNode(block.id, r.newId) }}>Group</button>
         <button type="button" className={btn} disabled={isRoot || !container} onClick={() => { commit(unwrapNode(root, node.id)); selectNode(block.id, parent?.id ?? null) }}>Ungroup</button>
@@ -134,6 +203,7 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
       <Grid2>
         <Field label="Layer name">
           <TextInput label="Layer name" value={node.name} onChange={(v) => setContent({ name: v || undefined }, 'name')} />
+          <RenameFocus />
         </Field>
         <Field label="Element type">
           <Select<NodeKind>
@@ -405,7 +475,43 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
         <Field label="Space below" overridden={ov('marginBottom')} onReset={reset('marginBottom')}>
           <NumberInput label="Margin bottom" value={style.marginBottom} min={-200} max={400} onChange={(v) => setStyle({ marginBottom: v })} />
         </Field>
+        <Field label="Space left" hint="number or auto" overridden={ov('marginLeft')} onReset={reset('marginLeft')}>
+          <TextInput label="Margin left" value={style.marginLeft === undefined ? '' : String(style.marginLeft)} placeholder="0" onChange={(v) => setStyle({ marginLeft: v.trim() === 'auto' ? 'auto' : v.trim() === '' || isNaN(Number(v)) ? undefined : Number(v) })} />
+        </Field>
+        <Field label="Space right" hint="number or auto" overridden={ov('marginRight')} onReset={reset('marginRight')}>
+          <TextInput label="Margin right" value={style.marginRight === undefined ? '' : String(style.marginRight)} placeholder="0" onChange={(v) => setStyle({ marginRight: v.trim() === 'auto' ? 'auto' : v.trim() === '' || isNaN(Number(v)) ? undefined : Number(v) })} />
+        </Field>
+        <Field label="Min width" overridden={ov('minWidth')} onReset={reset('minWidth')}>
+          <TextInput label="Min width" value={style.minWidth === undefined ? '' : String(style.minWidth)} placeholder="none" onChange={(v) => setStyle({ minWidth: LEN(v) })} />
+        </Field>
+        <Field label="Max height" overridden={ov('maxHeight')} onReset={reset('maxHeight')}>
+          <TextInput label="Max height" value={style.maxHeight === undefined ? '' : String(style.maxHeight)} placeholder="none" onChange={(v) => setStyle({ maxHeight: LEN(v) })} />
+        </Field>
+        <Field label="Overflow" overridden={ov('overflow')} onReset={reset('overflow')}>
+          <Select label="Overflow" value={style.overflow} allowEmpty="default" options={[{ value: 'visible', label: 'Show' }, { value: 'hidden', label: 'Clip' }, { value: 'auto', label: 'Scroll' }] as const} onChange={(v) => setStyle({ overflow: v })} />
+        </Field>
       </Grid2>
+
+      {/* Position */}
+      {!isRoot && (
+        <>
+          <SectionTitle>Position</SectionTitle>
+          <Grid2>
+            <Field label="Position" hint="Free places the element over its container" overridden={ov('position')} onReset={reset('position')}>
+              <Select label="Position" value={style.position} allowEmpty="in flow" options={[{ value: 'relative', label: 'Offset in flow' }, { value: 'absolute', label: 'Free (absolute)' }] as const} onChange={(v) => setStyle({ position: v })} />
+            </Field>
+            <Field label="Stacking (z)" overridden={ov('zIndex')} onReset={reset('zIndex')}>
+              <NumberInput label="Z index" value={style.zIndex} min={-10} max={100} onChange={(v) => setStyle({ zIndex: v })} />
+            </Field>
+            {(style.position === 'absolute' || style.position === 'relative') &&
+              (['top', 'left', 'right', 'bottom'] as const).map((side) => (
+                <Field key={side} label={side[0].toUpperCase() + side.slice(1)} overridden={ov(side)} onReset={reset(side)}>
+                  <TextInput label={`Offset ${side}`} value={style[side] === undefined ? '' : String(style[side])} placeholder="auto" onChange={(v) => setStyle({ [side]: LEN(v) })} />
+                </Field>
+              ))}
+          </Grid2>
+        </>
+      )}
 
       {/* Colour & border */}
       <SectionTitle>Colour and border</SectionTitle>
@@ -477,6 +583,7 @@ export function CompositionInspector({ block }: { block: BlockConfig }) {
   const selectedNodeId = useEditorStore((s) => s.selectedNodeId)
   const selectNode = useEditorStore((s) => s.selectNode)
   const viewport = useEditorStore((s) => s.viewport)
+  const updateBlockProps = useConfigStore((s) => s.updateBlockProps)
   if (!root) return <div className="p-3.5 text-[11px] text-text-3">This composition has no elements.</div>
   const node = (selectedNodeId && findNode(root, selectedNodeId)) || root
 
@@ -484,7 +591,20 @@ export function CompositionInspector({ block }: { block: BlockConfig }) {
     <div>
       <div className="px-3.5 pt-3 pb-2 border-b border-border-subtle">
         <div className="text-[10px] font-semibold uppercase tracking-wider text-text-3 mb-1.5">Elements</div>
-        <StructureTree root={root} selectedId={node.id} onSelect={(id) => selectNode(block.id, id)} />
+        <StructureTree
+          root={root}
+          selectedId={node.id}
+          onSelect={(id) => selectNode(block.id, id)}
+          onRename={(id, name) => updateBlockProps(block.id, { root: updateNode(root, id, { name: name.trim() || undefined }) })}
+          onMove={(id, parentId, index) => {
+            const next = moveNodeTo(root, id, parentId, index)
+            if (next !== root) {
+              updateBlockProps(block.id, { root: next })
+              selectNode(block.id, id)
+            }
+          }}
+        />
+        <p className="text-[10px] text-text-3 mt-1">Drag elements on the canvas or in this list. Double-click a name to rename it.</p>
       </div>
       <div className="px-3.5 pt-2 flex items-center justify-between">
         <span className="text-[12px] font-medium text-text-0 truncate">{nodeLabel(node)}</span>

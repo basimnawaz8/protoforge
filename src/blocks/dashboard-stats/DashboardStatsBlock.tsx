@@ -82,7 +82,7 @@ export function DashboardStatsBlock({ block }: { block: BlockConfig }) {
             return (
               <div
                 key={idx}
-                className="group relative p-5 rounded-xl bg-bg-2 border border-border-default hover:border-green/40 transition-all hover:shadow-lg hover:shadow-black/20"
+                className="group relative p-5 rounded-xl bg-bg-2 border border-border-default hover:border-green/40 transition-all hover:shadow-black/20"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[12px] font-medium text-text-2 tracking-wide">{item.title}</span>

@@ -1,6 +1,7 @@
 import type { SiteConfig, BlockConfig, ThemeConfig } from '@/blocks/types'
 import { GENERATION_PROMPT, buildGenerationUserText } from '@/lib/generation-prompt'
 import { lintDesign, type LintReport } from '@/lib/design-lint'
+import { checkRequirements, extractRequirements, type RequirementCheck } from '@/lib/prompt-requirements'
 import { validateAndRepairSiteConfig } from '@/lib/schema-validator'
 import { callGeminiJsonWithFallback, getGeminiKey, getGeminiModel } from '@/lib/gemini'
 
@@ -37,6 +38,8 @@ export interface GenerationOutcome {
   brief?: Record<string, unknown>
   /** Rule-based design checks and repairs applied after generation. */
   lint?: LintReport
+  /** What the request asked for and whether the design has it (rule-based). */
+  requirements?: RequirementCheck
 }
 
 export interface GenerateOptions {
@@ -44,7 +47,10 @@ export interface GenerateOptions {
   seed?: number
 }
 
-function finish(raw: unknown, prompt: string): { config: SiteConfig; brief?: Record<string, unknown>; lint: LintReport } {
+/** The original request, without a "Revision request:" suffix added by the AI panel. */
+const basePrompt = (prompt: string) => prompt.split(/\n\nRevision request:/)[0]
+
+function finish(raw: unknown, prompt: string): { config: SiteConfig; brief?: Record<string, unknown>; lint: LintReport; requirements: RequirementCheck } {
   const validated = validateAndRepairSiteConfig(raw, prompt).config
   const { config, report } = lintDesign(validated, prompt)
   const b = raw && typeof raw === 'object' ? (raw as Record<string, unknown>).brief : undefined
@@ -53,7 +59,7 @@ function finish(raw: unknown, prompt: string): { config: SiteConfig; brief?: Rec
     const d = (raw as Record<string, { name?: string }>)._direction
     if (d?.name) config.theme.direction = d.name
   }
-  return { config, brief, lint: report }
+  return { config, brief, lint: report, requirements: checkRequirements(config, extractRequirements(basePrompt(prompt))) }
 }
 
 /**
@@ -1526,8 +1532,8 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
         // Streamed server responses are always 200 and carry errors in the body
         if (res.ok && !raw?.error) {
           const model = typeof raw?._model === 'string' ? raw._model : res.headers.get('x-gemini-model') || undefined
-          const { config, brief, lint } = finish(raw, prompt)
-          return { config, source: 'gemini', model, brief, lint, direction: raw?._direction }
+          const { config, brief, lint, requirements } = finish(raw, prompt)
+          return { config, source: 'gemini', model, brief, lint, requirements, direction: raw?._direction }
         }
         fallbackReason = raw?.error ? String(raw.error) : `Server generation failed (${res.status})`
       } else {
@@ -1552,6 +1558,7 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
     inference,
     fallbackReason,
     lint: report,
+    requirements: checkRequirements(linted, extractRequirements(basePrompt(prompt))),
   }
 }
 
@@ -1575,6 +1582,6 @@ async function callGeminiDirect(
     signal,
   })
   const direction = { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves }
-  const { config, brief, lint } = finish({ ...(data as object), _direction: direction }, prompt)
-  return { config, model: usedModel, brief, lint, direction }
+  const { config, brief, lint, requirements } = finish({ ...(data as object), _direction: direction }, prompt)
+  return { config, model: usedModel, brief, lint, requirements, direction }
 }

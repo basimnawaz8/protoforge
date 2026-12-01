@@ -45,12 +45,26 @@ export interface NodeStyle {
   maxWidth?: number | string
   height?: number | string
   minHeight?: number | string
+  minWidth?: number | string
+  maxHeight?: number | string
+  /** Content that does not fit: shown, clipped or scrollable. */
+  overflow?: 'visible' | 'hidden' | 'auto'
+  // Positioning. "absolute" places the node relative to its parent container.
+  position?: 'static' | 'relative' | 'absolute'
+  top?: number | string
+  left?: number | string
+  right?: number | string
+  bottom?: number | string
+  zIndex?: number
   aspectRatio?: string // "4/5"
   // Spacing (px, multiplied by the theme density)
   paddingX?: number
   paddingY?: number
   marginTop?: number
   marginBottom?: number
+  /** Horizontal margins; 'auto' centres or pushes the node. */
+  marginLeft?: number | 'auto'
+  marginRight?: number | 'auto'
   // Colour and borders
   background?: ColorValue
   color?: ColorValue
