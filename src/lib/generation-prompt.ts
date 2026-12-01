@@ -35,7 +35,7 @@ export const GENERATION_PROMPT = `You are the design lead of ProtoForge, a promp
 # How to work
 1. Read the request closely. Decide: product, audience, the user's goal on this screen, the surface (marketing page, app screen, mobile app screen, catalogue, editorial page, booking flow), the tone, and what content must be on screen.
 2. Apply the DESIGN DIRECTION given in the request. It sets typography, palette strategy, spacing and composition principles.
-3. Plan the structure from the content, not from a habit. Each section must exist because the request needs it. Different requests must get different structures.
+3. Plan the structure from the content, not from a habit. Each section must exist because the request needs it. Different requests must get different structures. Use 4 to 7 sections on one page and keep the JSON compact (no repeated default values), so the answer fits in the time limit.
 4. Compose every non-widget section from primitive nodes (composition blocks). Use library widgets only where real data behaviour is needed.
 5. Check your work against the rules at the end before answering.
 

@@ -48,7 +48,9 @@ export default async (req: Request) => {
         temperature: 0.7,
         maxOutputTokens: 12000,
         signal: controller.signal,
-        perModelTimeoutMs: 26000,
+        perModelTimeoutMs: 27500,
+        // Netlify ends the response at about 30 s; leave time to send a readable error.
+        totalTimeoutMs: 28000,
       })
       return { ...(data as object), _model: model }
     } catch (err) {

@@ -43,11 +43,13 @@ export default async (req: Request) => {
         temperature: 0.9,
         maxOutputTokens: 20000,
         signal: controller.signal,
-        perModelTimeoutMs: 26000,
+        perModelTimeoutMs: 27500,
+        // Netlify ends the response at about 30 s; leave time to send a readable error.
+        totalTimeoutMs: 28000,
       })
       return { ...(data as object), _model: model, _direction: { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves } }
     } catch (err) {
-      if (err instanceof Error && err.name === 'AbortError') throw new Error('Generation timed out after 55 seconds')
+      if (err instanceof Error && err.name === 'AbortError') throw new Error('Generation timed out')
       throw new Error(err instanceof GeminiError ? err.message : 'Generation failed')
     } finally {
       clearTimeout(timer)

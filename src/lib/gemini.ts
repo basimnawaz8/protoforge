@@ -91,12 +91,18 @@ export async function callGeminiJsonWithFallback<T = unknown>(
   const first = opts.model || getGeminiModel()
   const models = [first, ...FALLBACK_GEMINI_MODELS.filter((m) => m !== first)]
   const errors: string[] = []
+  const deadline = opts.totalTimeoutMs ? Date.now() + opts.totalTimeoutMs : Infinity
   for (const model of models) {
     if (opts.signal?.aborted) throw new DOMException('Aborted', 'AbortError')
+    const remaining = deadline - Date.now()
+    if (remaining < 4000) {
+      errors.push(`no time left to try ${model}`)
+      break
+    }
     const attempt = new AbortController()
     const onAbort = () => attempt.abort()
     opts.signal?.addEventListener('abort', onAbort)
-    const timer = setTimeout(() => attempt.abort(), opts.perModelTimeoutMs ?? PER_MODEL_TIMEOUT_MS)
+    const timer = setTimeout(() => attempt.abort(), Math.min(opts.perModelTimeoutMs ?? PER_MODEL_TIMEOUT_MS, remaining))
     try {
       const data = await callGeminiJson<T>({ ...opts, model, signal: attempt.signal })
       return { data, model }
@@ -127,6 +133,8 @@ interface GeminiJsonOptions {
   maxOutputTokens?: number
   /** Fallback chain only: time limit per model (default 30s). */
   perModelTimeoutMs?: number
+  /** Fallback chain only: time limit for all models together, so a server function can answer before the host cuts it off. */
+  totalTimeoutMs?: number
 }
 
 /**
