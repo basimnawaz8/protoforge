@@ -110,3 +110,88 @@ These counts come straight from the saved JSON in `run1/` and `run2/`. They meas
 - **Phone and tablet previews collapsed to ~50 px wide** in the editor (a pre-existing canvas bug, found while screenshotting). Fixed after run 2; the mobile screenshots above were retaken after the fix.
 - **Images and fonts were not evaluated** because the sandbox blocks external hosts. Hero images often fall back to an empty "Preview" box when the model omits an image URL.
 - **HTML export of application blocks is basic** (e.g. charts export as a placeholder box). React/TSX export and the editor render them fully.
+
+## Run 3: composition pipeline on the deployed site (2026-12-01)
+
+**What changed since run 2:** sections are now `composition` trees of primitive nodes instead of fixed library blocks; each run gets a design direction (sampled with a seed when the user picks Auto); the theme has type and shape tokens; the output passes the rule-based lint in the browser. See `docs/AUDIT_REPETITIVE_GENERATION.md` for why.
+
+**Setup**
+- Live calls from a browser page on `https://protoforge-hci.netlify.app` to the deployed `/api/generate` (deploy of commit `1539670`), one request at a time, 11 s apart, random seed per call, direction Auto.
+- Server model chain: `gemini-3.5-flash-lite`, then `gemini-3.1-flash-lite`, then `gemma-4-31b-it`, inside a 28 s deadline. Free-tier key.
+- 10 prompts (one per required domain) plus two extra runs each of the restaurant and SaaS prompts. **These prompts are not the run 1 and run 2 prompts,** so the comparison with earlier runs below is about the pipeline, not a same-prompt A/B.
+- Measured on the **raw server output**, before the browser's lint step. Structure is compared with the same signature as `structureSignature()` in `src/lib/design-lint.ts` (node kinds, grid columns, stack direction, text levels, two levels deep; text ignored).
+- **No screenshots were taken in this run.** The analysis ran inside the browser page; the 134 KB of result JSON was not copied into the repository, because this environment cannot reach the site directly.
+
+**Result:** 13 of 14 calls answered live. The failure was the SaaS prompt: both flash-lite models returned 503 "high demand" and gemma timed out. Answer times 7 to 15 s (median 11.5 s).
+
+| # | Prompt (short) | Direction (sampled) | Sections | Display / body font | bg0 | Accent | Images |
+|---|---|---|---|---|---|---|---|
+| 1 | Fintech dashboard | Calm and clinical | app-sidebar, C, dashboard-stats, C, data-table | Figtree / Figtree | #f6f7f4 | #2c4a3e | 0 |
+| 2 | Linen fashion label | Expressive | C ×6 | Fraunces / Nunito Sans | #f5f2eb | #b84a39 | 2 |
+| 3 | Omakase restaurant, Kyoto | Expressive | C ×7 | Fraunces / Nunito Sans | #1d221f | #c45c3d | 1 |
+| 4 | Agency project management | Editorial | C ×2 (kanban nested inside, see below) | DM Serif Display / DM Sans | #fdfcf8 | #8b5e3c | 0 |
+| 5 | Architecture studio | Swiss / International | C ×6 | Archivo / Archivo | #f4f3f0 | #b83a1b | 2 |
+| 6 | Slow-train travel booking | Immersive | C ×5 | Fraunces / Onest | #111618 | #d4a373 | 2 |
+| 7 | Adult data-analysis courses | Geometric | C ×5 | Montserrat / Karla | #f4f4f6 | #0047ff | 0 |
+| 8 | Clinic appointments | Immersive | C ×6 | Syne / Manrope | #111814 | #4e8a6c | 1 |
+| 9 | Mobile fitness home | Swiss / International | C ×4, app-sidebar (bottom tabs) | Schibsted Grotesk | #f4f4f5 | #dc2626 | 0 |
+| 10 | SaaS (support email to knowledge base) | failed (503) | | | | | |
+| 3b | Restaurant, variation 2 | Immersive | C ×5 | Syne / Manrope | #121514 | #d4b886 | 3 |
+| 3c | Restaurant, variation 3 | Editorial | C ×7 | Playfair Display / Libre Franklin | #f7f5f0 | #8c3b2e | 1 |
+| 10b | SaaS, variation 2 | Editorial | C ×11 | Instrument Serif / Work Sans | #f5f3ef | #733824 | 1 |
+| 10c | SaaS, variation 3 | Product-focused | C ×6 | Plus Jakarta Sans | #f8f9fa | #0b5ed7 | 0 |
+
+C = composition section.
+
+### Rule checks on the raw output (13 results)
+
+| Check | Result |
+|---|---|
+| Banned fonts (Inter, Geist, Space Grotesk) | 0 |
+| Pure white or black page background | 0 |
+| Testimonials, logo cloud or marketing stats blocks | 0 |
+| Sparkle icons, or the word "gradient" anywhere in the JSON | 0 |
+| Emoji | 0. One result used ✓ and ✕ marks in a comparison list; the lint was stripping these as emoji, which lost their meaning, so it now keeps them (`cb84051`). |
+| A design brief returned | 13 / 13 |
+
+### Structural variety
+
+| Measure | Run 2 (different prompts) | Run 3 |
+|---|---|---|
+| Layouts that are the navbar, hero, …, footer block sequence | 6 / 15 | 0 / 13 (no fixed marketing blocks at all) |
+| `bento-grid` used | 11 / 15 | 0 / 13 |
+| Distinct display fonts | 7 in 15 | 10 in 13 |
+| Light / dark pages | 9 / 6 | 9 / 4 |
+| Distinct section signatures | n/a (fixed blocks) | 71 of 76 sections |
+| Identical page structures | n/a | 0 of 78 pairs |
+| Mean pairwise section overlap (Jaccard on exact signatures) | n/a | 0.002 |
+
+**How to read the overlap number:** exact signatures differ whenever any child node differs, so 0.002 overstates the variety. Reading the three restaurant variations by hand:
+- Variation 1 (Expressive) and 3 (Editorial) share the same outline: top line, 7fr/5fr hero with text left and image right, a two-column menu, a reservation form, a footer. They differ in type, palette and detail, not in page architecture.
+- Variation 2 (Immersive) is a different page: full-bleed photo scenes layered with text, a three-column menu, a photo-backed reservation scene.
+
+So the pipeline removed the fixed block playlist and changes typography and palette on every run, but for a marketing site the model still tends toward one outline unless the direction pushes hard against it (Immersive did, Editorial and Expressive did not).
+
+### Problems found in this run and what was done
+
+- **Project-management screen lost its board.** The model put `kanban-board` as a node inside a composition; the node sanitizer would drop it, leaving an app screen with two text sections. Fixed in `a1082fa`: widget nodes are lifted out into their own blocks, and the prompt now says widgets are blocks, never nodes. Not yet re-run live.
+- **Timeouts before this run.** Two earlier attempts on the same day are not counted above:
+  - Attempt A (before `ffb5f91`): 3 of 6 calls failed. One was invalid JSON from flash-lite; two were cut off by Netlify at about 30 s while the fallback chain was still running.
+  - Attempt B (after `ffb5f91`, before `d0be6d4`): 4 of 10 failed with "gemini-3.6-flash timed out". The first model used the whole budget and the faster model never ran.
+  - Fixes: an overall deadline, invalid or empty JSON counts as retryable, and the server starts with flash-lite. Run 3 had no timeouts.
+- **Direction fit is uneven.** "Immersive" (dark, photographic) was sampled for the clinic booking screen, which is a questionable fit for a task-focused healthcare flow. The direction weights should keep it away from task screens.
+- **Section count is not always respected.** SaaS variation 2 returned 11 sections, against the prompt's 4 to 7.
+- **Images.** 5 of 13 results have no image node. That suits the dashboards, but the Geometric courses page has none either. Image relevance was not checked.
+
+### Live AI edit check (same session, deployed `/api/refine-block`)
+
+Real run 3 output was sent back with an instruction in each scope. All four answered with `gemini-3.5-flash-lite` in 2 to 5 s.
+
+| Scope | Instruction | Result, checked in the returned data |
+|---|---|---|
+| Element | Shorter heading, uppercase, wide letter spacing | Same id `hero-title`. Text "SEASONS, SLICED." (uppercase written into the text, not a style). Letter spacing 0.08 em added. |
+| Section (composition) | Two-column layout, text left | Grid changed from 7fr 5fr to 1fr 1fr. 6 of 6 node ids kept, 3 of 3 texts kept. |
+| Library block (`dashboard-stats`) | One row of large numbers with thin rules, no cards | Returned a composition: a 5-column grid of figure stacks and dividers. 3 of 3 values kept. |
+| Theme | Warmer and lighter, like rice paper, keep the accent | Returned new bg, text and border tokens (bg0 #1d221f to #fbf9f4). Accent not changed. |
+
+The browser then runs validation and lint on these results; that step is covered by unit and mocked end-to-end tests, not by this live check.
