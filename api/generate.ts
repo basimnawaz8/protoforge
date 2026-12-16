@@ -1,5 +1,5 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { GENERATION_PROMPT, buildGenerationUserText } from '../src/lib/generation-prompt'
+import { GENERATION_PROMPT, buildGenerationUserText, parseReferenceImage } from '../src/lib/generation-prompt'
 import { resolveProvidersFromEnv, runProviderChain } from '../src/lib/ai-providers'
 
 // vercel.json gives this function 60s; leave headroom to send the response.
@@ -22,19 +22,22 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(400).json({ error: 'prompt is required' })
   }
 
+  const image = parseReferenceImage(req.body?.image)
   const { text: userText, pick } = buildGenerationUserText({
     prompt,
     direction: typeof direction === 'string' ? direction.slice(0, 40) : undefined,
     seed: typeof seed === 'number' && Number.isFinite(seed) ? seed : undefined,
+    withImage: !!image,
   })
 
   try {
     const result = await runProviderChain(providers, {
       system: GENERATION_PROMPT,
       user: userText,
-      temperature: 0.9,
+      temperature: image ? 0.4 : 0.9,
       maxOutputTokens: 20000,
       deadlineMs: DEADLINE_MS,
+      images: image ? [image] : undefined,
     })
     res.setHeader('x-gemini-model', result.model)
     res.setHeader('x-ai-provider', result.provider)

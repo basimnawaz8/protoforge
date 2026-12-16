@@ -5,8 +5,9 @@ import { useConfigStore } from '@/store/configStore'
 import { PropertiesPanel } from './PropertiesPanel'
 import { DesignPanel } from './DesignPanel'
 import { AgentPanel } from './AgentPanel'
+import { StitchPanel } from './StitchPanel'
 
-type Tab = 'properties' | 'design' | 'ai'
+type Tab = 'properties' | 'design' | 'ai' | 'enhancer'
 
 export function RightSidebar() {
   const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
@@ -24,7 +25,7 @@ export function RightSidebar() {
   // Auto-switch to Properties when a block is selected (but stay in the AI
   // tab, where selecting a block sets the target of the next AI edit)
   useEffect(() => {
-    if (selectedBlock) setTab((t) => (t === 'ai' ? t : 'properties'))
+    if (selectedBlock) setTab((t) => (t === 'ai' || t === 'enhancer' ? t : 'properties'))
   }, [selectedBlock?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const activeTab = tab
@@ -63,11 +64,25 @@ export function RightSidebar() {
         >
           AI
         </button>
+        <button
+          onClick={() => setTab('enhancer')}
+          title="UI UX Enhancer (Google Stitch)"
+          data-testid="tab-enhancer"
+          className={`flex-1 py-2 text-[11px] font-medium transition-colors whitespace-nowrap ${
+            activeTab === 'enhancer'
+              ? 'text-text-0 border-b border-indigo-500 font-semibold'
+              : 'text-text-3 hover:text-text-1'
+          }`}
+        >
+          Enhancer
+        </button>
       </div>
 
       {/* Content */}
-      <div className={`flex-1 ${activeTab === 'ai' ? 'flex flex-col min-h-0' : 'overflow-y-auto'}`}>
-        {activeTab === 'ai' ? (
+      <div className={`flex-1 ${activeTab === 'ai' || activeTab === 'enhancer' ? 'flex flex-col min-h-0' : 'overflow-y-auto'}`}>
+        {activeTab === 'enhancer' ? (
+          <StitchPanel />
+        ) : activeTab === 'ai' ? (
           <AgentPanel />
         ) : activeTab === 'design' ? (
           <DesignPanel />

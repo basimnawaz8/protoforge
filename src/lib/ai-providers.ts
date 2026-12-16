@@ -123,6 +123,12 @@ export interface ChatRequest {
   maxOutputTokens?: number
   /** Overall budget across all providers (e.g. a serverless function limit). */
   deadlineMs?: number
+  /**
+   * Reference images (Image-to-UI). Only Gemini receives them; providers that
+   * cannot read images are skipped with a clear error so the chain moves on
+   * instead of generating without the image.
+   */
+  images?: { mimeType: string; data: string }[]
 }
 
 export interface ChatResult {
@@ -268,7 +274,7 @@ async function callGemini(p: ResolvedProvider, req: ChatRequest, signal: AbortSi
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': p.apiKey ?? '' },
     body: JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: req.user }] }],
+      contents: [{ role: 'user', parts: [...(req.images ?? []).map((img) => ({ inlineData: { mimeType: img.mimeType, data: img.data } })), { text: req.user }] }],
       ...(req.system ? { systemInstruction: { parts: [{ text: req.system }] } } : {}),
       generationConfig,
     }),
@@ -329,6 +335,9 @@ async function callOllama(p: ResolvedProvider, req: ChatRequest, signal: AbortSi
 }
 
 async function callProvider(p: ResolvedProvider, req: ChatRequest, signal: AbortSignal): Promise<string> {
+  if (req.images?.length && PROVIDERS[p.id].kind !== 'gemini') {
+    throw new ProviderError(p.id, `${PROVIDERS[p.id].label} cannot read reference images in ProtoForge; Image-to-UI needs Gemini`)
+  }
   switch (PROVIDERS[p.id].kind) {
     case 'gemini':
       return callGemini(p, req, signal)

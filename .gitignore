@@ -34,3 +34,6 @@ WORKPLAN-*.md
 
 # Playwright
 playwright-report/
+
+# Local workspace backups (never commit)
+.local-backups/

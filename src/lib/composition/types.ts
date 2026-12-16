@@ -40,6 +40,8 @@ export interface NodeStyle {
   order?: number
   alignSelf?: 'start' | 'center' | 'end' | 'stretch'
   justifySelf?: 'start' | 'center' | 'end' | 'stretch'
+  /** Not rendered at this breakpoint (e.g. a desktop-only navigation row). */
+  hidden?: boolean
   // Size
   width?: string // 'auto' | 'full' | 'fit' | '320px' | '60%'
   maxWidth?: number | string
@@ -60,6 +62,11 @@ export interface NodeStyle {
   // Spacing (px, multiplied by the theme density)
   paddingX?: number
   paddingY?: number
+  /** Per-side padding; overrides paddingX/paddingY for that side (imports keep asymmetric padding). */
+  paddingTop?: number
+  paddingBottom?: number
+  paddingLeft?: number
+  paddingRight?: number
   marginTop?: number
   marginBottom?: number
   /** Horizontal margins; 'auto' centres or pushes the node. */
@@ -83,6 +90,8 @@ export interface NodeStyle {
   italic?: boolean
   decoration?: 'none' | 'underline' | 'line-through'
   measure?: number // max line length in ch
+  /** Keep text on one line (white-space: nowrap). */
+  noWrap?: boolean
   // Image
   fit?: 'cover' | 'contain' | 'fill'
   focalX?: number // 0-100

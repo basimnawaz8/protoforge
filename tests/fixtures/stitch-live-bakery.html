@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hearth &amp; Crumb — Artisanal Neighbourhood Bakery</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "surface-container-highest": "#f7ddd0",
+            "outline": "#867367",
+            "error": "#ba1a1a",
+            "surface-variant": "#f7ddd0",
+            "surface-tint": "#904d10",
+            "on-primary-fixed-variant": "#703800",
+            "background": "#fff8f5",
+            "primary-container": "#ab6225",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#3d2d24",
+            "surface-container": "#ffeadf",
+            "secondary-fixed": "#d7e8c5",
+            "secondary-container": "#d7e8c5",
+            "tertiary-fixed-dim": "#ffb68e",
+            "on-surface": "#261911",
+            "surface-container-high": "#fde3d6",
+            "on-background": "#261911",
+            "tertiary": "#904819",
+            "on-secondary-fixed": "#121f09",
+            "on-primary-fixed": "#301400",
+            "inverse-primary": "#ffb782",
+            "error-container": "#ffdad6",
+            "secondary": "#546347",
+            "surface-container-low": "#fff1eb",
+            "secondary-fixed-dim": "#bbccaa",
+            "tertiary-fixed": "#ffdbca",
+            "on-tertiary-fixed-variant": "#753404",
+            "on-tertiary": "#ffffff",
+            "primary-fixed": "#ffdcc5",
+            "tertiary-container": "#ae6030",
+            "on-surface-variant": "#534439",
+            "surface": "#fff8f5",
+            "outline-variant": "#d9c2b4",
+            "on-secondary-container": "#5a694d",
+            "on-secondary-fixed-variant": "#3d4b31",
+            "surface-dim": "#efd5c8",
+            "primary": "#8d4b0d",
+            "inverse-on-surface": "#ffede5",
+            "surface-bright": "#fff8f5",
+            "on-primary-container": "#fffbff",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#ffb782",
+            "on-tertiary-fixed": "#331200",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "display-lg-mobile": ["Newsreader"],
+            "headline-lg-mobile": ["Newsreader"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "headline-sm": ["Newsreader"],
+            "display-lg": ["Newsreader"],
+            "headline-md": ["Newsreader"],
+            "headline-lg": ["Newsreader"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-surface dark:bg-inverse-surface">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-4">
+<a class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface" href="#">
+        Hearth &amp; Crumb
+      </a>
+<nav aria-label="Primary Navigation" class="flex items-center gap-6 sm:gap-8">
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#hours">
+          Hours
+        </a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#breads">
+          Breads
+        </a>
+<a class="text-label-lg font-label-lg text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200 active:scale-98" href="#contact">
+          Contact
+        </a>
+</nav>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 pt-8 pb-16 md:pt-14 md:pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<!-- Editorial Copy (5 columns) -->
+<div class="lg:col-span-5 flex flex-col items-start space-y-6">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">bakery_dining</span>
+            Baked Daily at Dawn
+          </span>
+<h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface">
+            Fresh from our hearth to your table
+          </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+            A small neighbourhood bakery crafting naturally leavened sourdough, stone-milled loaves, and warm morning pastries with patience and care.
+          </p>
+<div class="pt-2 flex flex-wrap items-center gap-4">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200 active:scale-98" href="#breads">
+              View Today's Breads
+              <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+<a class="inline-flex items-center justify-center px-6 py-3.5 rounded-lg border border-outline text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-colors duration-200" href="#hours">
+              Visit the Bakery
+            </a>
+</div>
+</div>
+<!-- Sunlit Bakery Photograph (7 columns) -->
+<div class="lg:col-span-7">
+<div class="relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low p-2">
+<img class="w-full h-[360px] sm:h-[460px] lg:h-[520px] object-cover rounded-lg" data-alt="A rich, sunlit editorial photograph of freshly baked artisanal sourdough loaves resting on a rustic, flour-dusted wooden counter in a warm neighbourhood bakery. Golden morning light streams through a window, highlighting the blistered, caramelized crust and open crumb. The scene features warm cream, terracotta, and espresso tones, evoking a calm, tactile, and inviting artisanal atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPX2r9yJN2e3JALwrCuVAeSdvECISPiIGGXCn3CJ0SD1O_GhyKRLwtaanNRICWfah9ISf7PkMdX2nrNmRT1B4UsJp1izAJ4jV91EXg-cddTqGCKedY5QLjnaXXfyQ7ajvqzT_9l7hc3sw3b8DC-71JjtvLQxMy6Mmp7uOUe8Il_-UwWtGWkzroLVA_5YmCmK91sr9vsWllWrHYMwfpRsMUn02H6_qWfyVCqRHtuJ9cQlzkZKUl3E2P7AYSublrYg"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Opening Hours & Location Section -->
+<section class="bg-surface-container-low border-y border-outline-variant py-16 md:py-24" id="hours">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+<!-- Left Column: Intro & Address -->
+<div class="lg:col-span-5 space-y-6">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Visit Us</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+              Opening Hours &amp; Neighbourhood Spot
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+              Loaves come out of the stone deck oven at 7:00 AM sharp. Stop by early for warm crusted boules or reserve a loaf ahead of time.
+            </p>
+<div class="pt-4 space-y-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">214 Maplewood Avenue</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Brookside Quarter, Portland, OR 97205</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">call</span>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">(503) 555-0148</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Call ahead for same-day loaf holds</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Scannable Weekly Schedule Card -->
+<div class="lg:col-span-7">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8">
+<div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Weekly Bake Schedule</h3>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                  Open Tue–Sun
+                </span>
+</div>
+<dl class="divide-y divide-outline-variant">
+<div class="py-4 flex justify-between items-center gap-4">
+<dt class="font-label-lg text-label-lg text-on-surface">Tuesday – Friday</dt>
+<dd class="font-body-md text-body-md text-on-surface-variant">7:00 AM – 6:00 PM</dd>
+</div>
+<div class="py-4 flex justify-between items-center gap-4">
+<dt class="font-label-lg text-label-lg text-on-surface">Saturday</dt>
+<dd class="font-body-md text-body-md text-on-surface-variant">7:30 AM – 4:00 PM</dd>
+</div>
+<div class="py-4 flex justify-between items-center gap-4">
+<dt class="font-label-lg text-label-lg text-on-surface">Sunday</dt>
+<dd class="font-body-md text-body-md text-on-surface-variant">8:00 AM – 2:00 PM</dd>
+</div>
+<div class="py-4 flex justify-between items-center gap-4">
+<dt class="font-label-lg text-label-lg text-on-surface-variant">Monday</dt>
+<dd class="font-label-md text-label-md text-tertiary">Closed (Starter Rest)</dd>
+</div>
+</dl>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Three Signature Breads Section -->
+<section class="max-w-7xl mx-auto px-6 py-16 md:py-24" id="breads">
+<div class="max-w-2xl mb-12 space-y-3">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">From the Stone Hearth</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+          Three Signature Breads
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Fermented slowly for 24 to 36 hours using organic regional flours, filtered water, and sea salt.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<!-- Bread 1: Country Sourdough -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col justify-between transition-colors duration-200 hover:bg-surface-container">
+<div>
+<div class="overflow-hidden rounded-lg mb-4">
+<img class="w-full h-56 object-cover" data-alt="A close-up warm food photograph of a round Country Sourdough loaf with a deeply caramelized, flour-dusted golden crust and a crisp ear, resting on parchment paper over a warm cream surface. Soft morning light highlights the artisanal texture and rustic crumb, matching a minimal, tactile bakery aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0fBVK_3aWAIARuus4LVW2utOxGpuxZmRgdrkfv8vELR3G27T2nDb6eBilJNTYndiswTQMnv22Sy_ZD58eZ2ZK21GutwgMo7k8OQx4ttWCUeHNHQwOSCireSf21QFRfY8nmTFF3M3Y0Bx6ND_XfEYsVqzShBp7nQXNATiKGu-TFslXYTPvhEmzAUh43vuK5NoGG3dTDKaEm71os8-KMPcZdDTbas-raKIWASgKhLnqqd32MW3ogRJb1AHhH3irvA"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Country Sourdough</h3>
+<span class="font-label-lg text-label-lg text-primary shrink-0">$8.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Our everyday house boule with a crackling amber crust, tender open crumb, and gentle tang.
+            </p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Sourdough</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md">36h Ferment</span>
+</div>
+</article>
+<!-- Bread 2: Seeded Rye Loaf -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col justify-between transition-colors duration-200 hover:bg-surface-container">
+<div>
+<div class="overflow-hidden rounded-lg mb-4">
+<img class="w-full h-56 object-cover" data-alt="A warm, sunlit food photograph of an artisanal Seeded Rye Loaf encrusted with toasted sesame, flax, sunflower, and pumpkin seeds on a rustic linen cloth. The rich dark-brown crust and wholesome texture are illuminated by soft natural light in a warm cream and espresso palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxeDOMnAr9FETHfLqpBGY6R2rjgUg9n8cS7TZvNvbLaL8q9qvjFS9WTAwxwXaLsmrPJlxJYr8QAgJi11TbYtPOEJa5IpOFHMQWoTLeWbboD33ibiM8K6I70_SfZRyNS7xJdMnQmhrtXopQGqDdIGeK5mr10rRMhpO1CKoK565iMzagosmEg523nWpehRtR2B_M4eFDSXA2JYu_5UxPspcTHuCXx-5IhXlfyMLrRNqGu5cqFvwJ8t57S-4H9tXvXg"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Seeded Rye Loaf</h3>
+<span class="font-label-lg text-label-lg text-primary shrink-0">$9.00</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Hearty stone-milled dark rye folded with toasted sunflower, flax, pumpkin, and sesame seeds.
+            </p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Whole Grain</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md">Seeded</span>
+</div>
+</article>
+<!-- Bread 3: Rosemary & Sea Salt Focaccia -->
+<article class="bg-surface-container-low border border-outline-variant rounded-xl p-4 flex flex-col justify-between transition-colors duration-200 hover:bg-surface-container">
+<div>
+<div class="overflow-hidden rounded-lg mb-4">
+<img class="w-full h-56 object-cover" data-alt="A rich, sunlit food photograph of golden-baked Rosemary &amp; Sea Salt Focaccia in a rustic baking pan, dimpled with extra-virgin olive oil, fresh green rosemary sprigs, and flaky sea salt crystals. Warm natural lighting creates an inviting, tactile artisanal bakery mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTZ4LrMCk1ogS1-oJVZAToGTbnlcxWt7jDZEayd5p_hLpf2y9Sdo5T6LQSFn0HVC672yX9eIPWjmQMDdBFJRPqM7B-q1ECatbtY26Bdr3h7Lsv89q2EriTK7I7fR5Mcca4pk06dMEB2ACo0twIlT7oQ0MIg38afW-b1yRCthSuxzx2Ob11KC6igIWUc6y7Rm5TYTCiH2Q_tAzh3A6lkaCw0XUXxCJqZDs9jyNWc8dGPebmSqgKil3yRHhICDqh-g"/>
+</div>
+<div class="flex items-start justify-between gap-2 mb-2">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rosemary &amp; Sea Salt Focaccia</h3>
+<span class="font-label-lg text-label-lg text-primary shrink-0">$7.50</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4">
+              Pillowy olive oil slab dimpled with garden rosemary needles and flaky Maldon sea salt.
+            </p>
+</div>
+<div class="flex flex-wrap gap-2 pt-2">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md">Vegan</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest border border-outline-variant text-on-surface-variant font-label-md text-label-md">Olive Oil</span>
+</div>
+</article>
+</div>
+</section>
+<!-- Contact Form Section -->
+<section class="bg-surface-container-low border-t border-outline-variant py-16 md:py-24" id="contact">
+<div class="max-w-3xl mx-auto px-6">
+<div class="text-center mb-10 space-y-3">
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider">Inquiries &amp; Pre-Orders</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface">
+            Send Us a Note
+          </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Planning a weekend gathering or want to reserve a specific loaf? Drop us a message and we'll reply before the next bake.
+          </p>
+</div>
+<form class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 sm:p-8 space-y-6" id="contact-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="name">Name</label>
+<input class="w-full rounded-lg bg-surface border border-outline-variant px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors" id="name" name="name" placeholder="Clara Jensen" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="email">Email</label>
+<input class="w-full rounded-lg bg-surface border border-outline-variant px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors" id="email" name="email" placeholder="clara@example.com" required="" type="email"/>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="message">Message</label>
+<textarea class="w-full rounded-lg bg-surface border border-outline-variant px-4 py-2.5 font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors" id="message" name="message" placeholder="I'd love to pre-order two Country Sourdough loaves for Saturday morning..." required="" rows="4"></textarea>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+<button class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg hover:bg-primary-container transition-colors duration-200 active:scale-98" type="submit">
+              Send Message
+              <span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+<p class="hidden font-body-sm text-body-sm text-secondary font-medium" id="form-status">
+              Thank you! Your message has been received by our bakers.
+            </p>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-inverse-surface border-t border-outline-variant dark:border-outline">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-8 gap-4">
+<div class="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-center md:text-left">
+<span class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface">Hearth &amp; Crumb</span>
+<span class="text-body-sm font-body-sm text-on-surface-variant dark:text-surface-variant">© 2025 Hearth &amp; Crumb Bakery. All rights reserved.</span>
+</div>
+<nav aria-label="Footer Navigation" class="flex items-center gap-6">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#hours">Hours</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#breads">Breads</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors duration-200" href="#contact">Contact</a>
+</nav>
+</div>
+</footer>
+<script>
+    document.getElementById('contact-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const status = document.getElementById('form-status');
+      status.classList.remove('hidden');
+      this.reset();
+    });
+  </script>
+</body></html>

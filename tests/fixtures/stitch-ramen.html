@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!-- Hand-written fixture in the shape of Stitch's HTML output (Tailwind CDN,
+     tailwind.config script, Material Symbols, background-image heroes).
+     It is NOT a real Stitch response. -->
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tonkotsu Lane</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#c2410c",
+              "background-light": "#f7f3ee",
+              "background-dark": "#1c1410",
+              "ink": { DEFAULT: "#1f1a17", 600: "#5b524c" },
+            },
+            fontFamily: {
+              "display": ["Work Sans", "sans-serif"],
+              "serif": ["Newsreader"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-ink">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e8e0d8] px-4 md:px-10 py-3">
+  <div class="flex items-center gap-3 text-ink">
+    <span class="material-symbols-outlined text-primary text-3xl">ramen_dining</span>
+    <h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Tonkotsu Lane</h2>
+  </div>
+  <nav class="hidden md:flex flex-1 justify-end gap-8">
+    <a class="text-sm font-medium leading-normal hover:text-primary" href="#menu">Menu</a>
+    <a class="text-sm font-medium leading-normal" href="#hours">Hours</a>
+    <a class="text-sm font-medium leading-normal" href="#visit">Visit</a>
+  </nav>
+  <button class="flex min-w-[84px] items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-orange-800">
+    <span class="truncate">Book a table</span>
+  </button>
+  <button class="md:hidden p-2" aria-label="Open menu"><span class="material-symbols-outlined">menu</span></button>
+</header>
+<main class="flex flex-col">
+<section class="px-4 md:px-10 py-10">
+  <div class="flex min-h-[480px] flex-col gap-6 rounded-xl bg-cover bg-center bg-no-repeat items-start justify-end px-6 pb-10 md:px-10" data-alt="Steaming bowl of tonkotsu ramen" style='background-image: linear-gradient(rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/example-ramen");'>
+    <div class="flex flex-col gap-2 text-left">
+      <h1 class="text-white text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">Slow broth, <strong>eighteen hours</strong></h1>
+      <p class="text-white/90 text-sm md:text-base font-normal leading-normal max-w-xl">Pork-bone broth simmered overnight, hand-pulled noodles and a short menu that changes with the season.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a class="flex items-center justify-center rounded-lg h-12 px-5 bg-primary text-white text-base font-bold" href="#menu">See the menu <span class="material-symbols-outlined ml-2">arrow_forward</span></a>
+      <a class="flex items-center justify-center rounded-lg h-12 px-5 border border-white text-white text-base font-bold" href="#visit">Find us</a>
+    </div>
+  </div>
+</section>
+<section id="menu" class="px-4 md:px-10 py-10">
+  <h2 class="text-[22px] font-bold leading-tight tracking-[-0.015em] pb-3 pt-5">This week's bowls</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="flex flex-col gap-3 pb-3">
+      <div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-lg" style='background-image: url("https://lh3.googleusercontent.com/aida-public/bowl-1");'></div>
+      <div>
+        <p class="text-base font-medium leading-normal">Classic tonkotsu</p>
+        <p class="text-ink-600 text-sm font-normal leading-normal">Chashu, ajitama egg, wood-ear mushroom. 14.50</p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3 pb-3">
+      <img class="w-full aspect-square object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/bowl-2" alt="Spicy miso ramen"/>
+      <div>
+        <p class="text-base font-medium leading-normal">Spicy miso</p>
+        <p class="text-ink-600 text-sm font-normal leading-normal">Red miso, chilli oil, sweetcorn. 15.00</p>
+      </div>
+    </div>
+    <div class="flex flex-col gap-3 pb-3">
+      <img class="w-full aspect-square object-cover rounded-lg" src="https://lh3.googleusercontent.com/aida-public/bowl-3" alt="Shoyu ramen"/>
+      <div>
+        <p class="text-base font-medium leading-normal">Shoyu</p>
+        <p class="text-ink-600 text-sm font-normal leading-normal">Chicken and soy broth, menma, nori. 13.50</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="hours" class="px-4 md:px-10 py-10 bg-white/60">
+  <h2 class="font-serif text-3xl italic">Opening hours</h2>
+  <ul class="list-disc mt-4 space-y-2 text-ink-600">
+    <li>Tuesday to Friday, 12:00 to 22:00</li>
+    <li>Saturday and Sunday, 12:00 to 23:00</li>
+  </ul>
+  <svg class="size-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"></circle></svg>
+</section>
+<section id="visit" class="px-4 md:px-10 py-10">
+  <form class="flex flex-col gap-4 max-w-[480px]">
+    <label class="flex flex-col min-w-40 flex-1">
+      <p class="text-base font-medium leading-normal pb-2">Email</p>
+      <input class="form-input flex w-full rounded-lg h-14 p-[15px] text-base" placeholder="you@example.com" type="email"/>
+    </label>
+    <select class="form-select rounded-lg h-14"><option>2 people</option><option>4 people</option></select>
+    <video class="w-full rounded-lg" src="https://example.com/kitchen.mp4"></video>
+  </form>
+  <span class="sr-only">Screen reader only text</span>
+</section>
+</main>
+<footer class="flex flex-col gap-6 px-5 py-10 text-center">
+  <p class="text-ink-600 text-base font-normal leading-normal">&copy; 2026 Tonkotsu Lane &middot; 14 Market Row</p>
+</footer>
+</div>
+</div>
+</body></html>

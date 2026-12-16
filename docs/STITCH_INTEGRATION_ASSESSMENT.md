@@ -1,6 +1,8 @@
 # Google Stitch integration: assessment and recommendation
 
-Date: 2026-12-01. Status: **researched, not implemented** (see recommendation).
+> **Superseded on 2026-12-02.** The project owner decided to integrate Stitch as the primary engine ("UI UX Enhancer") with Gemini as backup. The implementation, its verified scope and its limitations are in [STITCH_FEATURE_MATRIX.md](./STITCH_FEATURE_MATRIX.md). This file is kept as the earlier assessment.
+
+Date: 2026-12-01. Status at the time: **researched, not implemented** (see recommendation).
 
 ## What was checked
 Public documentation only. No Stitch API key was available, so no Stitch call was made and nothing below was verified by running it.
