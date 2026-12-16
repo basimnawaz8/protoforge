@@ -12,7 +12,8 @@ const KIND_ALIASES: Record<string, NodeKind> = {
 }
 
 const MAX_NODES = 400
-const MAX_DEPTH = 10
+// Imported Stitch screens nest deeper than AI-written trees; 16 keeps their structure.
+const MAX_DEPTH = 16
 
 const num = (v: unknown, lo: number, hi: number): number | undefined => {
   const n = typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' ? parseFloat(v) : NaN
@@ -45,6 +46,7 @@ export function sanitizeStyle(raw: unknown): NodeStyle | undefined {
     align: oneOf(r.align, ['start', 'center', 'end', 'stretch', 'baseline'] as const),
     justify: oneOf(r.justify, ['start', 'center', 'end', 'between', 'around', 'evenly'] as const),
     stackOnMobile: typeof r.stackOnMobile === 'boolean' ? r.stackOnMobile : undefined,
+    hidden: typeof r.hidden === 'boolean' ? r.hidden : undefined,
     colSpan: num(r.colSpan, 0, 12),
     rowSpan: num(r.rowSpan, 0, 12),
     order: num(r.order, -20, 20),
@@ -66,6 +68,10 @@ export function sanitizeStyle(raw: unknown): NodeStyle | undefined {
     aspectRatio: typeof r.aspectRatio === 'string' && /^\d+(\.\d+)?\s*\/\s*\d+(\.\d+)?$/.test(r.aspectRatio) ? r.aspectRatio : undefined,
     paddingX: num(r.paddingX, 0, 320),
     paddingY: num(r.paddingY, 0, 400),
+    paddingTop: num(r.paddingTop, 0, 400),
+    paddingBottom: num(r.paddingBottom, 0, 400),
+    paddingLeft: num(r.paddingLeft, 0, 320),
+    paddingRight: num(r.paddingRight, 0, 320),
     marginTop: num(r.marginTop, -200, 400),
     marginBottom: num(r.marginBottom, -200, 400),
     marginLeft: r.marginLeft === 'auto' ? 'auto' : num(r.marginLeft, -200, 400),
@@ -86,6 +92,7 @@ export function sanitizeStyle(raw: unknown): NodeStyle | undefined {
     italic: typeof r.italic === 'boolean' ? r.italic : undefined,
     decoration: oneOf(r.decoration, ['none', 'underline', 'line-through'] as const),
     measure: num(r.measure, 8, 140),
+    noWrap: typeof r.noWrap === 'boolean' ? r.noWrap : undefined,
     fit: oneOf(r.fit, ['cover', 'contain', 'fill'] as const),
     focalX: num(r.focalX, 0, 100),
     focalY: num(r.focalY, 0, 100),
@@ -177,7 +184,9 @@ export function sanitizeNodeTree(raw: unknown, log: NodeRepairLog = { repaired: 
         break
       }
       case 'image': {
-        const src = str(o.src ?? o.url ?? o.imageUrl, 4000)?.trim() ?? ''
+        // data: URLs (inline SVG preserved from imports) can be long; remote URLs stay short.
+        const rawSrc = o.src ?? o.url ?? o.imageUrl
+        const src = str(rawSrc, typeof rawSrc === 'string' && rawSrc.startsWith('data:image/') ? 120_000 : 4000)?.trim() ?? ''
         node.src = src && SAFE_URL.test(src) ? src : ''
         if (src && !node.src) log.repaired++
         node.alt = str(o.alt, 300) ?? ''

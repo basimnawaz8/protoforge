@@ -110,7 +110,22 @@ export interface GenerationRequest {
   direction?: string
   /** Changes the sampled direction and moves for "try another variation". */
   seed?: number
+  /** True when a reference image is attached (Image-to-UI). */
+  withImage?: boolean
 }
+
+/** Validates an Image-to-UI reference image from a request body (server side). */
+export function parseReferenceImage(raw: unknown): { mimeType: string; data: string } | undefined {
+  if (!raw || typeof raw !== 'object') return undefined
+  const r = raw as { mimeType?: unknown; data?: unknown }
+  if (typeof r.mimeType !== 'string' || !['image/png', 'image/jpeg', 'image/webp'].includes(r.mimeType)) return undefined
+  if (typeof r.data !== 'string') return undefined
+  const data = r.data.replace(/^data:[^;]+;base64,/, '')
+  if (!data || data.length > 7_000_000 || !/^[A-Za-z0-9+/=\s]+$/.test(data.slice(0, 2000))) return undefined
+  return { mimeType: r.mimeType, data }
+}
+
+const IMAGE_BRIEF = `A reference image is attached. Treat it as the source of truth for the screen: reproduce its layout (regions, columns, order and proportions), its content (copy the visible text exactly where legible), its colour palette and its typographic hierarchy as closely as the node vocabulary allows. Use the written request only to fill in what the image does not show. Do not invent extra sections that are not in the image.`
 
 export function buildGenerationUserText(req: GenerationRequest): { text: string; pick: DirectionPick } {
   const pick = pickDirection(req.prompt, req.direction && req.direction !== 'auto' ? req.direction : undefined, req.seed)
@@ -119,7 +134,7 @@ export function buildGenerationUserText(req: GenerationRequest): { text: string;
 
 "${req.prompt}"
 ${must ? `\n${must}\n` : ''}
-${directionBrief(pick)}
+${req.withImage ? `${IMAGE_BRIEF}\n` : directionBrief(pick)}
 
 Write the brief first, then the theme, then the blocks. Return ONLY the JSON object.`
   return { text, pick }

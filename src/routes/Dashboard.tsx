@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
-import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen } from '@/lib/ui-icons'
+import { Search, Trash2, FolderOpen, Copy, Pencil, Layers, Briefcase, UtensilsCrossed, Building2, BookOpen, X } from '@/lib/ui-icons'
 import { NavLink } from 'react-router-dom'
 import { useProjectsStore, type Project } from '@/store/projectsStore'
 import { useConfigStore, defaultConfig } from '@/store/configStore'
@@ -10,6 +10,9 @@ import { hexToRgb } from '@/lib/theme-presets'
 import { templateMeta, buildTemplate } from '@/lib/templates'
 import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
 import { resolveClientProviders, providerLabel } from '@/lib/ai-settings'
+import { ENGINE_MODE_LABELS, getEngineMode, setEngineMode, type EngineMode } from '@/lib/design-engine'
+import { checkStitchStatus, type StitchStatus } from '@/lib/stitch-client'
+import { STITCH_DEVICE_TYPES, type StitchDeviceType } from '@/lib/stitch/types'
 
 const templateIcons: Record<string, typeof Briefcase> = {
   Briefcase, UtensilsCrossed, Building2, BookOpen,
@@ -62,7 +65,45 @@ function PromptSection() {
   const [prompt, setPrompt] = useState('')
   const [direction, setDirection] = useState('auto')
   const [showTemplates, setShowTemplates] = useState(false)
+  const [engine, setEngineState] = useState<EngineMode>(() => getEngineMode())
+  const [device, setDevice] = useState<StitchDeviceType>('DESKTOP')
+  const [image, setImage] = useState<{ mimeType: string; data: string; name: string; preview: string } | null>(null)
+  const [compare, setCompare] = useState(false)
+  const [stitch, setStitch] = useState<StitchStatus | null>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const ctl = new AbortController()
+    checkStitchStatus(ctl.signal, 0).then(setStitch).catch(() => undefined)
+    return () => ctl.abort()
+  }, [])
+
+  function setEngine(m: EngineMode) {
+    setEngineState(m)
+    setEngineMode(m)
+  }
+
+  function attach(file: File | undefined) {
+    if (!file) return
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      toast.error('Use a PNG, JPEG or WEBP image.')
+      return
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error('The image is larger than 5 MB.')
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      const url = String(reader.result)
+      setImage({ mimeType: file.type, data: url.replace(/^data:[^;]+;base64,/, ''), name: file.name, preview: url })
+    }
+    reader.readAsDataURL(file)
+  }
+
+  const usesStitch = !image && !compare && engine !== 'gemini'
+  const buttonLabel = compare ? 'Generate with both engines' : image ? 'Generate from image' : engine === 'gemini' ? 'Generate with Gemini' : 'UI UX Enhancer'
 
   function startBlank() {
     const id = addProject('Untitled Project')
@@ -87,7 +128,14 @@ function PromptSection() {
     const id = addProject(placeholderName.charAt(0).toUpperCase() + placeholderName.slice(1))
     setActiveProject(id)
     setConfig(defaultConfig)
-    editorSetGenerating(trimmed, { direction: direction === 'auto' ? undefined : direction, seed: Date.now() })
+    editorSetGenerating(trimmed, {
+      direction: direction === 'auto' ? undefined : direction,
+      seed: Date.now(),
+      engine,
+      deviceType: device,
+      compare: compare || undefined,
+      image: image ? { mimeType: image.mimeType, data: image.data, name: image.name } : undefined,
+    })
     navigate('/editor')
   }
 
@@ -157,12 +205,74 @@ function PromptSection() {
                 <button
                   onClick={() => generate(prompt)}
                   disabled={!prompt.trim()}
+                  data-testid="generate-button"
+                  title={usesStitch ? 'Generate with UI UX Enhancer (Google Stitch)' : undefined}
                   className="px-5 py-2.5 rounded-md whitespace-nowrap bg-indigo-600 text-white text-[13px] font-semibold hover:bg-indigo-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed inline-flex items-center gap-2"
                 >
-                  Generate design
+                  {buttonLabel}
                 </button>
               </div>
             </div>
+
+            {/* Engine row: which engine runs, device, reference image, compare */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 border-t border-border-subtle text-[11.5px] text-text-3">
+              <label className="flex items-center gap-1.5">
+                Engine
+                <select
+                  value={engine}
+                  onChange={(e) => setEngine(e.target.value as EngineMode)}
+                  aria-label="Design engine"
+                  className="bg-bg-2 border border-border-default rounded-md px-2 py-1 text-[11.5px] text-text-1"
+                >
+                  {(Object.keys(ENGINE_MODE_LABELS) as EngineMode[]).map((m) => (
+                    <option key={m} value={m}>{ENGINE_MODE_LABELS[m]}</option>
+                  ))}
+                </select>
+              </label>
+              {engine !== 'gemini' && (
+                <label className="flex items-center gap-1.5">
+                  Screen
+                  <select value={device} onChange={(e) => setDevice(e.target.value as StitchDeviceType)} aria-label="Device type for UI UX Enhancer" className="bg-bg-2 border border-border-default rounded-md px-2 py-1 text-[11.5px] text-text-1">
+                    {STITCH_DEVICE_TYPES.map((d) => (
+                      <option key={d} value={d}>{d === 'AGNOSTIC' ? 'Any device' : d.charAt(0) + d.slice(1).toLowerCase()}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/webp" className="hidden" aria-label="Reference image file" onChange={(e) => { attach(e.target.files?.[0]); e.target.value = '' }} />
+              {image ? (
+                <span className="flex items-center gap-1.5 rounded-md border border-border-default bg-bg-2 pl-1 pr-1.5 py-0.5">
+                  <img src={image.preview} alt="" className="w-6 h-6 rounded-sm object-cover" />
+                  <span className="text-text-1 max-w-[140px] truncate">{image.name}</span>
+                  <button type="button" onClick={() => setImage(null)} aria-label="Remove reference image" className="text-text-3 hover:text-text-0 px-0.5">
+                    <X size={11} />
+                  </button>
+                </span>
+              ) : (
+                <button type="button" onClick={() => fileRef.current?.click()} className="px-2 py-1 rounded-md border border-border-default hover:text-text-0 hover:bg-bg-3">
+                  Add reference image
+                </button>
+              )}
+              <label className="flex items-center gap-1.5 cursor-pointer select-none" title="Runs UI UX Enhancer and Gemini at the same time so you can pick one">
+                <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="accent-[#4f8cff]" />
+                Compare both engines
+              </label>
+              <span className="ml-auto" aria-live="polite">
+                {stitch === null ? (
+                  <span className="inline-block w-28 h-3 rounded bg-bg-3 animate-pulse align-middle" aria-label="Checking UI UX Enhancer" />
+                ) : stitch.configured ? (
+                  <span className="text-text-2">UI UX Enhancer ready</span>
+                ) : (
+                  <span title={stitch.error}>{stitch.backend ? 'UI UX Enhancer not set up (STITCH_API_KEY missing)' : 'UI UX Enhancer backend unavailable'}</span>
+                )}
+              </span>
+            </div>
+            {image && engine === 'stitch' && !compare && (
+              <p className="px-4 pb-2.5 text-[11.5px] text-status-yellow">The Stitch API accepts text prompts only, so a reference image is read by Gemini. Choose Auto or Gemini to use the image.</p>
+            )}
+            {image && engine !== 'stitch' && (
+              <p className="px-4 pb-2.5 text-[11.5px] text-text-3">Image-to-UI is handled by Gemini (the Stitch API takes text prompts only). The image is sent to Google's Gemini API and is not stored by ProtoForge.</p>
+            )}
           </div>
         </div>
 
@@ -233,7 +343,7 @@ function PromptSection() {
           {primaryProvider ? (
             <span className="text-indigo-400 font-mono text-[11px] flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-              {providerLabel(primaryProvider.id)} · {primaryProvider.model}
+              {engine !== 'gemini' ? 'Backup: ' : ''}{providerLabel(primaryProvider.id)} · {primaryProvider.model}
               {activeProviders.length > 1 ? ` (+${activeProviders.length - 1} fallback${activeProviders.length > 2 ? 's' : ''})` : ''}
             </span>
           ) : (

@@ -4,7 +4,8 @@ import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { blockMetadata } from '@/lib/block-metadata'
 import { refineNodeWithAI, refineThemeWithAI, regenerateBlockWithAI } from '@/lib/generate-block'
-import { generateSiteConfig } from '@/lib/generate-site'
+import { bundleToPage, generateDesign, getEngineMode, provenanceLine } from '@/lib/design-engine'
+import { stitchEditScreens, type StitchDeviceType } from '@/lib/stitch-client'
 import { DESIGN_DIRECTIONS } from '@/lib/design-directions'
 import { findNode, nodeLabel } from '@/lib/composition/tree'
 import type { DesignNode } from '@/lib/composition/types'
@@ -60,6 +61,7 @@ export function AgentPanel() {
   const updateTheme = useConfigStore((s) => s.updateTheme)
   const replaceConfig = useConfigStore((s) => s.replaceConfig)
   const addBlock = useConfigStore((s) => s.addBlock)
+  const updatePage = useConfigStore((s) => s.updatePage)
   const selectedBlockId = useEditorStore((s) => s.selectedBlockId)
   const selectedNodeId = useEditorStore((s) => s.selectedNodeId)
   const lastGeneration = useEditorStore((s) => s.lastGeneration)
@@ -109,13 +111,44 @@ export function AgentPanel() {
         updateTheme(r.theme)
         say(`${r.explanation} Layout and content were not changed${modelNote(r.model)}.`)
       } else {
-        const base = lastGeneration?.prompt || config.name
-        const prompt = `${base}\n\nRevision request: ${instruction}`
-        const r = await generateSiteConfig(prompt, controller.signal, { direction: direction === 'auto' ? undefined : direction, seed: Date.now() })
-        if (r.source !== 'ai') throw new Error(r.fallbackReason || 'The AI model was not reachable, so nothing was changed.')
-        replaceConfig(r.config, 'AI redesign')
-        setLastGeneration({ prompt: base, source: r.source, model: r.model, direction: r.direction, brief: r.brief, lint: r.lint, requirements: r.requirements, at: Date.now() })
-        say(`Redesigned the page${r.direction ? ` in the ${r.direction.name} direction` : ''}${modelNote(r.model)}. Undo restores the previous version.`)
+        const mode = getEngineMode()
+        const page = config.pages?.find((p) => p.id === activePageId) ?? config.pages?.[0]
+        const meta = page?.stitchMeta
+        if (mode !== 'gemini' && page && meta) {
+          // Page came from Stitch: redesign it on Stitch (edit_screens). No silent engine switch mid-edit.
+          say('Sent to UI UX Enhancer (Google Stitch). A redesign usually takes one to three minutes.')
+          const op = await stitchEditScreens(
+            { projectId: meta.projectId, selectedScreenIds: [meta.screenId], prompt: instruction, deviceType: (meta.deviceType as StitchDeviceType) || 'DESKTOP' },
+            { signal: controller.signal },
+          )
+          if (!op.bundles.length) throw new Error('Stitch did not return a redesigned screen, so nothing was changed.')
+          const imp = bundleToPage(op.bundles[0], { prompt: instruction, pageId: page.id, pageName: page.name })
+          updatePage(page.id, { blocks: imp.page.blocks, stitchMeta: imp.page.stitchMeta, provenance: imp.page.provenance }, 'Stitch redesign')
+          say(`Redesigned on UI UX Enhancer (Google Stitch) and converted into ${imp.page.stitchMeta?.report.editableNodes ?? 0} editable elements. Undo restores the previous version.`)
+        } else {
+          const base = lastGeneration?.prompt || config.name
+          const prompt = `${base}\n\nRevision request: ${instruction}`
+          const r = await generateDesign({ prompt, mode, direction: direction === 'auto' ? undefined : direction, seed: Date.now(), signal: controller.signal })
+          if (r.engine === 'synthesizer') throw new Error(r.fallbackReason || 'No live AI engine was reachable, so nothing was changed.')
+          replaceConfig(r.config, 'AI redesign')
+          setLastGeneration({
+            prompt: base,
+            source: 'ai',
+            engine: r.engine,
+            provider: r.provider,
+            model: r.model,
+            attempts: r.attempts,
+            fallbackFrom: r.fallbackFrom,
+            fallbackReason: r.fallbackReason,
+            stitchProjectId: r.stitch?.projectId,
+            direction: r.gemini?.direction,
+            brief: r.gemini?.brief,
+            lint: r.gemini?.lint,
+            requirements: r.gemini?.requirements,
+            at: Date.now(),
+          })
+          say(`${provenanceLine(r)}${r.fallbackReason ? ` ${r.fallbackReason}` : ''} Undo restores the previous version.`)
+        }
       }
       toast.success('AI edit applied')
     } catch (err) {
@@ -264,10 +297,37 @@ export function AgentPanel() {
       {lastGeneration && (
         <details className="border-b border-border-default px-3 py-2 text-[11px] text-text-2">
           <summary className="cursor-pointer text-text-1">
-            Last generation: {lastGeneration.source === 'ai' ? `live AI${modelNote(lastGeneration.model)}` : 'offline rule-based synthesizer (not AI)'}
+            Last generation:{' '}
+            {lastGeneration.engine === 'stitch'
+              ? 'UI UX Enhancer (Google Stitch)'
+              : lastGeneration.source === 'ai'
+                ? `${lastGeneration.engine === 'ai' && lastGeneration.provider ? lastGeneration.provider : 'Gemini'}${modelNote(lastGeneration.model)}${lastGeneration.fallbackFrom ? ' as backup' : ''}`
+                : 'offline rule-based synthesizer (not AI)'}
             {lastGeneration.direction ? `, ${lastGeneration.direction.name}` : ''}
           </summary>
           <div className="mt-2 space-y-2">
+            {lastGeneration.attempts && lastGeneration.attempts.length > 0 && (
+              <div>
+                <div className="text-text-3 uppercase tracking-wider text-[9.5px] mb-1">Engine attempts, in order</div>
+                <ul className="space-y-0.5">
+                  {lastGeneration.attempts.map((a, i) => (
+                    <li key={i}>
+                      {a.engine === 'stitch' ? 'UI UX Enhancer (Stitch)' : 'Gemini engine'}: {a.ok ? `succeeded in ${Math.round(a.ms / 100) / 10}s` : a.skipped ? `skipped (${a.error})` : `failed (${a.error})`}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {lastGeneration.withImage && <p>Built from a reference image by Gemini.</p>}
+            {lastGeneration.stitchText && lastGeneration.stitchText.length > 0 && (
+              <div>
+                <div className="text-text-3 uppercase tracking-wider text-[9.5px] mb-1">Stitch's own notes (as written by Stitch)</div>
+                {lastGeneration.stitchText.map((t, i) => <p key={i}>{t}</p>)}
+              </div>
+            )}
+            {lastGeneration.stitchSuggestions && lastGeneration.stitchSuggestions.length > 0 && (
+              <p>Stitch suggested next: {lastGeneration.stitchSuggestions.join(' / ')}. Use them in the Enhancer tab.</p>
+            )}
             {lastGeneration.direction && (
               <p>
                 Direction {lastGeneration.direction.source === 'user' ? 'chosen by you' : 'sampled for variety'}: {lastGeneration.direction.name}.

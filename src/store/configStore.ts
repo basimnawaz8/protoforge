@@ -45,6 +45,12 @@ interface ConfigState {
   duplicateBlock: (id: string) => void
   moveBlock: (fromIndex: number, toIndex: number) => void
   addPage: (name: string, path: string) => string
+  /** Adds a finished page (e.g. an imported Stitch screen) in one undo step. */
+  insertPage: (page: PageConfig, opts?: { activate?: boolean; theme?: Partial<ThemeConfig>; label?: string }) => void
+  /** Replaces parts of a page (blocks, Stitch metadata) in one undo step. */
+  updatePage: (id: string, patch: Partial<Omit<PageConfig, 'id'>>, label: string) => void
+  /** Links the prototype to a Stitch project (not an undoable design change). */
+  setStitchLink: (link: SiteConfig['stitch']) => void
   removePage: (id: string) => void
   renamePage: (id: string, name: string) => void
   setTheme: (theme: Partial<ThemeConfig>) => void
@@ -295,6 +301,38 @@ export const useConfigStore = create<ConfigState>()(
         }))
         return id
       },
+
+      insertPage: (page, opts = {}) =>
+        set((state) => {
+          const pages = ensurePages(state.config)
+          let id = page.id
+          while (pages.some((p) => p.id === id)) id = `${page.id}-${Math.random().toString(36).slice(2, 6)}`
+          const newPages = [...pages, { ...page, id }]
+          const activePageId = opts.activate === false ? state.activePageId : id
+          return {
+            ...pushUndo(state, opts.label ?? 'Add page'),
+            config: {
+              ...state.config,
+              pages: newPages,
+              blocks: newPages.find((p) => p.id === activePageId)?.blocks ?? newPages[0].blocks,
+              ...(opts.theme ? { theme: opts.theme } : {}),
+            },
+            activePageId,
+          }
+        }),
+
+      updatePage: (id, patch, label) =>
+        set((state) => {
+          const pages = ensurePages(state.config)
+          if (!pages.some((p) => p.id === id)) return state
+          const newPages = pages.map((p) => (p.id === id ? { ...p, ...patch } : p))
+          return {
+            ...pushUndo(state, label),
+            config: { ...state.config, pages: newPages, blocks: newPages.find((p) => p.id === state.activePageId)?.blocks ?? newPages[0].blocks },
+          }
+        }),
+
+      setStitchLink: (link) => set((state) => ({ config: { ...state.config, stitch: link } })),
 
       removePage: (id) =>
         set((state) => {

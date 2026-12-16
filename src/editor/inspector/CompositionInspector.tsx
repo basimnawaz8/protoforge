@@ -450,6 +450,11 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
 
       {/* Size & spacing */}
       <SectionTitle>Size and spacing</SectionTitle>
+      <Toggle
+        label={bp === 'desktop' ? 'Hidden on desktop' : `Hidden on ${bp}`}
+        value={style.hidden}
+        onChange={(v) => setStyle({ hidden: v ? true : bp === 'desktop' ? undefined : false }, 'hidden')}
+      />
       <Grid2>
         <Field label="Width" overridden={ov('width')} onReset={reset('width')}>
           <TextInput label="Width" value={style.width} placeholder="auto, full, fit, 320px" onChange={(v) => setStyle({ width: v.trim() || undefined })} />
@@ -464,11 +469,17 @@ function NodeInspector({ block, node, bp }: { block: BlockConfig; node: DesignNo
           <TextInput label="Min height" value={style.minHeight === undefined ? '' : String(style.minHeight)} placeholder="auto" onChange={(v) => setStyle({ minHeight: v.trim() === '' ? undefined : /^\d+$/.test(v.trim()) ? Number(v.trim()) : v.trim() })} />
         </Field>
         <Field label="Padding sides" overridden={ov('paddingX')} onReset={reset('paddingX')}>
-          <NumberInput label="Horizontal padding" value={style.paddingX} min={0} max={320} onChange={(v) => setStyle({ paddingX: v })} />
+          <NumberInput label="Horizontal padding" value={style.paddingX} min={0} max={320} onChange={(v) => setStyle({ paddingX: v, paddingLeft: undefined, paddingRight: undefined }, 'paddingX')} />
         </Field>
         <Field label="Padding top/bottom" overridden={ov('paddingY')} onReset={reset('paddingY')}>
-          <NumberInput label="Vertical padding" value={style.paddingY} min={0} max={400} onChange={(v) => setStyle({ paddingY: v })} />
+          <NumberInput label="Vertical padding" value={style.paddingY} min={0} max={400} onChange={(v) => setStyle({ paddingY: v, paddingTop: undefined, paddingBottom: undefined }, 'paddingY')} />
         </Field>
+        {(['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'] as const).some((k) => style[k] !== undefined) &&
+          (['paddingTop', 'paddingBottom', 'paddingLeft', 'paddingRight'] as const).map((k) => (
+            <Field key={k} label={k.replace('padding', 'Padding ').toLowerCase().replace(/^p/, 'P')} overridden={ov(k)} onReset={reset(k)}>
+              <NumberInput label={k.replace('padding', 'Padding ')} value={style[k]} min={0} max={400} onChange={(v) => setStyle({ [k]: v } as NodeStyle)} />
+            </Field>
+          ))}
         <Field label="Space above" overridden={ov('marginTop')} onReset={reset('marginTop')}>
           <NumberInput label="Margin top" value={style.marginTop} min={-200} max={400} onChange={(v) => setStyle({ marginTop: v })} />
         </Field>

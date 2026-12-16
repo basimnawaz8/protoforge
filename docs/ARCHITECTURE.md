@@ -80,3 +80,9 @@ flowchart TD
 - **JSON**: Formatted layout schema for re-importing into ProtoForge.
 - **HTML**: Self-contained HTML bundle with Tailwind CSS and Google Fonts embedded for instant sharing.
 - **React TSX**: React components with Tailwind classes; composition sections export as scoped CSS plus JSX, icons import from `@phosphor-icons/react`.
+
+### E. Design engines (UI UX Enhancer + Gemini backup)
+- `src/lib/design-engine.ts` routes new designs: Google Stitch first (shown as UI UX Enhancer), then the Gemini/multi-provider chain. Every page records its `provenance`.
+- `/api/stitch` (`src/lib/stitch-server.ts`, `src/lib/stitch/mcp.ts`) holds `STITCH_API_KEY` and talks MCP to Stitch; long jobs return `pending` and the browser polls.
+- `src/lib/stitch/import.ts` converts Stitch HTML/Tailwind into composition sections; see docs/STITCH_FEATURE_MATRIX.md for scope and limits.
+

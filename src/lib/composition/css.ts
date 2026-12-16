@@ -21,6 +21,11 @@ const JUSTIFY: Record<string, string> = {
 }
 const ALIGN: Record<string, string> = { start: 'flex-start', center: 'center', end: 'flex-end', stretch: 'stretch', baseline: 'baseline' }
 
+/** The display value each kind uses, restored when a breakpoint un-hides a node. */
+const KIND_DISPLAY: Record<string, string> = {
+  stack: 'flex', grid: 'grid', layers: 'grid', text: 'block', image: 'block', button: 'inline-flex', icon: 'inline-flex', shape: 'block', divider: 'block', input: 'flex',
+}
+
 const px = (n: number) => `${Math.round(n * 100) / 100}px`
 const len = (v: number | string | undefined): string | undefined => {
   if (v === undefined || v === null || v === '') return undefined
@@ -104,6 +109,10 @@ function styleDecls(s: NodeStyle, node: DesignNode, tokens: TypeTokens): string[
     k('padding-left', px(s.paddingX * dens))
     k('padding-right', px(s.paddingX * dens))
   }
+  if (s.paddingTop !== undefined) k('padding-top', px(s.paddingTop * dens))
+  if (s.paddingBottom !== undefined) k('padding-bottom', px(s.paddingBottom * dens))
+  if (s.paddingLeft !== undefined) k('padding-left', px(s.paddingLeft * dens))
+  if (s.paddingRight !== undefined) k('padding-right', px(s.paddingRight * dens))
   if (s.marginTop !== undefined) k('margin-top', px(s.marginTop * dens))
   if (s.marginBottom !== undefined) k('margin-bottom', px(s.marginBottom * dens))
   if (s.marginLeft !== undefined) k('margin-left', s.marginLeft === 'auto' ? 'auto' : px(s.marginLeft * dens))
@@ -136,6 +145,7 @@ function styleDecls(s: NodeStyle, node: DesignNode, tokens: TypeTokens): string[
   if (s.italic !== undefined) k('font-style', s.italic ? 'italic' : 'normal')
   if (s.decoration) k('text-decoration', s.decoration)
   if (s.measure !== undefined) k('max-width', `${Math.max(10, s.measure)}ch`)
+  if (s.noWrap !== undefined) k('white-space', s.noWrap ? 'nowrap' : node.kind === 'text' ? 'pre-line' : 'normal')
 
   if (node.kind === 'image') {
     if (s.fit) k('object-fit', s.fit)
@@ -147,6 +157,8 @@ function styleDecls(s: NodeStyle, node: DesignNode, tokens: TypeTokens): string[
     k('height', px(s.iconSize))
   }
   if (s.opacity !== undefined) k('opacity', String(Math.min(1, Math.max(0, s.opacity))))
+  if (s.hidden === true) k('display', 'none')
+  else if (s.hidden === false) k('display', KIND_DISPLAY[node.kind] ?? 'block')
   if (s.shadow) k('box-shadow', s.shadow === 'soft' ? '0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.08)' : 'none')
   return d
 }

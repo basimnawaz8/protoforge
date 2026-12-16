@@ -12,7 +12,8 @@ import { GenerationOverlay } from './GenerationOverlay'
 import { useConfigStore } from '@/store/configStore'
 import { useEditorStore } from '@/store/editorStore'
 import { useProjectsStore } from '@/store/projectsStore'
-import { generateSiteConfig } from '@/lib/generate-site'
+import { generateBoth, generateDesign, getEngineMode, provenanceLine, type EngineResult, type EngineStatus } from '@/lib/design-engine'
+import { CompareModal } from './CompareModal'
 import { generationBudgetMs, providerLabel, resolveClientProviders } from '@/lib/ai-settings'
 import { templateMeta, buildTemplate } from '@/lib/templates'
 import { hexToRgb } from '@/lib/theme-presets'
@@ -64,48 +65,100 @@ function useGenerationOrchestration() {
       setGenerationError('Generation timed out')
       toast.error('Generation timed out. Try again or add another AI provider in Settings.')
       clearGeneration()
-    }, Math.max(120000, generationBudgetMs()))
+    }, Math.max(useEditorStore.getState().generationOptions.engine === 'gemini' ? 120000 : 600000, generationBudgetMs()))
 
     const options = useEditorStore.getState().generationOptions
-    generateSiteConfig(generationPrompt, controller.signal, options)
-      .then(({ config, source, provider, model, fallbackReason, direction, brief, lint, requirements }) => {
+    const setStatus = useEditorStore.getState().setGenerationStatus
+    const mode = options.engine ?? getEngineMode()
+    const request = {
+      prompt: generationPrompt,
+      image: options.image ? { mimeType: options.image.mimeType, data: options.image.data } : undefined,
+      direction: options.direction,
+      seed: options.seed,
+      deviceType: options.deviceType,
+      modelId: options.modelId,
+      signal: controller.signal,
+      onStatus: (s: EngineStatus) => {
+        if (!controller.signal.aborted) setStatus(s)
+      },
+    }
+
+    const apply = (r: EngineResult) => {
+      setConfig(r.config)
+      if (activeProjectId) {
+        updateProjectConfig(activeProjectId, r.config)
+        if (r.config.name) renameProject(activeProjectId, r.config.name)
+      }
+      const g = r.gemini
+      useEditorStore.getState().setLastGeneration({
+        prompt: generationPrompt,
+        source: r.engine === 'synthesizer' ? 'synthesizer' : 'ai',
+        engine: r.engine,
+        provider: r.provider,
+        model: r.model,
+        attempts: r.attempts,
+        fallbackFrom: r.fallbackFrom,
+        fallbackReason: r.fallbackReason ?? g?.fallbackReason,
+        stitchProjectId: r.stitch?.projectId,
+        stitchText: r.stitch?.extras?.text,
+        stitchSuggestions: r.stitch?.extras?.suggestions,
+        withImage: !!options.image,
+        direction: g?.direction,
+        brief: g?.brief,
+        lint: g?.lint,
+        requirements: g?.requirements,
+        at: Date.now(),
+      })
+      if (g?.requirements && g.requirements.missing.length > 0) {
+        toast.warning(`The design is missing ${g.requirements.missing.length} thing${g.requirements.missing.length > 1 ? 's' : ''} your request asked for.`, {
+          description: `${g.requirements.missing.map((x) => x.label).join('; ')}. The AI panel can add them.`,
+          duration: 10000,
+        })
+      }
+      if (r.engine === 'synthesizer') {
+        const nonGeminiConfigured = resolveClientProviders().some((p) => p.id !== 'gemini')
+        toast.warning(
+          nonGeminiConfigured
+            ? 'Live AI was not used (all configured providers failed). This layout came from the offline rule-based synthesizer.'
+            : 'No live AI engine answered. This layout came from the offline rule-based synthesizer.',
+          { description: [r.fallbackReason, g?.fallbackReason].filter(Boolean).join(' '), duration: 12000 },
+        )
+      } else if (r.fallbackFrom) {
+        toast.warning(provenanceLine({ ...r, provider: r.provider ? providerLabel(r.provider) : undefined }), { description: r.fallbackReason, duration: 12000 })
+      } else {
+        const report = r.config.pages?.[0]?.stitchMeta?.report
+        toast.success(provenanceLine({ ...r, provider: r.provider ? providerLabel(r.provider) : undefined }), {
+          description: report
+            ? `${report.editableNodes} editable elements${report.unsupported.length ? `, ${report.unsupported.length} item(s) kept as preserved or placeholder content` : ''}. See the UI UX Enhancer tab for the import report.`
+            : g?.direction
+              ? `${g.direction.name} direction`
+              : undefined,
+        })
+      }
+    }
+
+    const run = options.compare
+      ? generateBoth(request).then((result) => {
+          if (controller.signal.aborted) return
+          const ok = [result.stitch, result.gemini].filter((x) => x.ok)
+          if (!ok.length) throw new Error(`Both engines failed. UI UX Enhancer: ${result.stitch.ok ? '' : result.stitch.error} Gemini: ${result.gemini.ok ? '' : result.gemini.error}`)
+          useEditorStore.getState().setPendingCompare({ prompt: generationPrompt, result })
+        })
+      : generateDesign({ ...request, mode }).then((r) => {
+          if (!controller.signal.aborted) apply(r)
+        })
+
+    run
+      .then(() => {
         clearTimeout(timeout)
-        if (controller.signal.aborted) return
-        setConfig(config)
-        if (activeProjectId) {
-          updateProjectConfig(activeProjectId, config)
-          if (config.name) renameProject(activeProjectId, config.name)
-        }
         clearGeneration()
-        useEditorStore.getState().setLastGeneration({ prompt: generationPrompt, source, model, direction, brief, lint, requirements, fallbackReason, at: Date.now() })
-        if (requirements && requirements.missing.length > 0) {
-          toast.warning(`The design is missing ${requirements.missing.length} thing${requirements.missing.length > 1 ? 's' : ''} your request asked for.`, {
-            description: `${requirements.missing.map((r) => r.label).join('; ')}. The AI panel can add them.`,
-            duration: 10000,
-          })
-        }
-        if (source === 'ai') {
-          const by = !provider || provider === 'gemini' ? 'Gemini' : providerLabel(provider)
-          toast.success(`Generated live by ${by}${model ? ` (${model})` : ''}${direction ? `, ${direction.name} direction` : ''}.`)
-        } else {
-          const activeProviders = resolveClientProviders()
-          const nonGeminiConfigured = activeProviders.some((p) => p.id !== 'gemini')
-          toast.warning(
-            nonGeminiConfigured
-              ? 'Live AI was not used (all configured providers failed). This layout came from the offline rule-based synthesizer.'
-              : 'Gemini was not used. This layout came from the offline rule-based synthesizer.',
-            {
-              description: fallbackReason,
-              duration: 10000,
-            },
-          )
-        }
       })
       .catch((err) => {
         clearTimeout(timeout)
         if (err instanceof Error && err.name === 'AbortError') return
-        setGenerationError(err instanceof Error ? err.message : 'Generation failed')
-        toast.error(err instanceof Error ? err.message : 'Generation failed')
+        const msg = err instanceof Error ? err.message : 'Generation failed'
+        setGenerationError(msg)
+        toast.error(mode === 'stitch' ? `UI UX Enhancer: ${msg}` : msg, { duration: 12000 })
         clearGeneration()
       })
 
@@ -209,6 +262,7 @@ export function EditorLayout() {
         {!previewMode && <RightSidebar />}
       </div>
       <VersionHistory />
+      <CompareModal />
     </div>
   )
 }

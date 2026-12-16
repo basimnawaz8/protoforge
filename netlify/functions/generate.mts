@@ -1,5 +1,5 @@
 import type { Config } from '@netlify/functions'
-import { GENERATION_PROMPT, buildGenerationUserText } from '../../src/lib/generation-prompt'
+import { GENERATION_PROMPT, buildGenerationUserText, parseReferenceImage } from '../../src/lib/generation-prompt'
 import { streamJson } from './_stream'
 import { callGeminiJsonWithFallback, SERVER_GEMINI_MODEL, GeminiError } from '../../src/lib/gemini'
 import { resolveProvidersFromEnv, runProviderChain } from '../../src/lib/ai-providers'
@@ -40,11 +40,13 @@ export default async (req: Request) => {
   let prompt: unknown
   let direction: unknown
   let seed: unknown
+  let image: { mimeType: string; data: string } | undefined
   try {
     const body = await req.json()
     prompt = body?.prompt
     direction = body?.direction
     seed = body?.seed
+    image = parseReferenceImage(body?.image)
   } catch {
     return Response.json({ error: 'Invalid JSON body' }, { status: 400 })
   }
@@ -55,6 +57,7 @@ export default async (req: Request) => {
     prompt,
     direction: typeof direction === 'string' ? direction.slice(0, 40) : undefined,
     seed: typeof seed === 'number' && Number.isFinite(seed) ? seed : undefined,
+    withImage: !!image,
   })
 
   return streamJson(async () => {
@@ -68,7 +71,8 @@ export default async (req: Request) => {
           model: env.GEMINI_SERVER_MODEL || SERVER_GEMINI_MODEL,
           userText,
           systemText: GENERATION_PROMPT,
-          temperature: 0.9,
+          images: image ? [image] : undefined,
+          temperature: image ? 0.4 : 0.9,
           maxOutputTokens: 20000,
           signal: controller.signal,
           perModelTimeoutMs: 27500,
@@ -80,7 +84,8 @@ export default async (req: Request) => {
       const result = await runProviderChain(providers, {
         system: GENERATION_PROMPT,
         user: userText,
-        temperature: 0.9,
+        images: image ? [image] : undefined,
+        temperature: image ? 0.4 : 0.9,
         maxOutputTokens: 20000,
         signal: controller.signal,
         deadlineMs: 28000,

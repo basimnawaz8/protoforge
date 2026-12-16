@@ -142,6 +142,8 @@ interface GeminiJsonOptions {
   perModelTimeoutMs?: number
   /** Fallback chain only: time limit for all models together, so a server function can answer before the host cuts it off. */
   totalTimeoutMs?: number
+  /** Reference images sent as inlineData parts (Image-to-UI). */
+  images?: { mimeType: string; data: string }[]
 }
 
 /**
@@ -152,7 +154,7 @@ interface GeminiJsonOptions {
 export async function callGeminiJson<T = unknown>(opts: GeminiJsonOptions): Promise<T> {
   const model = opts.model || getGeminiModel()
   const body: Record<string, unknown> = {
-    contents: [{ role: 'user', parts: [{ text: opts.userText }] }],
+    contents: [{ role: 'user', parts: [...(opts.images ?? []).map((img) => ({ inlineData: { mimeType: img.mimeType, data: img.data } })), { text: opts.userText }] }],
     generationConfig: {
       responseMimeType: 'application/json',
       temperature: opts.temperature ?? 0.75,

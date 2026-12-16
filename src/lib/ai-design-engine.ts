@@ -49,6 +49,8 @@ export interface GenerationOutcome {
 export interface GenerateOptions {
   direction?: string
   seed?: number
+  /** Reference image for Image-to-UI (base64 without the data: prefix). Gemini only. */
+  image?: { mimeType: string; data: string }
 }
 
 /** The original request, without a "Revision request:" suffix added by the AI panel. */
@@ -1511,13 +1513,14 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
   // 1. Client provider chain (keys from Settings, in user priority order)
   if (providers.length > 0) {
     try {
-      const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed })
+      const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed, withImage: !!options.image })
       const result = await runProviderChain(providers, {
         system: GENERATION_PROMPT,
         user: text,
-        temperature: 0.9,
+        temperature: options.image ? 0.4 : 0.9,
         maxOutputTokens: 20000,
         signal,
+        images: options.image ? [options.image] : undefined,
       })
       const direction = { id: pick.direction.id, name: pick.direction.name, source: pick.source, moves: pick.moves }
       const { config, brief, lint, requirements } = finish({ ...(JSON.parse(result.text) as object), _direction: direction }, prompt)
@@ -1557,7 +1560,7 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
       const res = await fetch('/api/generate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt, direction: options.direction, seed }),
+        body: JSON.stringify({ prompt, direction: options.direction, seed, image: options.image }),
         signal,
       })
       const contentType = res.headers.get('content-type') || ''
@@ -1578,6 +1581,11 @@ export async function generateSiteConfig(prompt: string, signal?: AbortSignal, o
       if (err instanceof Error && err.name === 'AbortError') throw err
       fallbackReason = 'No AI provider key configured and /api/generate is unreachable'
     }
+  }
+
+  // A reference image cannot be honoured by the rule-based synthesizer: report instead of faking it.
+  if (options.image) {
+    throw new Error(`Image-to-UI needs Gemini (it reads the image). ${fallbackReason ?? 'No Gemini key is configured.'}`)
   }
 
   // 3. Offline deterministic synthesizer (rule-based, not live AI)
@@ -1606,13 +1614,14 @@ async function callGeminiDirect(
 ): Promise<Omit<GenerationOutcome, 'source'>> {
   // The rule-based domain guess is deliberately NOT passed to Gemini: it
   // pushed every prompt towards one of ten fixed recipes.
-  const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed: options.seed })
+  const { text, pick } = buildGenerationUserText({ prompt, direction: options.direction, seed: options.seed, withImage: !!options.image })
   const { data, model: usedModel } = await callGeminiJsonWithFallback({
     apiKey,
     model,
     userText: text,
     systemText: GENERATION_PROMPT,
-    temperature: 0.9,
+    images: options.image ? [options.image] : undefined,
+    temperature: options.image ? 0.4 : 0.9,
     maxOutputTokens: 20000,
     signal,
   })

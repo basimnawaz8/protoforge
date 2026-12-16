@@ -3,6 +3,9 @@
     "api/generate.ts": {
       "maxDuration": 60
     },
+    "api/stitch.ts": {
+      "maxDuration": 60
+    },
     "api/deploy.ts": {
       "maxDuration": 30
     }

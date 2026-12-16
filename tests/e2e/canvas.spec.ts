@@ -15,7 +15,8 @@ async function open(page: Page, name: string) {
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/')
   await page.getByLabel('Describe the app or website you want to prototype').fill('test')
-  await page.getByRole('button', { name: 'Generate design' }).click()
+  await page.getByLabel('Design engine').selectOption('gemini')
+  await page.getByTestId('generate-button').click()
   await expect(page).toHaveURL(/\/editor/)
 }
 
@@ -259,7 +260,8 @@ test('request coverage: missing requirements are reported and the repair adds th
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/')
   await page.getByLabel('Describe the app or website you want to prototype').fill('Admin dashboard with a chart of weekly signups')
-  await page.getByRole('button', { name: 'Generate design' }).click()
+  await page.getByLabel('Design engine').selectOption('gemini')
+  await page.getByTestId('generate-button').click()
   await expect(node(page, 'intro-title')).toBeVisible({ timeout: 20_000 })
   await expect(page.getByText(/missing \d things? your request asked for/)).toBeVisible()
 

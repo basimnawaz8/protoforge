@@ -3,6 +3,7 @@ import {
   Settings2, Search as SearchIcon, Key, Check,
 } from '@/lib/ui-icons'
 import { AiProvidersSettings } from '@/components/AiProvidersSettings'
+import { StitchEngineSettings } from '@/components/StitchEngineSettings'
 import { useProjectsStore, type ProjectSettings } from '@/store/projectsStore'
 import { useEditorStore } from '@/store/editorStore'
 
@@ -81,6 +82,10 @@ function GeneralPanel({ settings }: { settings: ReturnType<typeof useSettingsSta
   return (
     <div>
       <h2 className="text-lg font-semibold mb-4">General</h2>
+
+      <FieldGroup label="Design engine">
+        <StitchEngineSettings />
+      </FieldGroup>
       <FieldGroup label="Site Name"><ControlledInput settingsKey="siteName" settings={settings} /></FieldGroup>
       <FieldGroup label="Site Description"><ControlledTextarea settingsKey="siteDescription" settings={settings} /></FieldGroup>
       <FieldGroup label="Favicon URL"><ControlledInput settingsKey="faviconUrl" placeholder="https://example.com/favicon.ico" settings={settings} /></FieldGroup>
